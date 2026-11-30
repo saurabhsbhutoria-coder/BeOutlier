@@ -69,7 +69,7 @@ export interface Program {
   venue: string | null;
   eligibility: Eligibility;
   fee: Fee;
-  seats: { total: number | null; left: number | null };
+  seats: { total: number | null; left: number | null; offline?: number };
   /** Last day to apply or book, shown with a countdown. iso is the closing moment in IST. */
   deadline?: { iso: string; label: string };
   selective: boolean;
@@ -104,7 +104,8 @@ export const programs: Program[] = [
     venue: "The Green Acres Academy, Chembur",
     eligibility: { kind: "age", min: 14, max: 19 },
     fee: { kind: "fixed", amount: 7999 },
-    seats: { total: 51, left: null },
+    // offline: applications taken outside the website, added to the live form count (BeOutlier, 30 November 2026: 30)
+    seats: { total: 51, left: null, offline: 30 },
     // Booking deadline (BeOutlier, 30 November 2026)
     deadline: { iso: "2026-12-15T23:59:59+05:30", label: "15 December" },
     selective: false,

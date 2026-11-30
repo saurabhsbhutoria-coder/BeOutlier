@@ -134,7 +134,7 @@ Ages 14 to 19. Every student builds their own robot. No experience needed.
 ₹7,999 per student. 51 seats. Booking closes 15 December. [Book a seat]
 
 **Seats and deadline** (30 November 2026, straight under the hero and again in the close)
-Booking closes 15 December (content/programs.ts, deadline), with a days to go countdown. Seats filled out of 51 come live from the booking forms in the Google Sheet (Apps Script action "count", app/api/seats, cached for a minute). It counts forms filled, not payments. If the count cannot load, only the total and the deadline show.
+Booking closes 15 December (content/programs.ts, deadline), with a days to go countdown. Seats filled out of 51 come live from the booking forms in the Google Sheet (Apps Script action "count", app/api/seats, cached for a minute). It counts forms filled, not payments, plus offline applications BeOutlier has taken (content/programs.ts, seats.offline: 30 as of 30 November 2026; update it whenever the offline number changes). If the count cannot load, only the total and the deadline show.
 
 **01. What is at stake** (moved to the top 30 November 2026: parents look for the return first; mint band)
 ₹20,000 in cash prizes. The top 3 projects win, decided by the judges at the final demos on Day 2. Podium: 1st ₹10,000, 2nd ₹6,000, 3rd ₹4,000 (split confirmed by BeOutlier, 26 November 2026). For the best builders: internship opportunities with stalwarts in AI and engineering. Win or not: every student keeps the full kit, 16 components, and a numbered certificate. Techfest is no longer named anywhere on the site.

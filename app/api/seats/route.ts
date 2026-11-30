@@ -46,7 +46,8 @@ export async function GET() {
     filled = n;
     memo = { at: Date.now(), filled };
   }
-  filled = Math.min(filled, total);
+  // Offline applications (content/programs.ts, seats.offline) are added to the forms in the Sheet.
+  filled = Math.min(filled + (p?.seats.offline ?? 0), total);
   return NextResponse.json(
     { ok: true, filled, total, left: total - filled },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } },
