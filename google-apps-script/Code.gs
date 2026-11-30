@@ -45,6 +45,20 @@ function doPost(e) {
     return out_({ ok: false, error: 'unauthorised' });
   }
 
+  // Seat counter for the hackathon page (added 30 November 2026): how many booking forms are in the Sheet.
+  if (body.action === 'count') {
+    try {
+      var data = leadsSheet_().getDataRange().getValues();
+      var pc = HEADERS.indexOf('program');
+      var n = 0;
+      for (var r = 1; r < data.length; r++) if (String(data[r][pc]) === HACKATHON) n++;
+      return out_({ ok: true, program: HACKATHON, count: n, seats: HACKATHON_SEATS });
+    } catch (err) {
+      console.error('COUNT_ERROR', err);
+      return out_({ ok: false, error: 'count_error' });
+    }
+  }
+
   var lead = body.lead || {};
   if (!/^BO-\d{6}-[A-Z2-7]{6}$/.test(String(lead.lead_id || ''))) {
     return out_({ ok: false, error: 'bad_lead_id' });

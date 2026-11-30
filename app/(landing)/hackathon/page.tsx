@@ -5,7 +5,10 @@ import { IitBombayTag } from "@/components/sections/Cards";
 import { MentorRail } from "@/components/sections/MentorRail";
 import { Certificate } from "@/components/sections/Certificate";
 import { KitFlow, KitGrid } from "@/components/sections/Kit";
-import { DayPlan, InfoTable, NumberedList, ProjectGrid } from "@/components/ui/Lists";
+import { SeatTracker } from "@/components/sections/SeatTracker";
+import { TrackArt, type TrackArtName } from "@/components/sections/TrackArt";
+import { ParentQuotes } from "@/components/sections/ParentQuotes";
+import { DayPlan, InfoTable, NumberedList } from "@/components/ui/Lists";
 import { Section, Stack } from "@/components/ui/bits";
 import { Reveal } from "@/components/ui/Reveal";
 import { StickyApplyBar } from "@/components/layout/StickyApplyBar";
@@ -14,6 +17,7 @@ import { ctaLabel, eligibilityText, feeText, getProgram, seatsText } from "@/con
 import { peopleFor } from "@/content/people";
 import { hackathonHero } from "@/content/media";
 import { kitComponentCount } from "@/content/hackathonKit";
+import { hackathonTestimonials } from "@/content/testimonials";
 
 const program = getProgram("hackathon");
 
@@ -53,6 +57,34 @@ const everyStudent = [
   { title: "Close mentoring.", text: "1 mentor for every 9 students, through both days." },
 ];
 
+/** The four tracks, each with its drawing (components/sections/TrackArt.tsx). */
+const tracks: { art: TrackArtName; kicker: string; title: string; text: string }[] = [
+  {
+    art: "gesture",
+    kicker: "Human machine interaction",
+    title: "Gesture driven robocar",
+    text: "Tilt your hand and the car follows. Lean forward to go, flatten your hand to stop.",
+  },
+  {
+    art: "voice",
+    kicker: "Speech AI",
+    title: "Voice commanded robocar",
+    text: "Say go, stop, left or right. The car hears you and obeys.",
+  },
+  {
+    art: "learning",
+    kicker: "Machine learning",
+    title: "Custom gesture recognition",
+    text: "Train an AI model on gestures you invent, a circle, a swipe, a shake, and turn each one into a move.",
+  },
+  {
+    art: "assistive",
+    kicker: "Assistive technology",
+    title: "Hands free mobility",
+    text: "A model wheelchair steered by small hand movements, for people who cannot grip a joystick.",
+  },
+];
+
 /** What makes the certificate count. Matches the template in components/sections/Certificate.tsx. */
 const certificateFacts = [
   "Signed by the program director and the lead mentor.",
@@ -71,6 +103,10 @@ export default function HackathonPage() {
   if (!program) notFound();
   const p = program;
   const fee = feeText(p.fee);
+  const deadline = p.deadline ?? { iso: "2026-12-15T23:59:59+05:30", label: "15 December" };
+  const total = p.seats.total ?? 51;
+  const hasQuotes = hackathonTestimonials.length > 0;
+  const n = (i: number) => String(i).padStart(2, "0");
 
   return (
     <>
@@ -85,46 +121,107 @@ export default function HackathonPage() {
         facts={[
           `Robotics and AI Hackathon. ${p.datesLine}. ${p.venue}.`,
           `${eligibilityText(p.eligibility)}. Every student builds their own robot. No experience needed.`,
-          `${fee} per student. ${seatsText(p)} Full kit included, yours to keep.`,
+          `${fee} per student. ${seatsText(p)} Booking closes ${deadline.label}.`,
         ]}
       />
 
+      {/* Seats and deadline, straight under the hero */}
+      <section className="on-dark bg-ink text-white">
+        <div className="shell pt-6 pb-10 sm:pt-8 sm:pb-14">
+          <SeatTracker total={total} deadline={deadline} />
+        </div>
+      </section>
+
+      {/* 01. The prize pool, first: parents look for this before anything else */}
+      <section id="prizes" className="bg-mint text-ink">
+        <div className="shell py-20 sm:py-28">
+          <Heading label="What is at stake" index="01" lines={[]} className="!mb-6" />
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
+            <div>
+              <Stack
+                lines={["₹20,000 in", "cash prizes."]}
+                className="text-[3.6rem] leading-[0.92] sm:text-8xl lg:text-[clamp(64px,5.6vw,100px)]"
+              />
+              <p className="mt-6 max-w-md text-xl leading-snug sm:text-2xl">
+                The top 3 projects win, decided by the judges at the final demos on Day 2.
+              </p>
+            </div>
+            <Reveal>
+              <ol className="grid gap-3 sm:grid-cols-3 sm:items-end">
+                {prizes.map((prize, i) => (
+                  <li
+                    key={prize.place}
+                    className={`flex flex-col justify-between rounded-[22px] p-6 sm:p-7 ${
+                      i === 0
+                        ? "bg-ink text-white sm:order-2 sm:min-h-[22rem]"
+                        : i === 1
+                          ? "bg-white text-ink sm:order-1 sm:min-h-[18rem]"
+                          : "bg-white text-ink sm:order-3 sm:min-h-[15rem]"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <p className={`label ${i === 0 ? "text-mint" : "text-ink/60"}`}>{prize.place}</p>
+                      <span className={`display text-5xl leading-none sm:text-6xl ${i === 0 ? "text-mint" : "text-ink/15"}`}>
+                        {i + 1}
+                      </span>
+                    </div>
+                    <div className="mt-8">
+                      <p className={`display text-5xl sm:text-[clamp(40px,3.6vw,64px)] ${i === 0 ? "text-mint" : ""}`}>
+                        {prize.amount}
+                      </p>
+                      <p className={`mt-2 text-sm ${i === 0 ? "text-white/70" : "text-ink/65"}`}>Cash prize</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
+          <div className="mt-12 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-[22px] bg-white/60 p-6 sm:p-7">
+              <p className="label text-ink/60">For the best builders</p>
+              <p className="mt-3 text-lg leading-snug sm:text-xl">
+                Internship opportunities with stalwarts in AI and engineering.
+              </p>
+            </div>
+            <div className="rounded-[22px] bg-white/60 p-6 sm:p-7">
+              <p className="label text-ink/60">Win or not</p>
+              <p className="mt-3 text-lg leading-snug sm:text-xl">
+                Every student keeps the full kit, {kitComponentCount} components, and a numbered certificate.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Section tone="white">
-        <Heading label="The challenge" index="01" lines={["Four problem statements.", "You take one."]} />
+        <Heading label="The challenge" index="02" lines={["Four problem statements.", "You take one."]} />
         <p className="-mt-6 mb-12 max-w-2xl text-xl leading-snug text-ink-muted">
           Every student builds the same glove and robocar from the kit, then makes it solve one problem. Each track is a
           problem engineers are solving right now.
         </p>
         <Reveal>
-          <ProjectGrid
-            items={[
-              {
-                kicker: "Human machine interaction",
-                title: "Gesture driven robocar",
-                text: "Tilt your hand and the car follows. Lean forward to go, flatten your hand to stop.",
-              },
-              {
-                kicker: "Speech AI",
-                title: "Voice commanded robocar",
-                text: "Say go, stop, left or right. The car hears you and obeys.",
-              },
-              {
-                kicker: "Machine learning",
-                title: "Custom gesture recognition",
-                text: "Train an AI model on gestures you invent, a circle, a swipe, a shake, and turn each one into a move.",
-              },
-              {
-                kicker: "Assistive technology",
-                title: "Hands free mobility",
-                text: "A model wheelchair steered by small hand movements, for people who cannot grip a joystick.",
-              },
-            ]}
-          />
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {tracks.map((t, i) => (
+              <li key={t.title} className="flex flex-col overflow-hidden rounded-[22px] bg-linen">
+                <div className="m-2.5 mb-0 rounded-2xl bg-white px-4 py-5 sm:m-3 sm:mb-0">
+                  <TrackArt name={t.art} label={t.title} className="mx-auto h-auto w-full max-w-[360px]" />
+                </div>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <p className="label flex items-center gap-3 text-mint-deep">
+                    <span className="display text-2xl text-ink">{n(i + 1)}</span>
+                    Track · {t.kicker}
+                  </p>
+                  <p className="display mt-4 text-3xl leading-[0.95] sm:text-4xl">{t.title}</p>
+                  <p className="mt-3 text-base leading-snug text-ink-muted sm:text-lg">{t.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </Section>
 
       <Section tone="linen">
-        <Heading label="Starting from zero" index="02" lines={[]} className="!mb-6" />
+        <Heading label="Starting from zero" index="03" lines={[]} className="!mb-6" />
         <p className="max-w-4xl text-2xl font-medium leading-snug sm:text-4xl">
           You walk in with curiosity. You walk out having built a working robot.
         </p>
@@ -135,7 +232,7 @@ export default function HackathonPage() {
       </Section>
 
       <Section tone="white" id="kit">
-        <Heading label="Your kit" index="03" lines={["The full kit.", "Yours to keep."]} />
+        <Heading label="Your kit" index="04" lines={["The full kit.", "Yours to keep."]} />
         <p className="-mt-6 mb-10 max-w-2xl text-xl leading-snug text-ink-muted">
           Every student gets a kit of their own. {kitComponentCount} components, from the boards to the batteries. You
           build with every one of them, and every one goes home with you.
@@ -145,7 +242,7 @@ export default function HackathonPage() {
       </Section>
 
       <Section tone="linen">
-        <Heading label="The format" index="04" lines={["Two days.", "10 am to 7 pm."]} />
+        <Heading label="The format" index="05" lines={["Two days.", "10 am to 7 pm."]} />
         <DayPlan
           days={[
             {
@@ -158,7 +255,7 @@ export default function HackathonPage() {
       </Section>
 
       <Section tone="linen" className="!pt-0">
-        <Heading label="How builds are judged" index="05" lines={["Judged on what works.", "Not on what was planned."]} />
+        <Heading label="How builds are judged" index="06" lines={["Judged on what works.", "Not on what was planned."]} />
         <NumberedList
           items={[
             "It works, live, in front of the judges.",
@@ -170,29 +267,8 @@ export default function HackathonPage() {
       </Section>
 
       <Section tone="ink">
-        <Heading label="What is at stake" index="06" lines={["₹20,000 prize pool.", "Top 3 projects win."]} tone="mint" />
-        <Reveal>
-          <ol className="grid gap-3 sm:grid-cols-3">
-            {prizes.map((prize, i) => (
-              <li
-                key={prize.place}
-                className={`rounded-[22px] border p-6 sm:p-7 ${
-                  i === 0 ? "border-mint bg-mint text-ink" : "border-white/20 bg-white/5 text-white"
-                }`}
-              >
-                <p className={`label ${i === 0 ? "text-ink/70" : "text-white/60"}`}>{prize.place}</p>
-                <p className="display mt-4 text-6xl sm:text-7xl">{prize.amount}</p>
-                <p className={`mt-3 text-base ${i === 0 ? "text-ink/80" : "text-white/70"}`}>Cash prize.</p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-        <p className="mt-8 max-w-3xl text-xl leading-snug text-white sm:text-2xl">
-          The best builders also earn internship opportunities with stalwarts in AI and engineering.
-        </p>
-
-        <p className="label mt-16 text-mint sm:mt-20">For every student</p>
-        <ul className="mt-6 grid gap-x-10 border-t border-white/25 sm:grid-cols-2 lg:grid-cols-3">
+        <Heading label="What every student takes home" index="07" lines={["Prize or not,", "nobody leaves empty handed."]} tone="mint" />
+        <ul className="grid gap-x-10 border-t border-white/25 sm:grid-cols-2 lg:grid-cols-3">
           {everyStudent.map((item, i) => (
             <li key={item.title} className="border-b border-white/15 py-6">
               <p className="label text-white/50">{String(i + 1).padStart(2, "0")}</p>
@@ -228,12 +304,19 @@ export default function HackathonPage() {
       </Section>
 
       <Section tone="linen">
-        <Heading label="Who you build with" index="07" lines={["IIT Bombay alumni", "who build this for fun."]} />
+        <Heading label="Who you build with" index="08" lines={["IIT Bombay alumni", "who build this for fun."]} />
         <MentorRail people={peopleFor("hackathon", "mentor")} rows={1} showIitb label="Hackathon mentors" />
       </Section>
 
+      {hasQuotes ? (
+        <Section tone="sand">
+          <Heading label="What parents say" index="09" lines={["In their", "own words."]} />
+          <ParentQuotes items={hackathonTestimonials} />
+        </Section>
+      ) : null}
+
       <Section tone="white">
-        <Heading label="For parents" index="08" lines={[]} className="!mb-6" />
+        <Heading label="For parents" index={hasQuotes ? "10" : "09"} lines={[]} className="!mb-6" />
         <InfoTable
           caption="Hackathon details for parents"
           rows={[
@@ -245,11 +328,14 @@ export default function HackathonPage() {
             { label: "Meals", value: "Not included. Please send a packed lunch and water." },
             { label: "Supervision", value: "1 mentor for every 9 students." },
             { label: "Fee", value: `${fee} per student. Paid online at booking.` },
+            { label: "Booking closes", value: `${deadline.label}, or when all ${total} seats are filled.` },
           ]}
         />
       </Section>
 
-      <CloseBlock program={p} lines={[`${seatsText(p)}`, `${p.seats.total} robots.`, "Then it closes."]} />
+      <CloseBlock program={p} lines={[`${seatsText(p)}`, "Booking closes", `${deadline.label}.`]}>
+        <SeatTracker total={total} deadline={deadline} tone="light" />
+      </CloseBlock>
 
       <FormSection program={p} />
 

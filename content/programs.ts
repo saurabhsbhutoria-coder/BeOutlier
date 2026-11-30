@@ -70,6 +70,8 @@ export interface Program {
   eligibility: Eligibility;
   fee: Fee;
   seats: { total: number | null; left: number | null };
+  /** Last day to apply or book, shown with a countdown. iso is the closing moment in IST. */
+  deadline?: { iso: string; label: string };
   selective: boolean;
   status: Status;
   /**
@@ -103,6 +105,8 @@ export const programs: Program[] = [
     eligibility: { kind: "age", min: 14, max: 19 },
     fee: { kind: "fixed", amount: 7999 },
     seats: { total: 51, left: null },
+    // Booking deadline (BeOutlier, 30 November 2026)
+    deadline: { iso: "2026-12-15T23:59:59+05:30", label: "15 December" },
     selective: false,
     status: "open",
     published: true,

@@ -219,9 +219,12 @@ export function FormSection({
 export function CloseBlock({
   lines,
   program,
+  children,
 }: {
   lines: string[];
   program: Program;
+  /** Shown under the button, e.g. the seat counter */
+  children?: ReactNode;
 }) {
   return (
     <section className="bg-mint text-ink">
@@ -235,6 +238,7 @@ export function CloseBlock({
             {ctaLabel(program)}
           </ButtonLink>
         </div>
+        {children ? <div className="mt-12 max-w-3xl">{children}</div> : null}
       </div>
     </section>
   );

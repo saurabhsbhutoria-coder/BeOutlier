@@ -45,7 +45,7 @@ function Pins({ x, y, n, step = 8, vertical = false, r = 1.9 }: { x: number; y: 
   );
 }
 
-const art: Record<KitArtName, ReactNode> = {
+export const kitArt: Record<KitArtName, ReactNode> = {
   esp32: (
     <>
       <rect x="18" y="28" width="118" height="64" rx="6" fill={MINT} {...line} />
@@ -280,7 +280,7 @@ const art: Record<KitArtName, ReactNode> = {
 export function KitArt({ name, label, className = "" }: { name: KitArtName; label: string; className?: string }) {
   return (
     <svg viewBox="0 0 160 120" role="img" aria-label={label} className={className}>
-      {art[name]}
+      {kitArt[name]}
     </svg>
   );
 }

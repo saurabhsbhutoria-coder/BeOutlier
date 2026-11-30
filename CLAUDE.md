@@ -131,9 +131,15 @@ Build a robot that thinks.
 [IIT Bombay tag with logo] Mentored by folks from IIT Bombay
 Robotics and AI Hackathon. 26 and 27 December. The Green Acres Academy, Chembur.
 Ages 14 to 19. Every student builds their own robot. No experience needed.
-₹7,999 per student. 51 seats. Full kit included, yours to keep. [Book a seat]
+₹7,999 per student. 51 seats. Booking closes 15 December. [Book a seat]
 
-**01. The challenge**
+**Seats and deadline** (30 November 2026, straight under the hero and again in the close)
+Booking closes 15 December (content/programs.ts, deadline), with a days to go countdown. Seats filled out of 51 come live from the booking forms in the Google Sheet (Apps Script action "count", app/api/seats, cached for a minute). It counts forms filled, not payments. If the count cannot load, only the total and the deadline show.
+
+**01. What is at stake** (moved to the top 30 November 2026: parents look for the return first; mint band)
+₹20,000 in cash prizes. The top 3 projects win, decided by the judges at the final demos on Day 2. Podium: 1st ₹10,000, 2nd ₹6,000, 3rd ₹4,000 (split confirmed by BeOutlier, 26 November 2026). For the best builders: internship opportunities with stalwarts in AI and engineering. Win or not: every student keeps the full kit, 16 components, and a numbered certificate. Techfest is no longer named anywhere on the site.
+
+**02. The challenge** (each track card has its own drawing, components/sections/TrackArt.tsx)
 Four problem statements. You take one. Every student builds the same glove and robocar from the kit, then makes it solve one problem. Each track is a problem engineers are solving right now. (Tracks reworked 26 November 2026 so each one can be built with the kit in section 03. The old tracks, self driving car, robotic arm, face recognition door and waste bin, needed parts the kit does not have.)
 
 | Track | Project | What it does | Kit parts it uses |
@@ -143,34 +149,35 @@ Four problem statements. You take one. Every student builds the same glove and r
 | Machine learning | Custom gesture recognition | Train an AI model on gestures you invent, a circle, a swipe, a shake, and turn each one into a move. | Motion sensor, ESP32, robocar |
 | Assistive technology | Hands free mobility | A model wheelchair steered by small hand movements, for people who cannot grip a joystick. | Motion sensor, robocar |
 
-**02. Starting from zero**
+**03. Starting from zero**
 You walk in with curiosity. You walk out having built a working robot. No coding or electronics needed. Day 1 opens with training in Arduino circuits and AI, and every student gets their own kit before the build begins.
 
-**03. Your kit** (from BeOutlier's bill of materials, navator-robocar-kit-bom.docx, 26 November 2026; listed in content/hackathonKit.ts)
+**04. Your kit** (from BeOutlier's bill of materials, navator-robocar-kit-bom.docx, 26 November 2026; listed in content/hackathonKit.ts)
 The full kit. Yours to keep. 16 components: a glove controller (reads your hand and your voice) and a two wheel robocar that follows it over WiFi.
 The glove: motion sensor (BMI270 6 axis IMU), microphone (SPH0645), sensor cable (Qwiic), fabric glove with strap.
 The robocar: motor driver (TB6612FNG), 2 geared DC motors (100 RPM BO), wheel set (two 65 mm wheels and a caster), 4 rechargeable AA cells, switched battery holder, leads and mounting set.
 For both builds: 2 ESP32 boards (Arduino compatible), 2 power banks, 2 USB cables, 2 mini breadboards, jumper wire set, 2 LEDs and 2 resistors.
 Each part has a site drawn illustration (components/sections/KitArt.tsx) until real photos of the kit are added. Prices and suppliers are internal and never shown.
 
-**04. The format** (10 am to 7 pm, both days)
+**05. The format** (10 am to 7 pm, both days)
 Day 1. Training in Arduino circuits and AI. You lock in your problem statement. The build begins.
 Day 2. Build, test, break, rebuild. Final demos before the judges.
 
-**05. How builds are judged** (DRAFT, for BeOutlier to confirm)
+**06. How builds are judged** (DRAFT, for BeOutlier to confirm)
 Judged on what works. Not on what was planned. It works, live, in front of the judges. It solves the problem you chose. You can explain every part of how it works. You built it here, yourself, in two days.
 
-**06. What is at stake** (rewritten 26 November 2026; Techfest is no longer named anywhere on the site)
-₹20,000 prize pool. Top 3 projects win cash. Split (confirmed by BeOutlier, 26 November 2026): 1st ₹10,000, 2nd ₹6,000, 3rd ₹4,000.
-The best builders also earn internship opportunities with stalwarts in AI and engineering.
-For every student: a taste of building something cool with AI and circuits; you keep what you build (robot and full kit); a room of geniuses; global exposure; a strong pre collegiate profile; close mentoring (1 mentor for every 9 students).
+**07. What every student takes home** (the prize pool moved up to 01 on 30 November 2026)
+Prize or not, nobody leaves empty handed. For every student: a taste of building something cool with AI and circuits; you keep what you build (robot and full kit); a room of geniuses; global exposure; a strong pre collegiate profile; close mentoring (1 mentor for every 9 students).
 The certificate: "Signed. Stamped. Numbered." A BeOutlier Certificate of Achievement for every student, naming the robot they built: signed by the program director and the lead mentor, stamped by BeOutlier, numbered one per student. Shown with the certificate template. Never write "globally recognised". Issue the real certificates exactly as the template shows.
 
-**07. Who you build with**
+**08. Who you build with**
 IIT Bombay alumni who build this for fun. (BeOutlier chose to keep this line, 25 November 2026.)
 Mentors: Anish Mayanache, Gagan G, Giridhara Datta, Prabhakar J, Woodrow Gonsalves, each with an IIT Bombay badge.
 
-**08. For parents**
+**09. What parents say** (written testimonials, content/testimonials.ts; added 30 November 2026)
+Real quotes only, from real parents, with their permission to name them and their child. Never invent, write or polish a quote into existence. The section stays hidden while the list is empty. The hackathon has not run yet, so the first real quotes can come after 27 December, or from parents of past BeOutlier students if labelled as such.
+
+**09 (10 once quotes exist). For parents**
 Venue: The Green Acres Academy, Chembur.
 Timings: 10 am to 7 pm, both days.
 Format: every student builds their own robot.
@@ -179,10 +186,11 @@ Certificate: a numbered BeOutlier certificate, signed and stamped, for every stu
 Meals: not included. Please send a packed lunch and water.
 Supervision: 1 mentor for every 9 students.
 Fee: ₹7,999 per student. Paid online at booking.
+Booking closes: 15 December, or when all 51 seats are filled.
 
 **Close**
-51 seats. 51 robots. Then it closes.
-[Book a seat]
+51 seats. Booking closes 15 December.
+[Book a seat] [seats filled and days to go]
 
 **Form**
 Student name, age, school, parent's phone, city. Optional: "Coming with friends? Add their names."
