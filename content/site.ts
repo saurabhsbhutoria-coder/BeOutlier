@@ -75,3 +75,14 @@ export const iitBombayTag = {
   logo: "/brand/partners/iit-bombay.png",
   text: "Mentored by folks from IIT Bombay",
 } as const;
+
+/**
+ * UPI payment for the Robotics Hackathon (step 3 of the booking form), added
+ * 1 December 2026 from BeOutlier's Google Pay QR. link is the exact UPI link
+ * the QR holds (checked by decoding it), used for the "Open a UPI app" button on phones.
+ */
+export const hackathonUpi = {
+  id: "dubeyishan402-1@okicici",
+  qr: "/media/hackathon/upi-qr.png",
+  link: "upi://pay?pa=dubeyishan402-1@okicici&pn=Ishan&am=7999.00&cu=INR&aid=uGICAgICL5PWyHg",
+} as const;

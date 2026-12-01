@@ -35,3 +35,16 @@ export function trackLead(programId: string, title: string, leadId: string) {
 export function trackPageView() {
   safe(() => window.fbq?.("track", "PageView"));
 }
+
+/** Booking paid (the UPI reference was given). Value in INR, deduplicated per booking. */
+export function trackPurchase(programId: string, title: string, value: number, leadId: string) {
+  safe(() =>
+    window.fbq?.(
+      "track",
+      "Purchase",
+      { content_name: title, content_ids: [programId], value, currency: "INR" },
+      { eventID: `${leadId}-paid` },
+    ),
+  );
+  safe(() => window.gtag?.("event", "purchase", { program: programId, value, currency: "INR", transaction_id: leadId }));
+}

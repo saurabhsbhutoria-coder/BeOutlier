@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { campusOptions, getProgram, houses, type ProgramId } from "@/content/programs";
+import { campusOptions, feeText, getProgram, houses, type ProgramId } from "@/content/programs";
 import { microcopy } from "@/content/microcopy";
 import { whatsappLink } from "@/content/site";
 import { BOARDS, ageOptions, buildSchemas, errorMap, gradeOptions, STUDENT_FIELDS } from "@/lib/schema";
@@ -12,6 +12,7 @@ import { metaCookies, readAttribution } from "@/lib/attribution";
 import { trackLead } from "@/lib/track";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { CheckboxField, SelectField, TextField } from "./fields";
+import { PaymentStep } from "./PaymentStep";
 
 type Values = {
   student_name: string;
@@ -63,7 +64,10 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
   const draftKey = `bo_draft_${preset ?? "apply"}`;
   const [programId, setProgramId] = useState<ProgramId | null>(preset ?? initialHouse ?? null);
   const program = getProgram(programId);
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  /** Booking saved at step 2 and waiting for payment (hackathon only) */
+  const [paidLead, setPaidLead] = useState<string | null>(null);
+  const pendingKey = `bo_pending_payment_${preset ?? "apply"}`;
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -87,11 +91,19 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
         if (!preset && d.programId && getProgram(d.programId)) setProgramId(d.programId);
         if (d.leadId) leadIdRef.current = d.leadId;
       }
+      const pending = mode === "booking" ? sessionStorage.getItem(pendingKey) : null;
+      if (pending) {
+        const pd = JSON.parse(pending);
+        if (pd.leadId) {
+          setPaidLead(pd.leadId);
+          setStep(3);
+        }
+      }
     } catch {
       /* ignore */
     }
     restored.current = true;
-  }, [draftKey, preset]);
+  }, [draftKey, preset, mode, pendingKey]);
 
   // The pop up and the page form share one draft: when one closes, the other picks up what was typed.
   useEffect(() => {
@@ -101,13 +113,18 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
       try {
         const raw = sessionStorage.getItem(draftKey);
         if (raw) setValues((v) => ({ ...EMPTY, ...JSON.parse(raw).values, consent: v.consent }));
+        const pending = sessionStorage.getItem(pendingKey);
+        if (pending && JSON.parse(pending).leadId) {
+          setPaidLead(JSON.parse(pending).leadId);
+          setStep(3);
+        }
       } catch {
         /* ignore */
       }
     };
     window.addEventListener("bo:draft-sync", onSync);
     return () => window.removeEventListener("bo:draft-sync", onSync);
-  }, [draftKey, idPrefix]);
+  }, [draftKey, idPrefix, pendingKey]);
 
   useEffect(() => {
     if (!restored.current) return;
@@ -237,6 +254,18 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
         } catch {
           /* ignore */
         }
+        if (mode === "booking") {
+          try {
+            sessionStorage.setItem(pendingKey, JSON.stringify({ leadId, programId: program.id }));
+          } catch {
+            /* ignore */
+          }
+          setPaidLead(leadId);
+          setStep(3);
+          setStatus("idle");
+          scrollToForm();
+          return;
+        }
         router.push(`/apply/thank-you?program=${program.id}`);
         return;
       }
@@ -266,9 +295,40 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
   }
 
   const L = f.labels;
-  const totalSteps = 2;
+  const totalSteps = mode === "booking" ? 3 : 2;
   const pickerHouses = houses();
   const whatsappText = `Hi BeOutlier. I tried to apply for ${program?.title ?? "Summer 2027"} for ${values.student_name || "my child"} and the form did not go through.`;
+
+  const stepName = step === 1 ? f.stepStudent : step === 2 ? f.stepParent : f.stepPayment;
+  const progress = (
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <p className="label text-ink-muted">
+          {f.stepOf(step, totalSteps)} · {stepName}
+        </p>
+        {program && !preset ? <p className="label text-ink">{program.houseName}</p> : null}
+      </div>
+      <div className="mt-4 h-px overflow-hidden bg-ink/12" aria-hidden="true">
+        <div className="h-full bg-ink transition-[width] duration-500" style={{ width: `${(step / totalSteps) * 100}%` }} />
+      </div>
+    </>
+  );
+
+  if (step === 3 && paidLead && program) {
+    return (
+      <div className="relative scroll-mt-24 border border-ink bg-white p-6 text-ink sm:p-10">
+        {progress}
+        <PaymentStep
+          leadId={paidLead}
+          programId={program.id}
+          title={program.title}
+          amount={program.fee.kind === "fixed" ? program.fee.amount : 0}
+          amountLabel={feeText(program.fee) ?? ""}
+          idPrefix={idPrefix}
+        />
+      </div>
+    );
+  }
 
   return (
     <form
@@ -316,15 +376,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
         </fieldset>
       ) : null}
 
-      <div className="flex items-center justify-between gap-3">
-        <p className="label text-ink-muted">
-          {f.stepOf(step, totalSteps)} · {step === 1 ? f.stepStudent : f.stepParent}
-        </p>
-        {program && !preset ? <p className="label text-ink">{program.houseName}</p> : null}
-      </div>
-      <div className="mt-4 h-px overflow-hidden bg-ink/12" aria-hidden="true">
-        <div className="h-full bg-ink transition-[width] duration-500" style={{ width: step === 1 ? "50%" : "100%" }} />
-      </div>
+      {progress}
 
       {step === 1 ? (
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -371,7 +423,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
               {f.back}
             </Button>
             <Button type="submit" variant="ink" size="lg" className="flex-1" disabled={status === "sending"} aria-busy={status === "sending"}>
-              {status === "sending" ? f.sending : mode === "booking" ? "Book a seat" : "Apply for Summer 2027"}
+              {status === "sending" ? f.sending : mode === "booking" ? "Continue to payment" : "Apply for Summer 2027"}
             </Button>
           </div>
         </div>

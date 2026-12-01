@@ -327,7 +327,7 @@ export default function HackathonPage() {
             { label: "Certificate", value: "A numbered BeOutlier certificate, signed and stamped, for every student." },
             { label: "Meals", value: "Not included. Please send a packed lunch and water." },
             { label: "Supervision", value: "1 mentor for every 9 students." },
-            { label: "Fee", value: `${fee} per student. Paid online at booking.` },
+            { label: "Fee", value: `${fee} per student. Paid by UPI as the last step of the booking form.` },
             { label: "Booking closes", value: `${deadline.label}, or when all ${total} seats are filled.` },
           ]}
         />

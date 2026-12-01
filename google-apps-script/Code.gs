@@ -28,6 +28,7 @@ var HACKATHON_SEATS = 51;
 
 var WHATSAPP_DISPLAY = '+91 88286 90027';
 var WHATSAPP_LINK = 'https://wa.me/918828690027';
+var UPI_ID = 'dubeyishan402-1@okicici';
 
 // ---------------------------------------------------------------- entry points
 
@@ -57,6 +58,38 @@ function doPost(e) {
       console.error('COUNT_ERROR', err);
       return out_({ ok: false, error: 'count_error' });
     }
+  }
+
+  // Hackathon UPI payment (added 1 December 2026): the parent gives the 12 digit UPI reference
+  // after paying. It goes into that booking's notes; the team matches it and marks the row Paid.
+  if (body.action === 'payment') {
+    var pid = String(body.lead_id || '');
+    var utr = String(body.utr || '').replace(/\s+/g, '');
+    if (!/^BO-\d{6}-[A-Z2-7]{6}$/.test(pid) || !/^\d{12}$/.test(utr)) return out_({ ok: false, error: 'bad_payment' });
+    var plock = LockService.getScriptLock();
+    var paid = {};
+    try {
+      plock.waitLock(20000);
+      var psheet = leadsSheet_();
+      var cell = psheet.getRange('A:A').createTextFinder(pid).matchEntireCell(true).findNext();
+      if (!cell) return out_({ ok: false, error: 'not_found' });
+      var prow = cell.getRow();
+      var values = psheet.getRange(prow, 1, 1, HEADERS.length).getValues()[0];
+      HEADERS.forEach(function (h, i) { paid[h] = values[i]; });
+      var notesCol = HEADERS.indexOf('notes') + 1;
+      var note = 'UPI ref ' + utr + ' (' + clean_(body.submitted_at_ist) + ', to verify)';
+      var before = String(psheet.getRange(prow, notesCol).getValue() || '');
+      psheet.getRange(prow, notesCol).setValue(before ? before + ' | ' + note : note);
+      SpreadsheetApp.flush();
+    } catch (err) {
+      console.error('PAYMENT_SHEET_ERROR', err, pid, utr);
+      return out_({ ok: false, error: 'sheet_error' });
+    } finally {
+      plock.releaseLock();
+    }
+    try { sendPaymentTeamEmail_(paid, utr, props); } catch (err) { console.error('PAYMENT_TEAM_EMAIL_FAILED', err); }
+    try { sendPaymentParentEmail_(paid, utr, props); } catch (err) { console.error('PAYMENT_PARENT_EMAIL_FAILED', err); }
+    return out_({ ok: true });
   }
 
   var lead = body.lead || {};
@@ -221,9 +254,7 @@ function sendParentEmail_(lead, props) {
     lines = [
       'Hello ' + lead.parent_name + ',',
       first + "'s details for the " + lead.program + ' are in. 26 and 27 December, The Green Acres Academy, Chembur. 10 am to 7 pm, both days.',
-      lead._payment_url
-        ? 'The seat is held once the payment of ' + (lead._fee || 'the fee') + ' goes through. If you have not paid yet, use the button below.'
-        : 'We will call you to confirm the booking and share the payment link.',
+      'The booking is complete once the payment of ' + (lead._fee || 'the fee') + ' is made by UPI on the booking page. If you did not finish paying there, pay to the UPI ID ' + UPI_ID + ' and WhatsApp us the 12 digit UPI reference number with your booking reference.',
       'Booking reference: ' + lead.lead_id,
       'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
     ];
@@ -233,7 +264,7 @@ function sendParentEmail_(lead, props) {
       'Hello ' + lead.parent_name + ',',
       first + "'s application to the " + lead.program + (lead.house ? ' (' + lead.house + ')' : '') + ' is in.',
       'What happens next. One: the aptitude test. The link reaches this email and your WhatsApp. Nothing to memorise. Two: a screening call. We want to hear how ' + first + ' thinks. Three: a letter. Selected or not.',
-      '85 out of 100 applicants will not make it. Every application is read.',
+      'Only 15 out of 100 will make it to the fellowship. Every application is read.',
       'Application reference: ' + lead.lead_id,
       'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
     ];
@@ -256,6 +287,56 @@ function sendParentEmail_(lead, props) {
     subject: subject,
     htmlBody: html,
     body: lines.join('\n\n') + (isBooking && lead._payment_url ? '\n\nPay here: ' + lead._payment_url : '') + '\n\nBeOutlier',
+    name: 'BeOutlier',
+    replyTo: team
+  });
+}
+
+/** Team alert: a parent says they paid. Match the UPI reference in the UPI app, then mark the row Paid. */
+function sendPaymentTeamEmail_(row, utr, props) {
+  var to = props.getProperty('TEAM_EMAIL') || 'teambeoutlier@gmail.com';
+  var digits = String(row.parent_whatsapp || '').replace(/\D/g, '');
+  var html =
+    '<div style="font-family:Arial,sans-serif;color:#25282A">' +
+    '<p style="font-size:18px;font-weight:bold;margin:0 0 12px">Payment to verify: ' + esc_(row.student_name) + '</p>' +
+    '<p style="font-size:15px;margin:0 0 8px">UPI reference: <b style="font-family:monospace;font-size:17px">' + esc_(utr) + '</b></p>' +
+    '<p style="font-size:15px;margin:0 0 8px">Booking: ' + esc_(row.lead_id) + ' · ' + esc_(row.program) + '</p>' +
+    '<p style="font-size:15px;margin:0 0 16px">Parent: ' + esc_(row.parent_name) + ' · ' + esc_(row.parent_whatsapp) + ' · ' + esc_(row.parent_email) + '</p>' +
+    '<p style="margin:0 0 16px"><a href="https://wa.me/' + digits + '" style="display:inline-block;background:#6CD4B1;color:#25282A;font-weight:bold;padding:10px 16px;border-radius:8px;text-decoration:none;border:2px solid #25282A">WhatsApp ' + esc_(row.parent_name) + '</a></p>' +
+    '<p style="font-size:13px;color:#62686B">Check this reference in the UPI app for ' + esc_(UPI_ID) + '. When the money is there, set the status to Paid in the Leads tab and add the parent to the WhatsApp community.</p>' +
+    '</div>';
+  MailApp.sendEmail({
+    to: to,
+    subject: 'Payment to verify: ' + row.student_name + ' · UPI ref ' + utr,
+    htmlBody: html,
+    name: 'BeOutlier Leads',
+    replyTo: row.parent_email || to
+  });
+}
+
+/** Parent note: reference received, next step is the WhatsApp community. */
+function sendPaymentParentEmail_(row, utr, props) {
+  if (!row.parent_email) return;
+  var team = props.getProperty('TEAM_EMAIL') || 'teambeoutlier@gmail.com';
+  var first = String(row.student_name || '').split(' ')[0] || 'your child';
+  var lines = [
+    'Hello ' + row.parent_name + ',',
+    first + "'s application for the " + row.program + ' is complete. We have your UPI reference ' + utr + ' and will match it to the payment.',
+    'Once it is verified, we will add your WhatsApp number to the BeOutlier Robotics Hackathon community. Every update reaches you there: the schedule, what to bring, and reminders before 26 December.',
+    'Booking reference: ' + row.lead_id,
+    'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
+  ];
+  var html =
+    '<div style="font-family:Arial,sans-serif;color:#25282A;max-width:560px">' +
+    '<p style="font:bold 22px Impact,Arial Narrow,sans-serif;letter-spacing:0.5px;margin:0 0 20px">BE OUTLIER</p>' +
+    lines.map(function (l) { return '<p style="font-size:15px;line-height:1.5;margin:0 0 14px">' + esc_(l) + '</p>'; }).join('') +
+    '<p style="font-size:15px;margin:20px 0 0">BeOutlier<br><span style="color:#62686B">Think.Learn.Create</span></p>' +
+    '</div>';
+  MailApp.sendEmail({
+    to: row.parent_email,
+    subject: first + "'s application is complete",
+    htmlBody: html,
+    body: lines.join('\n\n') + '\n\nBeOutlier',
     name: 'BeOutlier',
     replyTo: team
   });

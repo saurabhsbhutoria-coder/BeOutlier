@@ -185,7 +185,7 @@ Included: the full kit, 16 components. Your child keeps it.
 Certificate: a numbered BeOutlier certificate, signed and stamped, for every student.
 Meals: not included. Please send a packed lunch and water.
 Supervision: 1 mentor for every 9 students.
-Fee: ₹7,999 per student. Paid online at booking.
+Fee: ₹7,999 per student. Paid by UPI as the last step of the booking form.
 Booking closes: 15 December, or when all 51 seats are filled.
 
 **Close**
@@ -195,8 +195,11 @@ Booking closes: 15 December, or when all 51 seats are filled.
 **Form**
 Student name, age, school, parent's phone, city. Optional: "Coming with friends? Add their names."
 
+**Payment** (step 3 of 3, added 1 December 2026)
+Step 2 saves the booking to the Sheet (status New), then the form moves to payment: BeOutlier's Google Pay QR (public/media/hackathon/upi-qr.png, decoded: pays dubeyishan402-1@okicici ₹7,999), the UPI ID with a copy button, and on phones an "Open a UPI app" button with the same UPI link. The parent enters the 12 digit UPI reference; it is written to the booking's notes ("UPI ref ..., to verify"), the team gets a "Payment to verify" email and the parent a "complete" email. The team checks the reference in the UPI app and sets the status to Paid. Settings in content/site.ts (hackathonUpi).
+
 **After booking**
-Thank you page introduces the House of Engineers and links to /engineers.
+/hackathon/complete: "Application complete." The next step is the WhatsApp community: once the payment is verified, the parent's WhatsApp number is added to the BeOutlier Robotics Hackathon community for every update. Shows the booking and UPI references. (Replaces the old thank you page for bookings.)
 
 ---
 

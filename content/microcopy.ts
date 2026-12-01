@@ -9,6 +9,7 @@ export const microcopy = {
   form: {
     stepStudent: "The student",
     stepParent: "The parent",
+    stepPayment: "Payment",
     stepOf: (n: number, total: number) => `Step ${n} of ${total}`,
     pickHouse: "Pick your house",
     pickHouseHint: "You can apply to one house per form.",
