@@ -104,7 +104,7 @@ export default function HackathonPage() {
   const p = program;
   const fee = feeText(p.fee);
   const deadline = p.deadline ?? { iso: "2026-12-15T23:59:59+05:30", label: "15 December" };
-  const total = p.seats.total ?? 51;
+  const total = p.seats.total ?? 30;
   const hasQuotes = hackathonTestimonials.length > 0;
   const n = (i: number) => String(i).padStart(2, "0");
 

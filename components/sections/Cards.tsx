@@ -5,7 +5,7 @@ import { StatusBadge } from "@/components/ui/bits";
 import { ctaLabel, detailsLine, eligibilityText, feeText, seatsText, type Program } from "@/content/programs";
 import { iitBombayTag } from "@/content/site";
 
-/** Home top strip: "Robotics Hackathon. Mumbai. 26 and 27 December. 51 seats. [Book a seat]" */
+/** Home top strip: "Robotics Hackathon. Mumbai. 26 and 27 December. 30 seats. [Book a seat]" */
 export function TopStrip({ program }: { program: Program }) {
   const line = [program.title, program.placeLine, program.datesLine].filter(Boolean).join(". ") + ".";
   const seats = seatsText(program);

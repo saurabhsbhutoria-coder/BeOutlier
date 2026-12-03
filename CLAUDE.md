@@ -63,7 +63,7 @@ The hackathon is open to all. No test, no call.
 ## 7. Home page
 
 **Top strip**
-Robotics Hackathon. Mumbai. 26 and 27 December. 51 seats. [Book a seat] → /hackathon
+Robotics Hackathon. Mumbai. 26 and 27 December. 30 seats. [Book a seat] → /hackathon
 
 **Hero**
 A school beyond classrooms.
@@ -131,10 +131,10 @@ Build a robot that thinks.
 [IIT Bombay tag with logo] Mentored by folks from IIT Bombay
 Robotics and AI Hackathon. 26 and 27 December. The Green Acres Academy, Chembur.
 Ages 14 to 19. Every student builds their own robot. No experience needed.
-₹7,999 per student. 51 seats. Booking closes 15 December. [Book a seat]
+₹7,999 per student. 30 seats. Booking closes 15 December. [Book a seat]
 
 **Seats and deadline** (30 November 2026, straight under the hero and again in the close)
-Booking closes 15 December (content/programs.ts, deadline), with a days to go countdown. Seats filled out of 51 come live from the booking forms in the Google Sheet (Apps Script action "count", app/api/seats, cached for a minute). It counts forms filled, not payments, plus offline applications BeOutlier has taken (content/programs.ts, seats.offline: 30 as of 30 November 2026; update it whenever the offline number changes). If the count cannot load, only the total and the deadline show.
+Booking closes 15 December (content/programs.ts, deadline), with a days to go countdown. Seats filled out of 30 (cut from 51 on 3 December 2026, after 14 applications were rejected) come live from the booking forms in the Google Sheet (Apps Script action "count", app/api/seats, cached for a minute). It counts forms filled, not payments, plus offline applications BeOutlier has taken (content/programs.ts, seats.offline: 14 as of 3 December 2026, so 7 forms + 14 = 21 filled; update it whenever the offline number changes). If the count cannot load, only the total and the deadline show.
 
 **01. What is at stake** (moved to the top 30 November 2026: parents look for the return first; mint band)
 ₹20,000 in cash prizes. The top 3 projects win, decided by the judges at the final demos on Day 2. Podium: 1st ₹10,000, 2nd ₹6,000, 3rd ₹4,000 (split confirmed by BeOutlier, 26 November 2026). For the best builders: internship opportunities with stalwarts in AI and engineering. Win or not: every student keeps the full kit, 16 components, and a numbered certificate. Techfest is no longer named anywhere on the site.
@@ -186,10 +186,10 @@ Certificate: a numbered BeOutlier certificate, signed and stamped, for every stu
 Meals: not included. Please send a packed lunch and water.
 Supervision: 1 mentor for every 9 students.
 Fee: ₹7,999 per student. Paid by UPI as the last step of the booking form.
-Booking closes: 15 December, or when all 51 seats are filled.
+Booking closes: 15 December, or when all 30 seats are filled.
 
 **Close**
-51 seats. Booking closes 15 December.
+30 seats. Booking closes 15 December.
 [Book a seat] [seats filled and days to go]
 
 **Form**

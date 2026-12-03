@@ -4,7 +4,7 @@
  *
  * HOW TO UPDATE (see SETUP.md, step 8):
  * - status: "open" | "closing_soon" | "waitlist" | "sold_out"
- * - seats.left: set a number to show "N of 51 seats left". Leave null to hide.
+ * - seats.left: set a number to show "N of 30 seats left". Leave null to hide.
  *   Seat counts are typed by hand. Never compute or fake them.
  */
 
@@ -104,8 +104,9 @@ export const programs: Program[] = [
     venue: "The Green Acres Academy, Chembur",
     eligibility: { kind: "age", min: 14, max: 19 },
     fee: { kind: "fixed", amount: 7999 },
-    // offline: applications taken outside the website, added to the live form count (BeOutlier, 30 November 2026: 30)
-    seats: { total: 51, left: null, offline: 30 },
+    // Seats cut to 30 (BeOutlier, 3 December 2026; 14 applications rejected). 21 filled: 7 booking forms in the Sheet + 14 offline.
+    // offline: applications taken outside the website, added to the live form count. Update it when the offline number changes.
+    seats: { total: 30, left: null, offline: 14 },
     // Booking deadline (BeOutlier, 30 November 2026)
     deadline: { iso: "2026-12-15T23:59:59+05:30", label: "15 December" },
     selective: false,
@@ -240,7 +241,7 @@ export function detailsLine(p: Program): string {
   return parts.filter(Boolean).join(". ");
 }
 
-/** "51 seats." or "12 of 51 seats left." */
+/** "30 seats." or "12 of 30 seats left." */
 export function seatsText(p: Program): string | null {
   const { total, left } = p.seats;
   if (total == null) return null;
