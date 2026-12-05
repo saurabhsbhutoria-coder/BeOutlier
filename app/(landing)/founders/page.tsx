@@ -15,7 +15,7 @@ import { StickyApplyBar } from "@/components/layout/StickyApplyBar";
 import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { ctaLabel, eligibilityText, feeText, getProgram } from "@/content/programs";
 import { peopleFor } from "@/content/people";
-import { foundersHero, foundersMedia as m } from "@/content/media";
+import { foundersHero, foundersMedia as m, storyVideo } from "@/content/media";
 import { numbers } from "@/content/about";
 
 const program = getProgram("founders");
@@ -144,12 +144,21 @@ export default function FoundersPage() {
                 label: "Students negotiating with vendors in the wholesale market",
                 caption: "Day 5, in the wholesale market. Tap for sound.",
               },
-              { kind: "photo", ...m.team },
               {
                 kind: "video",
                 ...m.pitchReel,
-                label: "Students pitching and selling their brands",
-                caption: "Pitching and selling. Tap for sound.",
+                label: "Students building and pitching their brands",
+                caption: "Building and pitching the brand. Tap for sound.",
+              },
+              {
+                kind: "video",
+                mp4: storyVideo.mp4,
+                poster: storyVideo.poster,
+                width: storyVideo.width,
+                height: storyVideo.height,
+                hasAudio: storyVideo.hasAudio,
+                label: "Last summer's flea market",
+                caption: "Last summer's flea market. Tap for sound.",
               },
             ]}
           />
