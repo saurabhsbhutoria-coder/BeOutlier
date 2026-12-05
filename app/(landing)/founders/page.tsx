@@ -170,8 +170,8 @@ export default function FoundersPage() {
         <SectionHead
           index="03"
           label="A day at the fellowship"
-          title="Learn it at 11. Use it by 4."
-          intro="The same rhythm all ten days, so students always know what is next and parents know when to pick up."
+          title="Every day, 11 am to 4 pm."
+          intro="A masterclass in the morning, lunch, then a workshop where students use what they just learned on their own brand. The same rhythm for all ten days."
         />
         <DayRhythm />
       </Section>
