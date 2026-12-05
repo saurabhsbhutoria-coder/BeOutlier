@@ -70,6 +70,10 @@ export const homeHero: {
   desktop?: { mp4: string; poster: string };
 } = {
   mobile: { mp4: "/media/home/hero-mobile.mp4", poster: "/media/home/hero-mobile-poster.jpg" },
+  // Desktop (5 December 2026): DesktopVideosSummer 2025.mp4, letterbox bars cropped and its black
+  // frames cut out (0 to 0.6 s, 20.5 to 21.95 s, the last 0.2 s) so the loop never flashes black.
+  // 1920 wide, muted, no sound track. Desktop goes full bleed once this is set.
+  desktop: { mp4: "/media/home/hero-desktop.mp4", poster: "/media/home/hero-desktop.jpg" },
 };
 
 /**

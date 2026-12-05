@@ -65,7 +65,7 @@ The hackathon is open to all. No test, no call.
 **Top strip**
 Robotics Hackathon. Mumbai. 26 and 27 December. 30 seats. [Book a seat] → /hackathon
 
-**Hero**
+**Hero** (5 December 2026: desktop now plays a full bleed muted loop from Desktop\Videos\Summer 2025.mp4 with its black frames and letterbox bars removed, public/media/home/hero-desktop.mp4; phones keep the flea market loop)
 A school beyond classrooms.
 Experiential learning for India's curious teenagers.
 [Apply for Summer 2027]

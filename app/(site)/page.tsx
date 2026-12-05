@@ -93,7 +93,10 @@ export default function HomePage() {
         {homeHero.mobile || homeHero.desktop ? (
           <div className={fullBleedDesktop ? "" : "lg:hidden"}>
             <HeroVideo mobile={homeHero.mobile} desktop={homeHero.desktop} />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/30 to-ink/90" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/30 to-ink/90 lg:bg-gradient-to-r lg:from-ink/85 lg:via-ink/50 lg:to-ink/15"
+            />
           </div>
         ) : null}
         <div
@@ -103,7 +106,7 @@ export default function HomePage() {
               : "lg:min-h-0 lg:grid-cols-[1.5fr_1fr] lg:content-center lg:items-end lg:py-20"
           }`}
         >
-          <div className="[text-shadow:0_2px_24px_rgb(26_28_30/0.5)] lg:[text-shadow:none]">
+          <div className={`[text-shadow:0_2px_24px_rgb(26_28_30/0.5)] ${fullBleedDesktop ? "" : "lg:[text-shadow:none]"}`}>
             <p className="label flex items-center gap-2.5 text-white/80 sm:hidden">
               <span className="dot" aria-hidden="true" />
               Summer 2027 <span className="opacity-60">· Mumbai · Pune · Goa</span>
