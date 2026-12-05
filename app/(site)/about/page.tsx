@@ -68,7 +68,7 @@ export default function AboutPage() {
       {/* Vision */}
       <Section tone="mint">
         <Eyebrow label="Our vision" index="01" />
-        <h2 className="display mt-8 max-w-6xl text-[2.9rem] leading-[0.92] sm:text-7xl lg:text-[clamp(72px,6.4vw,112px)]">
+        <h2 className="display mt-8 max-w-5xl text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[clamp(56px,5.2vw,88px)]">
           {vision}
         </h2>
       </Section>
