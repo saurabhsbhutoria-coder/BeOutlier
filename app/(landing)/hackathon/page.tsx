@@ -8,6 +8,7 @@ import { KitFlow, KitGrid } from "@/components/sections/Kit";
 import { SeatTracker } from "@/components/sections/SeatTracker";
 import { TrackArt, type TrackArtName } from "@/components/sections/TrackArt";
 import { ParentQuotes } from "@/components/sections/ParentQuotes";
+import { ReferralBand } from "@/components/sections/Referral";
 import { DayPlan, InfoTable, NumberedList } from "@/components/ui/Lists";
 import { Section, Stack } from "@/components/ui/bits";
 import { Reveal } from "@/components/ui/Reveal";
@@ -192,6 +193,9 @@ export default function HackathonPage() {
           </div>
         </div>
       </section>
+
+      {/* Referral rewards, right after the prizes: the second money question parents ask */}
+      <ReferralBand />
 
       <Section tone="white">
         <Heading label="The challenge" index="02" lines={["Four problem statements.", "You take one."]} />

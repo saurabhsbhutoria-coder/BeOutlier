@@ -48,6 +48,7 @@ export const STUDENT_FIELDS = [
   "city",
   "preferred_campus",
   "friends",
+  "referred_by",
 ] as const;
 
 export const PARENT_FIELDS = ["parent_name", "parent_whatsapp", "parent_email", "consent"] as const;
@@ -66,6 +67,7 @@ export function buildSchemas(p: Program) {
       ? pick(campuses, e.preferred_campus)
       : z.string().max(0).optional().default(""),
     friends: z.string().trim().max(300).optional().default(""),
+    referred_by: z.string().trim().max(120).optional().default(""),
   });
 
   const parent = z.object({

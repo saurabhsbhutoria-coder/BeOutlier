@@ -20,6 +20,7 @@ export const microcopy = {
       "I am the parent or guardian and I agree to BeOutlier contacting me about this application.",
     privacyLink: "Read how we use your data",
     friendsHint: "Everyone builds their own robot. We will try to seat friends together.",
+    referredHint: "If a friend told you about the hackathon, add their name so they get their referral reward.",
     phoneHint: "We send updates on WhatsApp.",
     labels: {
       student_name: "Student name",
@@ -30,6 +31,7 @@ export const microcopy = {
       city: "City",
       preferred_campus: "Preferred campus",
       friends: "Coming with friends? Add their names.",
+      referred_by: "Referred by a friend? Their name.",
       parent_name: "Parent name",
       parent_whatsapp: "Phone number",
       parent_email: "Email",

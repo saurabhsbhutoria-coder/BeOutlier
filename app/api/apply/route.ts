@@ -92,6 +92,7 @@ export async function POST(req: NextRequest) {
     city: d.city,
     preferred_campus: d.preferred_campus ?? "",
     friends: d.friends ?? "",
+    referred_by: d.referred_by ?? "",
     parent_name: d.parent_name,
     parent_whatsapp: toE164(d.parent_whatsapp),
     parent_email: d.parent_email,

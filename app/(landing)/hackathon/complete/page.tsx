@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow, Stack } from "@/components/ui/bits";
+import { ReferralTiers } from "@/components/sections/Referral";
 import { getProgram } from "@/content/programs";
 import { site, whatsappLink } from "@/content/site";
-import { PaymentReference } from "./PaymentReference";
+import { PaymentReference, ShareWithFriends } from "./PaymentReference";
 
 export const metadata: Metadata = {
-  title: "Application complete",
+  title: "Application submitted",
   robots: { index: false, follow: false },
 };
 
 /**
- * After step 3 of the hackathon booking (UPI reference given). Added
- * 1 December 2026: the next step is the WhatsApp community.
+ * After step 3 of the hackathon booking (the parent ticked "I have paid").
+ * Simplified 8 December 2026: the message is the WhatsApp community, then the
+ * referral rewards with a ready to forward WhatsApp message.
  */
 export default function HackathonCompletePage() {
   const p = getProgram("hackathon");
@@ -22,10 +24,10 @@ export default function HackathonCompletePage() {
     <>
       <section className="bg-mint text-ink">
         <div className="shell py-16 sm:py-24">
-          <Eyebrow label={p?.title ?? "Robotics Hackathon"} index="Booking" />
-          <Stack as="h1" lines={["Application", "complete."]} className="mt-5 text-6xl sm:text-8xl lg:text-[9rem]" />
-          <p className="mt-6 max-w-xl text-xl leading-snug sm:text-2xl">
-            Thank you. We have your payment reference and will match it to the payment.
+          <Eyebrow label={p?.title ?? "Robotics Hackathon"} index="Application submitted" />
+          <Stack as="h1" lines={["Thank you.", "You are in."]} className="mt-5 text-6xl sm:text-8xl lg:text-[9rem]" />
+          <p className="mt-6 max-w-2xl text-xl leading-snug sm:text-2xl">
+            Your application is submitted. The seat is confirmed as soon as we see the payment.
           </p>
           <PaymentReference />
         </div>
@@ -33,7 +35,7 @@ export default function HackathonCompletePage() {
 
       <section className="on-dark bg-ink text-white">
         <div className="shell py-16 sm:py-20">
-          <div className="grid gap-8 rounded-[22px] border border-white/15 bg-white/[0.06] p-6 sm:p-10 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12">
+          <div className="grid gap-8 rounded-[28px] bg-white/[0.06] p-6 ring-1 ring-white/15 sm:p-10 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12">
             <span className="grid size-20 place-items-center rounded-full bg-mint text-ink sm:size-24" aria-hidden="true">
               <svg viewBox="0 0 24 24" className="size-10 sm:size-12">
                 <path
@@ -43,19 +45,18 @@ export default function HackathonCompletePage() {
               </svg>
             </span>
             <div>
-              <p className="label text-mint">What happens next</p>
-              <p className="display mt-3 text-4xl leading-[0.95] sm:text-6xl">You will be added to our WhatsApp community.</p>
+              <p className="label text-mint">From here onwards</p>
+              <p className="display mt-3 text-4xl leading-[0.95] sm:text-6xl">We&apos;ll see you on WhatsApp.</p>
               <p className="mt-4 max-w-2xl text-lg leading-snug text-white/80">
-                Once the payment is verified, we add the parent&apos;s WhatsApp number from the form to the BeOutlier Robotics
-                Hackathon community. Every update reaches you there: the schedule, what to bring, and reminders before the
-                day.
+                We will add the parent&apos;s WhatsApp number from the form to the BeOutlier Robotics Hackathon community.
+                Every update reaches you there from now on: the schedule, what to bring, and reminders before the day.
               </p>
             </div>
           </div>
 
           <ol className="mt-10 grid gap-3 sm:grid-cols-3">
             {[
-              { t: "Payment verified.", d: "We match your UPI reference to the payment." },
+              { t: "Payment checked.", d: "We match your payment and confirm the seat." },
               { t: "Added to the community.", d: "On the WhatsApp number you gave in the form." },
               { t: "See you there.", d: when },
             ].map((s, i) => (
@@ -66,13 +67,33 @@ export default function HackathonCompletePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <ButtonLink href={whatsappLink("Hi BeOutlier. I just booked a seat at the Robotics Hackathon.")} variant="mint" size="lg" target="_blank" rel="noopener">
-              WhatsApp us
+      <section className="bg-white text-ink">
+        <div className="shell py-16 sm:py-20">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+            <div>
+              <p className="label flex items-center gap-2.5">
+                <span className="dot" aria-hidden="true" />
+                Bring your friends
+              </p>
+              <h2 className="display mt-5 text-[2.6rem] leading-[0.95] sm:text-6xl">Earn up to ₹1,800 in cash.</h2>
+              <p className="mt-4 max-w-md text-lg leading-snug text-ink-muted">
+                Forward the message below. When friends book and pay, they add your name under &ldquo;Referred by&rdquo;.
+              </p>
+              <div className="mt-6">
+                <ShareWithFriends />
+              </div>
+            </div>
+            <ReferralTiers tone="light" />
+          </div>
+          <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-ink/15 pt-8">
+            <ButtonLink href={whatsappLink("Hi BeOutlier. I just booked a seat at the Robotics Hackathon.")} variant="ink" target="_blank" rel="noopener">
+              Questions? WhatsApp us
             </ButtonLink>
-            <p className="text-sm text-white/70">
-              Questions before then? {site.whatsapp.display} or {site.email.display}
+            <p className="text-sm text-ink-muted">
+              {site.whatsapp.display} · {site.email.display}
             </p>
           </div>
         </div>

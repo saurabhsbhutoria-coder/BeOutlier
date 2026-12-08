@@ -23,6 +23,7 @@ type Values = {
   city: string;
   preferred_campus: string;
   friends: string;
+  referred_by: string;
   parent_name: string;
   parent_whatsapp: string;
   parent_email: string;
@@ -38,6 +39,7 @@ const EMPTY: Values = {
   city: "",
   preferred_campus: "",
   friends: "",
+  referred_by: "",
   parent_name: "",
   parent_whatsapp: "",
   parent_email: "",
@@ -222,6 +224,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
       ...values,
       preferred_campus: campuses.length ? values.preferred_campus : "",
       friends: isHackathon ? values.friends : "",
+      referred_by: isHackathon ? values.referred_by : "",
       program_id: program.id,
       lead_id: leadId,
       page_url: window.location.href.slice(0, 1000),
@@ -324,6 +327,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
           title={program.title}
           amount={program.fee.kind === "fixed" ? program.fee.amount : 0}
           amountLabel={feeText(program.fee) ?? ""}
+          studentName={values.student_name}
           idPrefix={idPrefix}
         />
       </div>
@@ -398,6 +402,11 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
           {isHackathon ? (
             <div className="sm:col-span-2">
               <TextField id={`${idPrefix}friends`} label={L.friends} value={values.friends} onChange={set("friends")} hint={f.friendsHint} optional maxLength={300} />
+            </div>
+          ) : null}
+          {isHackathon ? (
+            <div className="sm:col-span-2">
+              <TextField id={`${idPrefix}referred_by`} label={L.referred_by} value={values.referred_by} onChange={set("referred_by")} hint={f.referredHint} optional maxLength={120} />
             </div>
           ) : null}
           <div className="sm:col-span-2">

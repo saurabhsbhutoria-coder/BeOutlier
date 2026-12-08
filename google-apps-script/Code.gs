@@ -17,7 +17,8 @@ var HEADERS = [
   'student_name', 'grade', 'age', 'school', 'board', 'city', 'preferred_campus', 'friends',
   'parent_name', 'parent_whatsapp', 'parent_email', 'consent',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid',
-  'page_url', 'referrer', 'status', 'notes'
+  'page_url', 'referrer', 'status', 'notes',
+  'referred_by'
 ];
 
 var STATUSES = ['New', 'Test sent', 'Test done', 'Call done', 'Selected', 'Rejected', 'Enrolled', 'Paid'];
@@ -60,12 +61,18 @@ function doPost(e) {
     }
   }
 
-  // Hackathon UPI payment (added 1 December 2026): the parent gives the 12 digit UPI reference
-  // after paying. It goes into that booking's notes; the team matches it and marks the row Paid.
+  // Hackathon UPI payment (simplified 8 December 2026): the parent ticks "I have paid" and may
+  // attach the payment screenshot. The row is marked "paid, to verify" in notes; the screenshot is
+  // emailed to the team. The team checks the UPI app and sets the status to Paid.
   if (body.action === 'payment') {
     var pid = String(body.lead_id || '');
-    var utr = String(body.utr || '').replace(/\s+/g, '');
-    if (!/^BO-\d{6}-[A-Z2-7]{6}$/.test(pid) || !/^\d{12}$/.test(utr)) return out_({ ok: false, error: 'bad_payment' });
+    if (!/^BO-\d{6}-[A-Z2-7]{6}$/.test(pid) || body.paid !== true) return out_({ ok: false, error: 'bad_payment' });
+    var shot = null;
+    if (body.screenshot && body.screenshot.data) {
+      try {
+        shot = Utilities.newBlob(Utilities.base64Decode(String(body.screenshot.data)), String(body.screenshot.type || 'image/jpeg'), String(body.screenshot.name || ('payment-' + pid + '.jpg')));
+      } catch (err) { console.error('SCREENSHOT_DECODE_FAILED', err, pid); }
+    }
     var plock = LockService.getScriptLock();
     var paid = {};
     try {
@@ -77,18 +84,18 @@ function doPost(e) {
       var values = psheet.getRange(prow, 1, 1, HEADERS.length).getValues()[0];
       HEADERS.forEach(function (h, i) { paid[h] = values[i]; });
       var notesCol = HEADERS.indexOf('notes') + 1;
-      var note = 'UPI ref ' + utr + ' (' + clean_(body.submitted_at_ist) + ', to verify)';
+      var note = 'Marked paid by parent ' + clean_(body.submitted_at_ist) + (shot ? ', screenshot emailed' : ', no screenshot') + ' (to verify)';
       var before = String(psheet.getRange(prow, notesCol).getValue() || '');
       psheet.getRange(prow, notesCol).setValue(before ? before + ' | ' + note : note);
       SpreadsheetApp.flush();
     } catch (err) {
-      console.error('PAYMENT_SHEET_ERROR', err, pid, utr);
+      console.error('PAYMENT_SHEET_ERROR', err, pid);
       return out_({ ok: false, error: 'sheet_error' });
     } finally {
       plock.releaseLock();
     }
-    try { sendPaymentTeamEmail_(paid, utr, props); } catch (err) { console.error('PAYMENT_TEAM_EMAIL_FAILED', err); }
-    try { sendPaymentParentEmail_(paid, utr, props); } catch (err) { console.error('PAYMENT_PARENT_EMAIL_FAILED', err); }
+    try { sendPaymentTeamEmail_(paid, shot, props); } catch (err) { console.error('PAYMENT_TEAM_EMAIL_FAILED', err); }
+    try { sendPaymentParentEmail_(paid, props); } catch (err) { console.error('PAYMENT_PARENT_EMAIL_FAILED', err); }
     return out_({ ok: true });
   }
 
@@ -292,37 +299,41 @@ function sendParentEmail_(lead, props) {
   });
 }
 
-/** Team alert: a parent says they paid. Match the UPI reference in the UPI app, then mark the row Paid. */
-function sendPaymentTeamEmail_(row, utr, props) {
+/** Team alert: a parent ticked "I have paid". Check the UPI app (screenshot attached if they sent one), then mark the row Paid. */
+function sendPaymentTeamEmail_(row, shot, props) {
   var to = props.getProperty('TEAM_EMAIL') || 'teambeoutlier@gmail.com';
   var digits = String(row.parent_whatsapp || '').replace(/\D/g, '');
   var html =
     '<div style="font-family:Arial,sans-serif;color:#25282A">' +
     '<p style="font-size:18px;font-weight:bold;margin:0 0 12px">Payment to verify: ' + esc_(row.student_name) + '</p>' +
-    '<p style="font-size:15px;margin:0 0 8px">UPI reference: <b style="font-family:monospace;font-size:17px">' + esc_(utr) + '</b></p>' +
+    '<p style="font-size:15px;margin:0 0 8px">' + (shot ? 'Payment screenshot attached.' : 'No screenshot sent. Check the UPI app for ' + esc_(row.parent_name) + '.') + '</p>' +
     '<p style="font-size:15px;margin:0 0 8px">Booking: ' + esc_(row.lead_id) + ' · ' + esc_(row.program) + '</p>' +
-    '<p style="font-size:15px;margin:0 0 16px">Parent: ' + esc_(row.parent_name) + ' · ' + esc_(row.parent_whatsapp) + ' · ' + esc_(row.parent_email) + '</p>' +
-    '<p style="margin:0 0 16px"><a href="https://wa.me/' + digits + '" style="display:inline-block;background:#6CD4B1;color:#25282A;font-weight:bold;padding:10px 16px;border-radius:8px;text-decoration:none;border:2px solid #25282A">WhatsApp ' + esc_(row.parent_name) + '</a></p>' +
-    '<p style="font-size:13px;color:#62686B">Check this reference in the UPI app for ' + esc_(UPI_ID) + '. When the money is there, set the status to Paid in the Leads tab and add the parent to the WhatsApp community.</p>' +
+    '<p style="font-size:15px;margin:0 0 8px">Parent: ' + esc_(row.parent_name) + ' · ' + esc_(row.parent_whatsapp) + ' · ' + esc_(row.parent_email) + '</p>' +
+    (row.referred_by ? '<p style="font-size:15px;margin:0 0 8px">Referred by: <b>' + esc_(row.referred_by) + '</b> (referral reward once this payment is verified)</p>' : '') +
+    '<p style="margin:16px 0"><a href="https://wa.me/' + digits + '" style="display:inline-block;background:#6CD4B1;color:#25282A;font-weight:bold;padding:10px 16px;border-radius:8px;text-decoration:none;border:2px solid #25282A">WhatsApp ' + esc_(row.parent_name) + '</a></p>' +
+    '<p style="font-size:13px;color:#62686B">Check the payment in the UPI app for ' + esc_(UPI_ID) + '. When the money is there, set the status to Paid in the Leads tab and add the parent to the WhatsApp community.</p>' +
     '</div>';
-  MailApp.sendEmail({
+  var mail = {
     to: to,
-    subject: 'Payment to verify: ' + row.student_name + ' · UPI ref ' + utr,
+    subject: 'Payment to verify: ' + row.student_name + (shot ? ' · screenshot attached' : ''),
     htmlBody: html,
     name: 'BeOutlier Leads',
     replyTo: row.parent_email || to
-  });
+  };
+  if (shot) mail.attachments = [shot];
+  MailApp.sendEmail(mail);
 }
 
-/** Parent note: reference received, next step is the WhatsApp community. */
-function sendPaymentParentEmail_(row, utr, props) {
+/** Parent note: the booking is in, the next step is the WhatsApp community. */
+function sendPaymentParentEmail_(row, props) {
   if (!row.parent_email) return;
   var team = props.getProperty('TEAM_EMAIL') || 'teambeoutlier@gmail.com';
   var first = String(row.student_name || '').split(' ')[0] || 'your child';
   var lines = [
     'Hello ' + row.parent_name + ',',
-    first + "'s application for the " + row.program + ' is complete. We have your UPI reference ' + utr + ' and will match it to the payment.',
-    'Once it is verified, we will add your WhatsApp number to the BeOutlier Robotics Hackathon community. Every update reaches you there: the schedule, what to bring, and reminders before 26 December.',
+    first + "'s application for the " + row.program + ' is submitted. The seat is confirmed once we see the payment.',
+    'We will add your WhatsApp number to the BeOutlier Robotics Hackathon community. Every update reaches you there from now on: the schedule, what to bring, and reminders before 26 December.',
+    'Bring a friend: ₹500 when 1 friend books and pays, ₹1,100 for 2 friends, ₹1,800 for 3. Your friend just adds ' + first + "'s name in the booking form.",
     'Booking reference: ' + row.lead_id,
     'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
   ];
@@ -334,7 +345,7 @@ function sendPaymentParentEmail_(row, utr, props) {
     '</div>';
   MailApp.sendEmail({
     to: row.parent_email,
-    subject: first + "'s application is complete",
+    subject: first + "'s application is submitted",
     htmlBody: html,
     body: lines.join('\n\n') + '\n\nBeOutlier',
     name: 'BeOutlier',
@@ -351,6 +362,9 @@ function leadsSheet_() {
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     sheet.setFrozenRows(1);
+  } else if (String(sheet.getRange(1, HEADERS.length).getValue()) !== HEADERS[HEADERS.length - 1]) {
+    // A column was added to HEADERS (e.g. referred_by): write the header row again, nothing else moves.
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
   return sheet;
 }

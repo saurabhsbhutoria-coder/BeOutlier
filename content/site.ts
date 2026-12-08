@@ -86,3 +86,16 @@ export const hackathonUpi = {
   qr: "/media/hackathon/upi-qr.png",
   link: "upi://pay?pa=dubeyishan402-1@okicici&pn=Ishan&am=7999.00&cu=INR&aid=uGICAgICL5PWyHg",
 } as const;
+
+/**
+ * Hackathon referral rewards (BeOutlier, 8 December 2026). A student earns the
+ * reward when friends book and pay and enter the student's name in the
+ * "Referred by" field of the booking form.
+ */
+export const hackathonReferral = {
+  tiers: [
+    { friends: 1, reward: 500 },
+    { friends: 2, reward: 1100 },
+    { friends: 3, reward: 1800 },
+  ],
+} as const;

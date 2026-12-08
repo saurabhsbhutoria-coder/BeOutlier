@@ -195,11 +195,15 @@ Booking closes: 15 December, or when all 30 seats are filled.
 **Form**
 Student name, age, school, parent's phone, city. Optional: "Coming with friends? Add their names."
 
-**Payment** (step 3 of 3, added 1 December 2026)
-Step 2 saves the booking to the Sheet (status New), then the form moves to payment: BeOutlier's Google Pay QR (public/media/hackathon/upi-qr.png, decoded: pays dubeyishan402-1@okicici ₹7,999), the UPI ID with a copy button, and on phones an "Open a UPI app" button with the same UPI link. The parent enters the 12 digit UPI reference; it is written to the booking's notes ("UPI ref ..., to verify"), the team gets a "Payment to verify" email and the parent a "complete" email. The team checks the reference in the UPI app and sets the status to Paid. Settings in content/site.ts (hackathonUpi).
+**Payment** (step 3 of 3; simplified 8 December 2026 after parent feedback, no reference number any more)
+Step 2 saves the booking to the Sheet (status New). Step 3: BeOutlier's Google Pay QR (public/media/hackathon/upi-qr.png, pays dubeyishan402-1@okicici ₹7,999), the UPI ID as one big tap to copy button, and on phones an "Open a UPI app" button. An optional payment screenshot (shrunk on the phone, emailed to the team as an attachment). A required checkbox "I have paid ₹7,999."; the submit button stays inactive until it is ticked. The booking is confirmed only once the payment reaches BeOutlier. The row's notes get "Marked paid by parent ... (to verify)", the team gets a "Payment to verify" email, the parent an "application is submitted" email. The team checks the UPI app and sets the status to Paid. Settings in content/site.ts (hackathonUpi).
+Optional "Referred by a friend? Their name." field in step 1, saved to the referred_by column (added after notes).
+
+**Referral rewards** (8 December 2026, content/site.ts hackathonReferral)
+Cash to the student whose friends book and pay: 1 friend ₹500, 2 friends ₹1,100, 3 friends ₹1,800. The friend adds the student's name under "Referred by". Shown as a band straight after the prize pool, on the completion page with a ready to forward WhatsApp message, and in the parent email.
 
 **After booking**
-/hackathon/complete: "Application complete." The next step is the WhatsApp community: once the payment is verified, the parent's WhatsApp number is added to the BeOutlier Robotics Hackathon community for every update. Shows the booking and UPI references. (Replaces the old thank you page for bookings.)
+/hackathon/complete: "Thank you. You are in." Application submitted; the seat is confirmed once the payment is seen. From here onwards: the parent's WhatsApp number is added to the BeOutlier Robotics Hackathon community for every update. Then the referral rewards and a WhatsApp share button.
 
 ---
 
