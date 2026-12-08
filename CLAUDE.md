@@ -200,7 +200,7 @@ Step 2 saves the booking to the Sheet (status New). Step 3: BeOutlier's Google P
 Optional "Referred by a friend? Their name." field in step 1, saved to the referred_by column (added after notes).
 
 **Referral rewards** (8 December 2026, content/site.ts hackathonReferral)
-Cash to the student whose friends book and pay: 1 friend ₹500, 2 friends ₹1,100, 3 friends ₹1,800. The friend adds the student's name under "Referred by". Shown as a band straight after the prize pool, on the completion page with a ready to forward WhatsApp message, and in the parent email.
+Cash to the student whose friends book and pay: 1 friend ₹500, 2 friends ₹1,100, 3 friends ₹1,800. The friend adds the student's name under "Referred by". Shown only after the application is complete (BeOutlier, 8 December 2026): on the completion page with a ready to forward WhatsApp message, and in the email sent after payment. Never on the landing page. The form's "Referred by" hint does not mention the reward.
 
 **After booking**
 /hackathon/complete: "Thank you. You are in." Application submitted; the seat is confirmed once the payment is seen. From here onwards: the parent's WhatsApp number is added to the BeOutlier Robotics Hackathon community for every update. Then the referral rewards and a WhatsApp share button.

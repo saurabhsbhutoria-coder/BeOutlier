@@ -30,32 +30,3 @@ export function ReferralTiers({ tone = "dark" }: { tone?: "dark" | "light" }) {
     </ol>
   );
 }
-
-/** The referral band for the hackathon page, straight after the prize pool. */
-export function ReferralBand() {
-  const max = hackathonReferral.tiers[hackathonReferral.tiers.length - 1].reward;
-  return (
-    <section className="on-dark bg-ink text-white" id="referral">
-      <div className="shell py-16 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
-          <div>
-            <p className="label flex items-center gap-2.5 text-mint">
-              <span className="dot" aria-hidden="true" />
-              Bring your friends
-            </p>
-            <h2 className="display mt-5 text-[2.6rem] leading-[0.95] sm:text-6xl">
-              Earn up to {formatINR(max)}
-              <br />
-              in cash.
-            </h2>
-            <p className="mt-5 max-w-md text-lg leading-snug text-white/75">
-              When a friend books and pays, they add your name in the booking form under &ldquo;Referred by&rdquo;. The more
-              friends who book, the bigger the reward.
-            </p>
-          </div>
-          <ReferralTiers />
-        </div>
-      </div>
-    </section>
-  );
-}
