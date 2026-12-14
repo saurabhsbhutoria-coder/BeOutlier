@@ -41,7 +41,7 @@ export const microcopy = {
     },
     errors: {
       student_name: "Enter the student's full name.",
-      age: "Pick the student's age.",
+      age: "Enter the student's age in years, as a number.",
       grade: "Pick the student's grade.",
       school: "Enter the school name.",
       board: "Pick the school board.",

@@ -102,7 +102,8 @@ export const programs: Program[] = [
     datesLine: "26 and 27 December",
     cities: ["Mumbai"],
     venue: "The Green Acres Academy, Chembur",
-    eligibility: { kind: "age", min: 14, max: 19 },
+    // Grades 6 to 10 (BeOutlier, 14 December 2026; was ages 14 to 19)
+    eligibility: { kind: "grade", min: 6, max: 10 },
     fee: { kind: "fixed", amount: 7999 },
     // Seats cut to 30 (BeOutlier, 3 December 2026; 14 applications rejected). 21 filled: 7 booking forms in the Sheet + 14 offline. 14 December 2026: 8 more rejected; 22 filled = 14 forms counted in the Sheet + 8 offline.
     // offline: applications taken outside the website, added to the live form count. Update it when the offline number changes.
