@@ -59,7 +59,7 @@ export function DropCard({ program, eyebrow }: { program: Program; eyebrow: stri
   const facts: [string, string][] = [
     ["Venue", program.venue ?? program.placeLine],
     ["Timings", "10 am to 7 pm, both days"],
-    ["Ages", eligibilityText(program.eligibility)],
+    ["Who", eligibilityText(program.eligibility)],
     ["Fee", `${feeText(program.fee) ?? ""} per student. Full kit included`],
   ];
   return (
