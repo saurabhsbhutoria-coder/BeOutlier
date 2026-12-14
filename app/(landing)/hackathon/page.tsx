@@ -24,7 +24,7 @@ const program = getProgram("hackathon");
 export const metadata: Metadata = {
   title: "Robotics and AI Hackathon, Mumbai. 26 and 27 December.",
   description:
-    "A two day robotics and AI hackathon for ages 14 to 19 at The Green Acres Academy, Chembur. Every student builds their own robot and keeps the full kit. ₹20,000 prize pool for the top 3 projects. Mentored by folks from IIT Bombay. No experience needed.",
+    "A two day robotics and AI hackathon for students in grades 6 to 10 at The Green Acres Academy, Chembur. Every student builds their own robot and keeps the full kit. ₹20,000 prize pool for the top 3 projects. Mentored by folks from IIT Bombay. No experience needed.",
   alternates: { canonical: "/hackathon" },
 };
 
