@@ -196,8 +196,8 @@ export default function HackathonPage() {
       <Section tone="white">
         <Heading label="The challenge" index="02" lines={["Four problem statements.", "You take one."]} />
         <p className="-mt-6 mb-12 max-w-2xl text-xl leading-snug text-ink-muted">
-          Every student builds the same glove and robocar from the kit, then makes it solve one problem. Each track is a
-          problem engineers are solving right now.
+          Every student builds the same glove and robocar on ESP32 boards, then makes it solve one problem. Each track is
+          a problem engineers are solving right now.
         </p>
         <Reveal>
           <ol className="grid gap-4 sm:grid-cols-2">
@@ -226,8 +226,13 @@ export default function HackathonPage() {
           You walk in with curiosity. You walk out having built a working robot.
         </p>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
-          No coding or electronics needed. Day 1 opens with training in Arduino circuits and AI, and every student gets
+          No coding or electronics needed. Day 1 opens with training in ESP32 circuits and AI, and every student gets
           their own kit before the build begins.
+        </p>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
+          <span className="font-semibold text-ink">Already know Arduino?</span> This goes a level up. The ESP32 has WiFi
+          and Bluetooth built in, so your glove talks to your car without a single wire. It is a board most students do
+          not get to use at school.
         </p>
       </Section>
 
@@ -247,7 +252,7 @@ export default function HackathonPage() {
           days={[
             {
               label: "Day 1.",
-              text: "Training in Arduino circuits and AI. You lock in your problem statement. The build begins.",
+              text: "Training in ESP32 circuits and AI. You lock in your problem statement. The build begins.",
             },
             { label: "Day 2.", text: "Build, test, break, rebuild. Final demos before the judges." },
           ]}
