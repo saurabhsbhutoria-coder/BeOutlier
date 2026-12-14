@@ -52,7 +52,7 @@ export const kitGroups: KitGroup[] = [
     title: "For both builds",
     line: "The brains, the power and the wiring.",
     items: [
-      { art: "esp32", name: "ESP32 boards", qty: 2, what: "The brains. One in the glove, one in the car, talking over WiFi.", spec: "ESP32 DevKit, Arduino compatible" },
+      { art: "esp32", name: "ESP32 boards", qty: 2, what: "The brains. One in the glove, one in the car, talking over WiFi.", spec: "ESP32 DevKit, WiFi and Bluetooth" },
       { art: "powerbank", name: "Power banks", qty: 2, what: "One for each board.", spec: "5 V USB" },
       { art: "usb", name: "USB cables", qty: 2, what: "To power and program each board.", spec: "Micro USB, power and data" },
       { art: "breadboard", name: "Mini breadboards", qty: 2, what: "Build and change circuits without soldering.", spec: "170 tie points" },
