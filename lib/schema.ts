@@ -22,9 +22,12 @@ export const BOARDS = [
 
 type NonEmpty = [string, ...string[]];
 
-export function ageOptions(p: Program): string[] {
-  const [min, max] = p.eligibility.kind === "age" ? [p.eligibility.min, p.eligibility.max] : [10, 18];
-  return Array.from({ length: max - min + 1 }, (_, i) => String(min + i));
+/**
+ * Ages the form accepts (typed in, 14 December 2026). Age based programs use their own range;
+ * grade based ones allow a generous span around the grades (grade 6 is about 11, grade 12 about 17).
+ */
+export function ageRange(p: Program): [number, number] {
+  return p.eligibility.kind === "age" ? [p.eligibility.min, p.eligibility.max] : [p.eligibility.min + 3, p.eligibility.max + 8];
 }
 
 export function gradeOptions(p: Program): string[] {
@@ -58,7 +61,10 @@ export function buildSchemas(p: Program) {
 
   const student = z.object({
     student_name: req(e.student_name, 80),
-    age: pick(ageOptions(p), e.age),
+    age: z
+      .string()
+      .trim()
+      .refine((v) => /^\d{1,2}$/.test(v) && Number(v) >= ageRange(p)[0] && Number(v) <= ageRange(p)[1], { message: e.age }),
     grade: pick(gradeOptions(p), e.grade),
     school: req(e.school),
     board: pick([...BOARDS], e.board),
