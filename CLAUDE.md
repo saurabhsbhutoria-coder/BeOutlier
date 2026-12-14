@@ -140,7 +140,7 @@ Booking closes 15 December (content/programs.ts, deadline), with a days to go co
 ₹20,000 in cash prizes. The top 3 projects win, decided by the judges at the final demos on Day 2. Podium: 1st ₹10,000, 2nd ₹6,000, 3rd ₹4,000 (split confirmed by BeOutlier, 26 November 2026). For the best builders: internship opportunities with stalwarts in AI and engineering. Win or not: every student keeps the full kit, 16 components, and a numbered certificate. Techfest is no longer named anywhere on the site.
 
 **02. The challenge** (each track card has its own drawing, components/sections/TrackArt.tsx)
-Four problem statements. You take one. Every student builds the same glove and robocar from the kit, then makes it solve one problem. Each track is a problem engineers are solving right now. (Tracks reworked 26 November 2026 so each one can be built with the kit in section 03. The old tracks, self driving car, robotic arm, face recognition door and waste bin, needed parts the kit does not have.)
+Four problem statements. You take one. Every student builds the same glove and robocar on ESP32 boards, then makes it solve one problem. Each track is a problem engineers are solving right now. (Tracks reworked 26 November 2026 so each one can be built with the kit in section 03. The old tracks, self driving car, robotic arm, face recognition door and waste bin, needed parts the kit does not have.)
 
 | Track | Project | What it does | Kit parts it uses |
 |---|---|---|---|
@@ -150,17 +150,17 @@ Four problem statements. You take one. Every student builds the same glove and r
 | Assistive technology | Hands free mobility | A model wheelchair steered by small hand movements, for people who cannot grip a joystick. | Motion sensor, robocar |
 
 **03. Starting from zero**
-You walk in with curiosity. You walk out having built a working robot. No coding or electronics needed. Day 1 opens with training in Arduino circuits and AI, and every student gets their own kit before the build begins.
+You walk in with curiosity. You walk out having built a working robot. No coding or electronics needed. Day 1 opens with training in ESP32 circuits and AI, and every student gets their own kit before the build begins. Already know Arduino? This goes a level up. The ESP32 has WiFi and Bluetooth built in, so your glove talks to your car without a single wire. It is a board most students do not get to use at school. (Hackathon copy says ESP32, never Arduino: BeOutlier, 14 December 2026, because several students already know Arduino.)
 
 **04. Your kit** (from BeOutlier's bill of materials, navator-robocar-kit-bom.docx, 26 November 2026; listed in content/hackathonKit.ts)
 The full kit. Yours to keep. 16 components: a glove controller (reads your hand and your voice) and a two wheel robocar that follows it over WiFi.
 The glove: motion sensor (BMI270 6 axis IMU), microphone (SPH0645), sensor cable (Qwiic), fabric glove with strap.
 The robocar: motor driver (TB6612FNG), 2 geared DC motors (100 RPM BO), wheel set (two 65 mm wheels and a caster), 4 rechargeable AA cells, switched battery holder, leads and mounting set.
-For both builds: 2 ESP32 boards (Arduino compatible), 2 power banks, 2 USB cables, 2 mini breadboards, jumper wire set, 2 LEDs and 2 resistors.
+For both builds: 2 ESP32 boards (WiFi and Bluetooth built in), 2 power banks, 2 USB cables, 2 mini breadboards, jumper wire set, 2 LEDs and 2 resistors.
 Each part has a site drawn illustration (components/sections/KitArt.tsx) until real photos of the kit are added. Prices and suppliers are internal and never shown.
 
 **05. The format** (10 am to 7 pm, both days)
-Day 1. Training in Arduino circuits and AI. You lock in your problem statement. The build begins.
+Day 1. Training in ESP32 circuits and AI. You lock in your problem statement. The build begins.
 Day 2. Build, test, break, rebuild. Final demos before the judges.
 
 **06. How builds are judged** (DRAFT, for BeOutlier to confirm)
