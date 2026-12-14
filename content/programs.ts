@@ -104,9 +104,9 @@ export const programs: Program[] = [
     venue: "The Green Acres Academy, Chembur",
     eligibility: { kind: "age", min: 14, max: 19 },
     fee: { kind: "fixed", amount: 7999 },
-    // Seats cut to 30 (BeOutlier, 3 December 2026; 14 applications rejected). 21 filled: 7 booking forms in the Sheet + 14 offline.
+    // Seats cut to 30 (BeOutlier, 3 December 2026; 14 applications rejected). 21 filled: 7 booking forms in the Sheet + 14 offline. 14 December 2026: 8 more rejected; 22 filled = 14 forms counted in the Sheet + 8 offline.
     // offline: applications taken outside the website, added to the live form count. Update it when the offline number changes.
-    seats: { total: 30, left: null, offline: 14 },
+    seats: { total: 30, left: null, offline: 8 },
     // Booking deadline (BeOutlier, 30 November 2026)
     deadline: { iso: "2026-12-15T23:59:59+05:30", label: "15 December" },
     selective: false,
