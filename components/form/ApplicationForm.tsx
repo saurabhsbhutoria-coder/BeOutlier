@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { campusOptions, feeText, getProgram, houses, type ProgramId } from "@/content/programs";
 import { microcopy } from "@/content/microcopy";
 import { whatsappLink } from "@/content/site";
-import { BOARDS, ageOptions, buildSchemas, errorMap, gradeOptions, STUDENT_FIELDS } from "@/lib/schema";
+import { BOARDS, buildSchemas, errorMap, gradeOptions, STUDENT_FIELDS } from "@/lib/schema";
 import { generateLeadId } from "@/lib/leadId";
 import { metaCookies, readAttribution } from "@/lib/attribution";
 import { trackLead } from "@/lib/track";
@@ -177,7 +177,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
     if (!p) return;
     setValues((s) => ({
       ...s,
-      age: ageOptions(p).includes(s.age) ? s.age : "",
+      age: s.age,
       grade: gradeOptions(p).includes(s.grade) ? s.grade : "",
       preferred_campus: campusOptions(p).includes(s.preferred_campus) ? s.preferred_campus : "",
     }));
@@ -387,7 +387,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
           <div className="sm:col-span-2">
             <TextField id={`${idPrefix}student_name`} label={L.student_name} value={values.student_name} onChange={set("student_name")} onBlur={blur("student_name")} error={errors.student_name} autoComplete="off" maxLength={80} />
           </div>
-          <SelectField id={`${idPrefix}age`} label={L.age} value={values.age} onChange={set("age")} onBlur={blur("age")} options={program ? ageOptions(program) : []} placeholder={f.placeholders.select} error={errors.age} />
+          <TextField id={`${idPrefix}age`} label={L.age} value={values.age} onChange={(v) => set("age")(v.replace(/\D/g, "").slice(0, 2))} onBlur={blur("age")} error={errors.age} type="text" inputMode="numeric" autoComplete="off" placeholder="Age in years" />
           <SelectField id={`${idPrefix}grade`} label={L.grade} value={values.grade} onChange={set("grade")} onBlur={blur("grade")} options={program ? gradeOptions(program) : []} placeholder={f.placeholders.select} error={errors.grade} />
           <div className="sm:col-span-2">
             <TextField id={`${idPrefix}school`} label={L.school} value={values.school} onChange={set("school")} onBlur={blur("school")} error={errors.school} autoComplete="off" maxLength={120} />
