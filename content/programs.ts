@@ -109,7 +109,8 @@ export const programs: Program[] = [
     // offline: applications taken outside the website, added to the live form count. Update it when the offline number changes.
     seats: { total: 30, left: null, offline: 8 },
     // Booking deadline (BeOutlier, 30 November 2026)
-    deadline: { iso: "2026-12-15T23:59:59+05:30", label: "15 December" },
+    // Extended to 19 December (BeOutlier, 15 December 2026; was 15 December)
+    deadline: { iso: "2026-12-19T23:59:59+05:30", label: "19 December" },
     selective: false,
     status: "open",
     published: true,
