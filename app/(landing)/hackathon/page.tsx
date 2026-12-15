@@ -145,10 +145,14 @@ export default function HackathonPage() {
                 lines={["₹20,000 in", "scholarships."]}
                 className="text-[3.6rem] leading-[0.92] sm:text-8xl lg:text-[clamp(64px,5.6vw,100px)]"
               />
-              <p className="mt-6 max-w-md text-xl leading-snug sm:text-2xl">
-                The top 3 projects win scholarships to Level 2: a 5 day residential program in Pune, Summer 2027. Decided by
-                the judges at the final demos on Day 2.
-              </p>
+              <p className="mt-6 text-xl leading-snug sm:text-2xl">For the top 3 projects, towards Level 2.</p>
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="About Level 2">
+                {["5 days, residential", "Pune", "Summer 2027"].map((t) => (
+                  <li key={t} className="rounded-full bg-white/55 px-3.5 py-1.5 text-sm font-medium">
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
             <Reveal>
               <ol className="grid gap-3 sm:grid-cols-3 sm:items-end">
@@ -169,31 +173,31 @@ export default function HackathonPage() {
                         {i + 1}
                       </span>
                     </div>
-                    <div className="mt-8">
-                      <p className={`display text-5xl sm:text-[clamp(40px,3.6vw,64px)] ${i === 0 ? "text-mint" : ""}`}>
-                        {prize.amount}
-                      </p>
-                      <p className={`mt-2 text-sm ${i === 0 ? "text-white/70" : "text-ink/65"}`}>Scholarship to Level 2</p>
-                    </div>
+                    <p className={`display mt-8 text-5xl sm:text-[clamp(40px,3.6vw,64px)] ${i === 0 ? "text-mint" : ""}`}>
+                      {prize.amount}
+                    </p>
                   </li>
                 ))}
               </ol>
             </Reveal>
           </div>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-[22px] bg-white/60 p-6 sm:p-7">
-              <p className="label text-ink/60">For the best builders</p>
-              <p className="mt-3 text-lg leading-snug sm:text-xl">
-                Internship opportunities with stalwarts in AI and engineering.
-              </p>
-            </div>
-            <div className="rounded-[22px] bg-white/60 p-6 sm:p-7">
-              <p className="label text-ink/60">Win or not</p>
-              <p className="mt-3 text-lg leading-snug sm:text-xl">
-                Every student keeps the full kit, {kitComponentCount} components, and a numbered certificate.
-              </p>
-            </div>
-          </div>
+          <ul className="mt-14 grid gap-4 border-t border-ink/15 pt-8 sm:grid-cols-2 sm:gap-10">
+            {[
+              { k: "Best builders", t: "Internships with stalwarts in AI and engineering." },
+              { k: "Win or not", t: `The full kit, ${kitComponentCount} components, and a numbered certificate.` },
+            ].map((x) => (
+              <li key={x.k} className="flex items-start gap-3">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink text-mint" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" className="size-3.5">
+                    <path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <p className="text-lg leading-snug">
+                  <span className="font-semibold">{x.k}.</span> {x.t}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
