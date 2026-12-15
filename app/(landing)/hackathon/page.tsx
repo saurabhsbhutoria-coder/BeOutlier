@@ -24,11 +24,14 @@ const program = getProgram("hackathon");
 export const metadata: Metadata = {
   title: "Robotics and AI Hackathon, Mumbai. 26 and 27 December.",
   description:
-    "A two day robotics and AI hackathon for students in grades 6 to 10 at The Green Acres Academy, Chembur. Every student builds their own robot and keeps the full kit. ₹20,000 prize pool for the top 3 projects. Mentored by folks from IIT Bombay. No experience needed.",
+    "A two day robotics and AI hackathon for students in grades 6 to 10 at The Green Acres Academy, Chembur. Every student builds their own robot and keeps the full kit. ₹20,000 in scholarships for the top 3 projects. Mentored by folks from IIT Bombay. No experience needed.",
   alternates: { canonical: "/hackathon" },
 };
 
-/** Prize pool, ₹20,000 across the top 3 projects (26 November 2026). Split confirmed by BeOutlier. */
+/**
+ * Prize pool, ₹20,000 across the top 3 projects. Since 15 December 2026 it is scholarship value, not cash:
+ * scholarships to Level 2 of the hackathon, a 5 day residential program in Pune, Summer 2027.
+ */
 const prizes = [
   { place: "1st place", amount: "₹10,000" },
   { place: "2nd place", amount: "₹6,000" },
@@ -103,7 +106,7 @@ export default function HackathonPage() {
   if (!program) notFound();
   const p = program;
   const fee = feeText(p.fee);
-  const deadline = p.deadline ?? { iso: "2026-12-15T23:59:59+05:30", label: "15 December" };
+  const deadline = p.deadline ?? { iso: "2026-12-19T23:59:59+05:30", label: "19 December" };
   const total = p.seats.total ?? 30;
   const hasQuotes = hackathonTestimonials.length > 0;
   const n = (i: number) => String(i).padStart(2, "0");
@@ -139,11 +142,12 @@ export default function HackathonPage() {
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
             <div>
               <Stack
-                lines={["₹20,000 in", "cash prizes."]}
+                lines={["₹20,000 in", "scholarships."]}
                 className="text-[3.6rem] leading-[0.92] sm:text-8xl lg:text-[clamp(64px,5.6vw,100px)]"
               />
               <p className="mt-6 max-w-md text-xl leading-snug sm:text-2xl">
-                The top 3 projects win, decided by the judges at the final demos on Day 2.
+                The top 3 projects win scholarships to Level 2: a 5 day residential program in Pune, Summer 2027. Decided by
+                the judges at the final demos on Day 2.
               </p>
             </div>
             <Reveal>
@@ -169,7 +173,7 @@ export default function HackathonPage() {
                       <p className={`display text-5xl sm:text-[clamp(40px,3.6vw,64px)] ${i === 0 ? "text-mint" : ""}`}>
                         {prize.amount}
                       </p>
-                      <p className={`mt-2 text-sm ${i === 0 ? "text-white/70" : "text-ink/65"}`}>Cash prize</p>
+                      <p className={`mt-2 text-sm ${i === 0 ? "text-white/70" : "text-ink/65"}`}>Scholarship to Level 2</p>
                     </div>
                   </li>
                 ))}
