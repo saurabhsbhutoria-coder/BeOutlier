@@ -123,7 +123,7 @@ Average is crowded. Be an Outlier.
 
 ## 8. Landing page: Robotics Hackathon (/hackathon)
 
-Rewritten 26 November 2026 to read as a serious build event, not a hobby day (structure from established student hackathons: tracks, format, judging, stakes). Fee changed to ₹7,999 per student (was ₹8,000, changed again 26 November 2026); meals are not included.
+Rewritten 26 November 2026 to read as a serious build event, not a hobby day (structure from established student hackathons: tracks, format, judging, stakes). Fee changed to ₹7,999 per student (was ₹8,000, changed again 26 November 2026); lunch and evening snacks are included on both days (since 16 December 2026; before that meals were not included).
 Solo builds (26 November 2026, later the same day): not a team hackathon. Every student builds their own robot and keeps the full kit. Never write "teams of 3" or "17 teams".
 
 **Hero** (26 November 2026: full bleed video background like Home, public/media/hackathon/, desktop and phone files)
@@ -183,7 +183,7 @@ Timings: 10 am to 7 pm, both days.
 Format: every student builds their own robot.
 Included: the full kit, 16 components. Your child keeps it.
 Certificate: a numbered BeOutlier certificate, signed and stamped, for every student.
-Meals: not included. Please send a packed lunch and water.
+Meals: lunch and evening snacks, both days. Included in the fee.
 Supervision: 1 mentor for every 9 students.
 Fee: ₹7,999 per student. Paid by UPI as the last step of the booking form.
 Booking closes: 19 December, or when all 30 seats are filled.
