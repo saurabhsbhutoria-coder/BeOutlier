@@ -110,7 +110,7 @@ export const programs: Program[] = [
     seats: { total: 30, left: null, offline: 4 },
     // Booking deadline (BeOutlier, 30 November 2026)
     // Extended to 19 December (BeOutlier, 15 December 2026; was 15 December)
-    deadline: { iso: "2026-12-19T23:59:59+05:30", label: "19 December" },
+    deadline: { iso: "2026-12-24T23:59:59+05:30", label: "24 December" },
     selective: false,
     status: "open",
     published: true,
