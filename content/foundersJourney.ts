@@ -37,7 +37,7 @@ export const journey: JourneyPhase[] = [
       {
         when: "Day 1",
         title: "Problem solving like a consultant",
-        does: "Orientation. Meet your team and your mentor, get your seed capital, then pick the problem your brand will solve.",
+        does: "Orientation and ice breakers. Collect your BO kit, journal and goodie bag, meet your team and your mentor, then dive into unconventional problem solving through activities.",
       },
       {
         when: "Day 2",

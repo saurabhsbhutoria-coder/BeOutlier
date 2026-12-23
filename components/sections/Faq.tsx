@@ -1,19 +1,12 @@
 import type { Faq as FaqItem } from "@/content/faq";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPage } from "@/lib/structuredData";
 
 /**
  * FAQ accordion built on <details>, so it works without JavaScript and adds
  * nothing to the page weight. Also emits FAQPage structured data for search.
  */
 export function Faq({ items }: { items: FaqItem[] }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
   return (
     <>
       <ul className="grid gap-3">
@@ -35,7 +28,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
           </li>
         ))}
       </ul>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={faqPage(items)} />
     </>
   );
 }

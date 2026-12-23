@@ -50,8 +50,8 @@ type Field = keyof Values;
 const f = microcopy.form;
 
 export interface ApplicationFormProps {
-  /** apply: Summer 2027 programs. booking: the Hackathon. */
-  mode: "apply" | "booking";
+  /** apply: Summer 2027 programs. booking: the Hackathon. waitlist: the next hackathon edition, after this one has run (no payment). */
+  mode: "apply" | "booking" | "waitlist";
   /** Preset program (landing pages). Hidden from the user. */
   programId?: ProgramId;
   /** /apply: let the student pick a house first */
@@ -63,7 +63,8 @@ export interface ApplicationFormProps {
 
 export function ApplicationForm({ mode, programId: preset, showHousePicker = false, initialHouse, idPrefix = "" }: ApplicationFormProps) {
   const router = useRouter();
-  const draftKey = `bo_draft_${preset ?? "apply"}`;
+  const draftKey = `bo_draft_${preset ?? "apply"}${mode === "waitlist" ? "_waitlist" : ""}`;
+  const [joined, setJoined] = useState(false);
   const [programId, setProgramId] = useState<ProgramId | null>(preset ?? initialHouse ?? null);
   const program = getProgram(programId);
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -238,6 +239,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
       fbp: cookies.fbp,
       fbc: cookies.fbc,
       company: honeypot,
+      ...(mode === "waitlist" ? { waitlist: true } : {}),
     };
 
     setStatus("sending");
@@ -256,6 +258,11 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
           sessionStorage.setItem("bo_last_lead", JSON.stringify({ leadId, programId: program.id }));
         } catch {
           /* ignore */
+        }
+        if (mode === "waitlist") {
+          setJoined(true);
+          setStatus("idle");
+          return;
         }
         if (mode === "booking") {
           try {
@@ -316,6 +323,17 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
       </div>
     </>
   );
+
+  if (joined) {
+    return (
+      <div className="border border-ink bg-white p-6 text-ink sm:p-10" role="status">
+        <p className="display text-4xl sm:text-5xl">You are on the list.</p>
+        <p className="mt-4 text-lg leading-snug text-ink-muted">
+          We will message you on WhatsApp the day bookings open for the next edition.
+        </p>
+      </div>
+    );
+  }
 
   if (step === 3 && paidLead && program) {
     return (
@@ -432,7 +450,7 @@ export function ApplicationForm({ mode, programId: preset, showHousePicker = fal
               {f.back}
             </Button>
             <Button type="submit" variant="ink" size="lg" className="flex-1" disabled={status === "sending"} aria-busy={status === "sending"}>
-              {status === "sending" ? f.sending : mode === "booking" ? "Continue to payment" : "Apply for Summer 2027"}
+              {status === "sending" ? f.sending : mode === "booking" ? "Continue to payment" : mode === "waitlist" ? "Join the waitlist" : "Apply for Summer 2027"}
             </Button>
           </div>
         </div>

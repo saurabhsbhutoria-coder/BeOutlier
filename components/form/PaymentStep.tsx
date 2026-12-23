@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { trackPurchase } from "@/lib/track";
-import { hackathonUpi } from "@/content/site";
+import { paymentFor } from "@/content/site";
 
 /** Shrink a photo on the phone before sending: longest side 1400 px, JPEG. Keeps uploads small on mobile data. */
 async function compress(file: File): Promise<{ type: string; data: string; name: string }> {
@@ -30,7 +30,7 @@ async function compress(file: File): Promise<{ type: string; data: string; name:
 }
 
 /**
- * Step 3 of the hackathon booking, kept simple for parents (8 December 2026):
+ * Step 3 of a paid booking (Hackathon, Founders Workshop), kept simple for parents (8 December 2026):
  * scan the QR or copy the UPI ID, pay, tick "I have paid", optionally attach
  * the payment screenshot, submit. The booking is already in the Sheet from
  * step 2; this marks it as paid (to verify) and emails any screenshot to the team.
@@ -53,6 +53,7 @@ export function PaymentStep({
   idPrefix?: string;
 }) {
   const router = useRouter();
+  const { upi, completePath } = paymentFor(programId);
   const fileRef = useRef<HTMLInputElement>(null);
   const [paid, setPaid] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -62,7 +63,7 @@ export function PaymentStep({
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(hackathonUpi.id);
+      await navigator.clipboard.writeText(upi.id);
     } catch {
       // Older browsers: select the text so a long press copies it
       const el = document.getElementById(`${idPrefix}upi-id`);
@@ -116,7 +117,7 @@ export function PaymentStep({
         } catch {
           /* ignore */
         }
-        router.push(`/hackathon/complete`);
+        router.push(completePath);
         return;
       }
       setStatus("failed");
@@ -136,8 +137,8 @@ export function PaymentStep({
         <div className="mt-3 grid gap-5 sm:grid-cols-[180px_1fr] sm:items-center">
           <div className="mx-auto w-full max-w-[200px] rounded-xl bg-white p-3 sm:max-w-none">
             <Image
-              src={hackathonUpi.qr}
-              alt={`UPI QR code to pay ${amountLabel} to ${hackathonUpi.id}`}
+              src={upi.qr}
+              alt={`UPI QR code to pay ${amountLabel} to ${upi.id}`}
               width={752}
               height={752}
               className="h-auto w-full"
@@ -150,13 +151,13 @@ export function PaymentStep({
             <button
               type="button"
               onClick={copy}
-              aria-label={`Copy the UPI ID ${hackathonUpi.id}`}
+              aria-label={`Copy the UPI ID ${upi.id}`}
               className={`mt-2 flex w-full items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors ${
                 copied ? "border-mint-deep bg-mint" : "border-ink bg-white hover:bg-mint/40"
               }`}
             >
               <span id={`${idPrefix}upi-id`} className="font-mono text-[15px] font-semibold break-all sm:text-base">
-                {hackathonUpi.id}
+                {upi.id}
               </span>
               <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-sm font-semibold text-mint">
                 {copied ? (
@@ -181,7 +182,7 @@ export function PaymentStep({
               {copied ? "UPI ID copied" : ""}
             </p>
             <a
-              href={hackathonUpi.link}
+              href={upi.link}
               className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-mint sm:hidden"
             >
               Open a UPI app to pay

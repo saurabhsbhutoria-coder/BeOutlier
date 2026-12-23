@@ -79,7 +79,7 @@ export const parentRows: ParentRow[] = [
   {
     label: "Day 1",
     values: {
-      founders: null,
+      founders: "Orientation and ice breakers. Every student gets the BO kit, a journal and a goodie bag, then starts on problem solving through activities.",
       engineers: "You drop your child at campus and stay for the orientation.",
       designers: "You drop your child off and stay for the orientation.",
     },

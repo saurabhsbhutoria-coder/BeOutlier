@@ -4,7 +4,8 @@
  */
 export const site = {
   name: "BeOutlier",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://beoutlier.in").replace(/\/$/, ""),
+  /** One host only, the apex (17 December 2026). A www value in the environment is normalised away. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://beoutlier.in").replace(/\/$/, "").replace("://www.", "://"),
   tagline: "Think.Learn.Create",
   description: "Experiential learning for India's outlier teenagers.",
   primaryCta: "Apply for Summer 2027",
@@ -86,6 +87,20 @@ export const hackathonUpi = {
   qr: "/media/hackathon/upi-qr.png",
   link: "upi://pay?pa=dubeyishan402-1@okicici&pn=Ishan&am=7999.00&cu=INR&aid=uGICAgICL5PWyHg",
 } as const;
+
+/** The same UPI ID for the Founders Workshop, with ₹99 filled in (23 December 2026). The QR holds exactly this link (checked by decoding it). */
+export const workshopUpi = {
+  id: "dubeyishan402-1@okicici",
+  qr: "/media/workshop/upi-qr-99.png",
+  link: "upi://pay?pa=dubeyishan402-1@okicici&pn=Ishan&am=99.00&cu=INR&tn=Founders%20Workshop",
+} as const;
+
+/** Step 3 of each paid booking form: what to pay to, and where to go afterwards. */
+export function paymentFor(programId: string) {
+  return programId === "workshop"
+    ? { upi: workshopUpi, completePath: "/founders-workshop/complete" }
+    : { upi: hackathonUpi, completePath: "/hackathon/complete" };
+}
 
 /**
  * Hackathon referral rewards (BeOutlier, 8 December 2026). A student earns the

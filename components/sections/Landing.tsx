@@ -101,23 +101,33 @@ export function LandingHero({
  */
 export function VideoHero({
   program,
+  heading,
   lines,
   facts,
   tag,
   mobile,
   desktop,
+  posterAlt,
+  cta,
 }: {
   program: Program;
+  /** The page's H1 in plain words, set small above the display line (for search and AI answer engines) */
+  heading: string;
   lines: string[];
   facts: ReactNode[];
   /** Shown under the headline, e.g. the IIT Bombay tag */
   tag?: ReactNode;
   mobile: { mp4: string; poster: string };
   desktop: { mp4: string; poster: string };
+  /** What the hero footage shows, for the poster image */
+  posterAlt?: string;
+  /** Button override; null hides it (e.g. after booking closes) */
+  cta?: { label: string; href: string } | null;
 }) {
+  const button = cta === undefined ? { label: ctaLabel(program), href: "#apply" } : cta;
   return (
     <section className="on-dark relative isolate overflow-hidden bg-ink text-white">
-      <HeroVideo mobile={mobile} desktop={desktop} />
+      <HeroVideo mobile={mobile} desktop={desktop} alt={posterAlt} />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/35 to-ink/95 lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/55 lg:to-ink/20"
@@ -125,15 +135,11 @@ export function VideoHero({
       <div className="shell relative grid min-h-[calc(100svh-4rem)] content-end py-10 sm:py-14 lg:min-h-[calc(100svh-4rem)] lg:py-14">
         <div className="max-w-4xl [text-shadow:0_2px_24px_rgb(26_28_30/0.55)]">
           <div className="flex flex-wrap items-center gap-3">
-            <Eyebrow
-              label={program.datesLine ?? program.title}
-              index={program.placeLine}
-              tone="light"
-            />
+            <Eyebrow as="h1" label={heading} index={program.datesLine ?? program.placeLine} tone="light" />
             <StatusBadge status={program.status} />
           </div>
           <Stack
-            as="h1"
+            as="p"
             lines={lines}
             className="mt-5 text-[3.6rem] leading-[0.98] sm:text-8xl lg:text-[clamp(88px,8vw,140px)]"
           />
@@ -152,11 +158,13 @@ export function VideoHero({
               </li>
             ))}
           </ul>
-          <div className="mt-8 [text-shadow:none] lg:mt-7">
-            <ButtonLink href="#apply" variant="mint" size="lg">
-              {ctaLabel(program)}
-            </ButtonLink>
-          </div>
+          {button ? (
+            <div className="mt-8 [text-shadow:none] lg:mt-7">
+              <ButtonLink href={button.href} variant="mint" size="lg">
+                {button.label}
+              </ButtonLink>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
@@ -172,10 +180,13 @@ export function FormSection({
   program,
   heading,
   popup = true,
+  popupNote,
 }: {
   program: Program;
   heading?: string;
   popup?: boolean;
+  /** Replaces the fee line in the pop up, e.g. with the date and place */
+  popupNote?: string;
 }) {
   const fee = feeText(program.fee);
   const popupLine = program.selective
@@ -191,7 +202,7 @@ export function FormSection({
           mode={program.formType}
           eyebrow={program.houseName ?? program.title}
           heading={heading ?? ctaLabel(program)}
-          line={popupLine || undefined}
+          line={popupNote ?? (popupLine || undefined)}
         />
       ) : null}
       <section id="apply" className="scroll-mt-4 bg-sand text-ink">
@@ -260,10 +271,9 @@ export function Heading({
 }) {
   return (
     <div className={`mb-12 ${className}`}>
-      <Eyebrow label={label} index={index} tone={tone} />
-      {lines.length ? (
-        <Stack lines={lines} className="mt-6 text-5xl sm:text-7xl" />
-      ) : null}
+      {/* The label is the section's H2, in plain words; the display line is styled text. */}
+      <Eyebrow as="h2" label={label} index={index} tone={tone} />
+      {lines.length ? <Stack as="p" lines={lines} className="mt-6 text-5xl sm:text-7xl" /> : null}
     </div>
   );
 }

@@ -7,6 +7,9 @@ import { META_PIXEL_ID, metaPixelBaseCode } from "@/lib/pixel";
 import { GoogleAnalytics } from "@/components/tracking/GoogleAnalytics";
 import { AttributionCapture } from "@/components/tracking/AttributionCapture";
 import { ScrollMotion } from "@/components/ui/ScrollMotion";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organization, website } from "@/lib/structuredData";
+import { pages } from "@/content/seo";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
 const inter = Inter_Tight({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -14,14 +17,16 @@ const inter = Inter_Tight({ subsets: ["latin"], variable: "--font-inter", displa
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "BeOutlier. A school beyond classrooms.",
+    default: pages.home.title,
     template: "%s · BeOutlier",
   },
-  description: site.description,
+  description: pages.home.description,
+  applicationName: "BeOutlier",
   openGraph: {
     type: "website",
     siteName: "BeOutlier",
     locale: "en_IN",
+    url: site.url,
   },
   twitter: { card: "summary_large_image" },
 };
@@ -64,6 +69,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* End Meta Pixel Code */}
       </head>
       <body>
+        {/* Sitewide structured data: who BeOutlier is, for Google's panel and AI answer engines (17 December 2026) */}
+        <JsonLd data={[organization(), website()]} />
         {children}
         <ScrollMotion />
         <AttributionCapture />

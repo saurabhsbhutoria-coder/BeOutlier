@@ -1,8 +1,8 @@
-import { Placeholder } from "@/components/ui/bits";
 import { houses } from "@/content/programs";
 import { parentRows, everyStudentGets } from "@/content/parents";
 
-const PENDING = "[TO BE CONFIRMED]";
+/** Shown where BeOutlier has not confirmed a fact yet (never bracketed text: the build fails on that). */
+const PENDING = "To be announced";
 
 /**
  * For Parents: the three houses side by side, one question per row.
@@ -11,7 +11,7 @@ const PENDING = "[TO BE CONFIRMED]";
 export function ParentsComparison() {
   const hs = houses();
   const value = (id: string, row: (typeof parentRows)[number]) =>
-    row.values[id as keyof typeof row.values] ?? <Placeholder>{PENDING}</Placeholder>;
+    row.values[id as keyof typeof row.values] ?? <span className="text-ink-muted">{PENDING}</span>;
 
   return (
     <div>

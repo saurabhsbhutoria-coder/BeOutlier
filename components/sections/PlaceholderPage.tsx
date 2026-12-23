@@ -1,21 +1,23 @@
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow, Placeholder, Section, Stack } from "@/components/ui/bits";
+import { Eyebrow, Section } from "@/components/ui/bits";
 import { site } from "@/content/site";
 
 /**
- * A real page layout whose copy is not written yet (CLAUDE.md section 12).
- * Every block is a visible placeholder. Nothing here is invented.
+ * A simple page frame: a plain words H1, an optional intro, the page's sections, then the apply button.
+ * 17 December 2026: it no longer renders "to be written" boxes. Bracketed placeholder text was live and
+ * indexed by Google; scripts/placeholder-check.mjs now fails the build if any comes back.
  */
 export function PlaceholderPage({
   eyebrow,
   title,
-  blocks,
+  intro,
   children,
 }: {
   eyebrow: string;
+  /** The page H1, in plain words */
   title: string;
-  blocks: string[];
+  intro?: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -23,21 +25,10 @@ export function PlaceholderPage({
       <section className="bg-mint text-ink">
         <div className="shell py-14 sm:py-20">
           <Eyebrow label={eyebrow} />
-          <Stack as="h1" lines={[title]} className="mt-4 text-6xl sm:text-8xl" />
-          <div className="mt-6 max-w-2xl">
-            <Placeholder>[INTRO LINE: TO BE WRITTEN]</Placeholder>
-          </div>
+          <h1 className="display mt-4 max-w-5xl text-5xl leading-[0.95] sm:text-7xl">{title}</h1>
+          {intro ? <p className="mt-6 max-w-2xl text-xl leading-snug sm:text-2xl">{intro}</p> : null}
         </div>
       </section>
-      <Section tone="white">
-        <div className="grid gap-6 sm:grid-cols-2">
-          {blocks.map((b) => (
-            <Placeholder key={b} block>
-              {b}
-            </Placeholder>
-          ))}
-        </div>
-      </Section>
       {children}
       <Section tone="sand">
         <ButtonLink href="/apply" variant="ink" size="lg">

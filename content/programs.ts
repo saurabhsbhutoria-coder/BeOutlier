@@ -8,7 +8,7 @@
  *   Seat counts are typed by hand. Never compute or fake them.
  */
 
-export type ProgramId = "hackathon" | "founders" | "engineers" | "designers";
+export type ProgramId = "hackathon" | "workshop" | "founders" | "engineers" | "designers";
 export type House = "founders" | "engineers" | "designers";
 export type Status = "open" | "closing_soon" | "waitlist" | "sold_out";
 export type FormType = "apply" | "booking";
@@ -67,11 +67,15 @@ export interface Program {
   datesLine: string | null;
   cities: string[];
   venue: string | null;
+  /** Full street address of the venue, when BeOutlier has given it. Shown on the page and in the event structured data. */
+  venueAddress?: { street: string; locality: string; city: string; postalCode: string; line: string };
   eligibility: Eligibility;
   fee: Fee;
   seats: { total: number | null; left: number | null; offline?: number };
   /** Last day to apply or book, shown with a countdown. iso is the closing moment in IST. */
   deadline?: { iso: string; label: string };
+  /** When a dated event runs, in IST. Drives the hackathon page's state (open, closed, past) and its JSON-LD. */
+  event?: { start: string; end: string; label: string };
   selective: boolean;
   status: Status;
   /**
@@ -80,8 +84,8 @@ export interface Program {
    */
   published: boolean;
   formType: FormType;
-  route: "/hackathon" | "/founders" | "/engineers" | "/designers";
-  season: "summer-2027" | "december-2026";
+  route: "/hackathon" | "/founders-workshop" | "/founders" | "/engineers" | "/designers";
+  season: "summer-2027" | "december-2026" | "january-2027";
   campuses?: Campus[];
   /** Hero and share image, from /public/media */
   image?: { src: string; alt: string };
@@ -102,21 +106,53 @@ export const programs: Program[] = [
     datesLine: "26 and 27 December",
     cities: ["Mumbai"],
     venue: "The Green Acres Academy, Chembur",
+    // From BeOutlier, 17 December 2026.
+    venueAddress: { street: "Sindhi Society", locality: "Chembur", city: "Mumbai", postalCode: "400071", line: "Sindhi Society, Chembur, Mumbai 400071" },
     // Grades 6 to 10 (BeOutlier, 14 December 2026; was ages 14 to 19)
     eligibility: { kind: "grade", min: 6, max: 10 },
     fee: { kind: "fixed", amount: 7999 },
-    // Seats cut to 30 (BeOutlier, 3 December 2026; 14 applications rejected). 21 filled: 7 booking forms in the Sheet + 14 offline. 14 December 2026: 8 more rejected; 22 filled = 14 forms counted in the Sheet + 8 offline.
+    // Seats cut to 30 (BeOutlier, 3 December 2026; 14 applications rejected). 21 filled: 7 booking forms in the Sheet + 14 offline. 14 December 2026: 8 more rejected; 22 filled = 14 forms counted in the Sheet + 8 offline. 20 December 2026: 4 enrolments cancelled; 26 filled = 22 forms + 4 offline. Set to 0 by BeOutlier on GitHub by 23 December 2026 (24 filled, all forms in the Sheet).
     // offline: applications taken outside the website, added to the live form count. Update it when the offline number changes.
     seats: { total: 30, left: null, offline: 0 },
     // Booking deadline (BeOutlier, 30 November 2026)
     // Extended to 19 December (BeOutlier, 15 December 2026; was 15 December)
     deadline: { iso: "2026-12-24T23:59:59+05:30", label: "24 December" },
+    // The event itself, 10 am to 7 pm both days. After the deadline the booking form hides; after the end the page shows the recap and a waitlist.
+    event: { start: "2026-12-26T10:00:00+05:30", end: "2026-12-27T19:00:00+05:30", label: "26 and 27 December 2026" },
     selective: false,
     status: "open",
     published: true,
     formType: "booking",
     route: "/hackathon",
     season: "december-2026",
+  },
+  {
+    // Founders Workshop (BeOutlier, 23 December 2026): one morning, the prequel to the Founders Fellowship.
+    // Meta ads land on its page; it is not listed on Home or /programs. Seat total and closing date not given,
+    // so none is shown: registration closes when the workshop starts (lib/workshop.ts).
+    id: "workshop",
+    format: "Day event",
+    house: null,
+    houseName: null,
+    houseShort: null,
+    title: "Founders Workshop",
+    tagline: "Be the founder for a morning.",
+    cardLine: "Solve real business cases with startup founders and IIM alumni.",
+    duration: "1 day",
+    placeLine: "Mumbai",
+    datesLine: "Saturday 9 January",
+    cities: ["Mumbai"],
+    venue: "Chatrabhuj Narsee School, Kandivali",
+    eligibility: { kind: "grade", min: 6, max: 10 },
+    fee: { kind: "fixed", amount: 99 },
+    seats: { total: null, left: null },
+    event: { start: "2027-01-09T10:30:00+05:30", end: "2027-01-09T12:00:00+05:30", label: "Saturday 9 January 2027" },
+    selective: false,
+    status: "open",
+    published: true,
+    formType: "booking",
+    route: "/founders-workshop",
+    season: "january-2027",
   },
   {
     id: "founders",
@@ -255,6 +291,7 @@ export function seatsText(p: Program): string | null {
 export function ctaLabel(p: Program): string {
   if (p.status === "sold_out") return "Sold out";
   if (p.status === "waitlist") return "Join the waitlist";
+  if (p.id === "workshop") return `Register for ${feeText(p.fee)}`;
   return p.formType === "booking" ? "Book a seat" : "Apply for Summer 2027";
 }
 

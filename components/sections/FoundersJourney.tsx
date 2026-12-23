@@ -43,12 +43,13 @@ export function SectionHead({
   return (
     <div className={`grid gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 ${title ? "mb-10 sm:mb-14" : "mb-8"}`}>
       <div>
-        <p className={`label flex items-center gap-2.5 ${dark ? "text-mint" : "text-ink"}`}>
+        {/* The label is the section's H2 in plain words; the big line is styled text (17 December 2026). */}
+        <div className={`label flex items-center gap-2.5 ${dark ? "text-mint" : "text-ink"}`}>
           <span className="dot" aria-hidden="true" />
-          {label}
-          <span className="opacity-50">· {index}</span>
-        </p>
-        {title ? <h2 className="display mt-5 text-[2.6rem] leading-[0.95] sm:text-6xl">{title}</h2> : null}
+          <h2>{label}</h2>
+          <span className="opacity-50" aria-hidden="true">· {index}</span>
+        </div>
+        {title ? <p className="display mt-5 text-[2.6rem] leading-[0.95] sm:text-6xl">{title}</p> : null}
       </div>
       {intro ? (
         <p className={`max-w-xl text-lg leading-snug sm:text-xl ${dark ? "text-white/75" : "text-ink-muted"}`}>{intro}</p>

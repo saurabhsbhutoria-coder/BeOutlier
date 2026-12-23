@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PlaceholderPage } from "@/components/sections/PlaceholderPage";
 import { Eyebrow, Section } from "@/components/ui/bits";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "For Schools",
-  description: "BeOutlier does not compete with schools. It adds the layer schools leave out.",
-  alternates: { canonical: "/schools" },
+  ...pageMetadata("schools"),
+  // Unlinked and not written yet: kept out of search until it is (17 December 2026).
+  robots: { index: false, follow: true },
 };
 
 export default function SchoolsPage() {
@@ -14,12 +15,6 @@ export default function SchoolsPage() {
     <PlaceholderPage
       eyebrow="For Schools"
       title="For Schools"
-      blocks={[
-        "[HOW A PARTNERSHIP WORKS: TO BE WRITTEN]",
-        "[WHAT THE SCHOOL PROVIDES: TO BE WRITTEN]",
-        "[WHAT BEOUTLIER PROVIDES: TO BE WRITTEN]",
-        "[PARTNER SCHOOL LOGOS: TO BE ADDED WITH PERMISSION]",
-      ]}
     >
       <Section tone="linen">
         <Eyebrow label="Admissions" />

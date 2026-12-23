@@ -1,18 +1,24 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { statusBadge, type Status } from "@/content/programs";
 
-/** Section label: the outlier dot, the name, then the number. "● THE HOUSES · 03" */
+/**
+ * Section label: the outlier dot, the name, then the number. "● THE HOUSES · 03"
+ * as="h1" or "h2" makes the label the page or section heading (plain words for search),
+ * while the big display line under it stays styled text. The number stays outside the heading.
+ */
 export function Eyebrow({
   label,
   index,
   tone = "ink",
   className = "",
+  as = "p",
 }: {
   label: string;
   index?: string;
   tone?: "ink" | "mint" | "light" | "sand";
   className?: string;
+  as?: "p" | "h1" | "h2";
 }) {
   const color = {
     ink: "text-ink",
@@ -20,12 +26,27 @@ export function Eyebrow({
     light: "text-white/75",
     sand: "text-sand",
   }[tone];
+  const cls = `label flex flex-wrap items-center gap-x-2.5 gap-y-1 ${color} ${className}`;
+  if (as === "p") {
+    return (
+      <p className={cls}>
+        <span className="dot" aria-hidden="true" />
+        <span>{label}</span>
+        {index ? <span className="opacity-55">· {index}</span> : null}
+      </p>
+    );
+  }
+  const H = as;
   return (
-    <p className={`label flex flex-wrap items-center gap-x-2.5 gap-y-1 ${color} ${className}`}>
+    <div className={cls}>
       <span className="dot" aria-hidden="true" />
-      <span>{label}</span>
-      {index ? <span className="opacity-55">· {index}</span> : null}
-    </p>
+      <H>{label}</H>
+      {index ? (
+        <span className="opacity-55" aria-hidden="true">
+          · {index}
+        </span>
+      ) : null}
+    </div>
   );
 }
 
@@ -118,22 +139,27 @@ export function Section({
   );
 }
 
-/** Big stacked headline lines */
+/**
+ * Big stacked headline lines. Each line is its own block; a plain space sits between
+ * them so the text reads "A school beyond classrooms." to search engines and screen
+ * readers, never "A schoolbeyondclassrooms.". The space is invisible between blocks.
+ */
 export function Stack({
   lines,
   as: As = "h2",
   className = "",
 }: {
   lines: ReactNode[];
-  as?: "h1" | "h2" | "h3";
+  as?: "h1" | "h2" | "h3" | "p";
   className?: string;
 }) {
   return (
     <As className={`display ${className}`}>
       {lines.map((l, i) => (
-        <span key={i} className="block">
-          {l}
-        </span>
+        <Fragment key={i}>
+          {i > 0 ? " " : null}
+          <span className="block">{l}</span>
+        </Fragment>
       ))}
     </As>
   );

@@ -76,6 +76,11 @@ export const homeHero: {
   desktop: { mp4: "/media/home/hero-desktop.mp4", poster: "/media/home/hero-desktop.jpg" },
 };
 
+/** What the hero footage shows, for the poster image (17 December 2026). */
+export const homeHeroAlt = "Teenagers at last summer's BeOutlier flea market in Mumbai, selling the brands they built";
+export const hackathonHeroAlt = "Students building robots with circuit boards and wires at a hackathon table";
+export const foundersHeroAlt = "Teenage founders running their stalls at the BeOutlier flea market in Mumbai";
+
 /**
  * Robotics Hackathon hero background (26 November 2026), full bleed like Home.
  * Desktop: the original 1280x568 loop. Phone: a 320x568 vertical slice from its centre.
