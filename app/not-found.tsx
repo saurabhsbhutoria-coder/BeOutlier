@@ -3,6 +3,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Logo, Stack } from "@/components/ui/bits";
 import { microcopy } from "@/content/microcopy";
 
+export const metadata = { title: "Page not found", robots: { index: false, follow: true } };
+
 export default function NotFound() {
   const t = microcopy.notFound;
   return (

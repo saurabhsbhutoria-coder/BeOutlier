@@ -1,20 +1,23 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
 import { programs } from "@/content/programs";
+import { pages, type PageKey } from "@/content/seo";
+import { absoluteUrl } from "@/lib/seo";
 
+/**
+ * Apex URLs only, with each page's real "last updated" date from content/seo.ts
+ * (17 December 2026), so crawlers re fetch a page when its facts change, not on every deploy.
+ * Landing pages are listed only while published.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes: { path: string; priority: number }[] = [
-    { path: "/", priority: 1 },
-    // Landing pages, only while published
-    ...programs.filter((p) => p.published).map((p) => ({ path: p.route, priority: 0.9 })),
-    { path: "/apply", priority: 0.8 },
-    { path: "/about", priority: 0.7 },
-    { path: "/programs", priority: 0.7 },
-    { path: "/faculty", priority: 0.5 },
-    { path: "/parents", priority: 0.6 },
-    { path: "/privacy", priority: 0.2 },
-    { path: "/terms", priority: 0.2 },
-  ];
-  const now = new Date();
-  return routes.map((r) => ({ url: `${site.url}${r.path}`, lastModified: now, priority: r.priority }));
+  const unpublished = new Set<string>(programs.filter((p) => !p.published).map((p) => p.route));
+  return (Object.keys(pages) as PageKey[])
+    .map((k) => pages[k])
+    .filter((p) => p.inSitemap && !unpublished.has(p.path))
+    .sort((a, b) => b.priority - a.priority)
+    .map((p) => ({
+      url: absoluteUrl(p.path),
+      lastModified: new Date(`${p.updated}T00:00:00+05:30`),
+      changeFrequency: p.path === "/hackathon" ? "daily" : "weekly",
+      priority: p.priority,
+    }));
 }

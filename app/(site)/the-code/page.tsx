@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PlaceholderPage } from "@/components/sections/PlaceholderPage";
 import { Section } from "@/components/ui/bits";
 import { AdmissionSteps } from "@/components/sections/AdmissionSteps";
 
 export const metadata: Metadata = {
-  title: "The Code",
-  description: "How BeOutlier selects. Every campus, same bar.",
-  alternates: { canonical: "/the-code" },
+  ...pageMetadata("theCode"),
+  // Unlinked and not written yet: kept out of search until it is (17 December 2026).
+  robots: { index: false, follow: true },
 };
 
 export default function TheCodePage() {
@@ -14,12 +15,6 @@ export default function TheCodePage() {
     <PlaceholderPage
       eyebrow="The Code"
       title="The Code"
-      blocks={[
-        "[THE CODE: WHAT WE BELIEVE, TO BE WRITTEN]",
-        "[HOW SELECTION WORKS: TO BE WRITTEN]",
-        "[WHAT WE EXPECT FROM AN OUTLIER: TO BE WRITTEN]",
-        "[WHAT YOU CAN EXPECT FROM US: TO BE WRITTEN]",
-      ]}
     >
       <Section tone="linen">
         <AdmissionSteps variant="full" />

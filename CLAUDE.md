@@ -41,6 +41,7 @@ Main site: Home, The Code, Programs, Faculty, For Parents, For Schools.
 Landing pages:
 1. /hackathon — Robotics Hackathon
 2. /founders — Founders Fellowship (House of Founders)
+   /founders-workshop — Founders Workshop, 9 January 2027 (section 17). For Meta ads; not linked from Home.
 3. /engineers — Robotics Fellowship, FLAME (House of Engineers). Residential.
 4. /designers — Design and Architecture Fellowship, Goa (House of Designers). Residential.
 
@@ -131,10 +132,10 @@ Build a robot that thinks.
 [IIT Bombay tag with logo] Mentored by folks from IIT Bombay
 Robotics and AI Hackathon. 26 and 27 December. The Green Acres Academy, Chembur.
 Grades 6 to 10 (changed 14 December 2026, was ages 14 to 19). Every student builds their own robot. No experience needed.
-₹7,999 per student. 30 seats. Booking closes 19 December. [Book a seat]
+₹7,999 per student. 30 seats. Booking closes 24 December. [Book a seat]
 
 **Seats and deadline** (30 November 2026, straight under the hero and again in the close)
-Booking closes 19 December (extended 15 December 2026 from 15 December; content/programs.ts, deadline), with a days to go countdown. Seats filled out of 30 (cut from 51 on 3 December 2026, after 14 applications were rejected) come live from the booking forms in the Google Sheet (Apps Script action "count", app/api/seats, cached for a minute). It counts forms filled, not payments, plus offline applications BeOutlier has taken (content/programs.ts, seats.offline: 8 as of 14 December 2026 (after 8 more rejections), so 14 forms counted + 8 = 22 filled; update it whenever the offline number changes). If the count cannot load, only the total and the deadline show.
+Booking closes 24 December (extended 20 December 2026 from 19 December; content/programs.ts, deadline), with a days to go countdown. Seats filled out of 30 (cut from 51 on 3 December 2026, after 14 applications were rejected) come live from the booking forms in the Google Sheet (Apps Script action "count", app/api/seats, cached for a minute). It counts forms filled, not payments, plus offline applications BeOutlier has taken (content/programs.ts, seats.offline: 0, set by BeOutlier by 23 December 2026, so only the forms in the Sheet count; update it whenever the offline number changes). If the count cannot load, only the total and the deadline show.
 
 **01. What is at stake** (moved to the top 30 November 2026: parents look for the return first; mint band)
 ₹20,000 in scholarships (not cash, since 15 December 2026). The top 3 projects win scholarships to Level 2 of the hackathon: a 5 day residential program in Pune, Summer 2027. Decided by the judges at the final demos on Day 2. Podium, as scholarship value: 1st ₹10,000, 2nd ₹6,000, 3rd ₹4,000. Never call it cash or a cash prize. Layout (simplified 15 December 2026): headline, one line "For the top 3 projects, towards Level 2.", three small tags (5 days, residential / Pune / Summer 2027), podium cards show only place and amount, then two light check lines (Best builders: internships with stalwarts in AI and engineering; Win or not: the full kit and a numbered certificate). Say Level 2 once in this section. Techfest is no longer named anywhere on the site.
@@ -186,10 +187,10 @@ Certificate: a numbered BeOutlier certificate, signed and stamped, for every stu
 Meals: lunch and evening snacks, both days. Included in the fee.
 Supervision: 1 mentor for every 9 students.
 Fee: ₹7,999 per student. Paid by UPI as the last step of the booking form.
-Booking closes: 19 December, or when all 30 seats are filled.
+Booking closes: 24 December, or when all 30 seats are filled.
 
 **Close**
-30 seats. Booking closes 19 December.
+30 seats. Booking closes 24 December.
 [Book a seat] [seats filled and days to go]
 
 **Form**
@@ -464,3 +465,33 @@ Student name, age, grade, school, board, city, parent name, phone number, email.
 ## 15. Unpublished landing pages (26 November 2026)
 
 /engineers (Robotics Fellowship) and /designers (Design and Architecture Fellowship) are offline: each redirects to the houses on Home (/#houses), temporarily, and is left out of the sitemap. Both houses stay on Home and /programs exactly as before; their "Enter the house" button is replaced by a "Coming soon" mark (not a link), and the footer lists them with "Coming soon". The thank you page after a hackathon booking no longer links to /engineers. The /apply form still offers all three houses on purpose (BeOutlier, 26 November 2026), so interest in Engineers and Designers keeps coming in. To publish a page again, set `published: true` on it in content/programs.ts.
+
+## 16. Search and AI answer engines (17 December 2026)
+
+Two enrolments came from parents who found BeOutlier through ChatGPT. Every page is built to be read by Google and by AI answer engines.
+
+- **One host: https://beoutlier.in.** Canonicals, og:url, the sitemap, robots.txt, llms.txt and the JSON-LD all use the apex. Never write www.beoutlier.in in code. In Vercel, the apex must be the primary domain and www must redirect to it.
+- **Titles, descriptions, breadcrumb names and "last updated" dates live in content/seo.ts.** Titles 60 characters or fewer as they render, descriptions 150 to 160, all unique. Change a page's facts, change its `updated` date: it drives the sitemap, the visible "Last updated" and dateModified.
+- **Headings:** one H1 per page, in plain words with the search phrase (for example "Robotics and AI Hackathon for school students in Mumbai"). The big stacked display line under it is styled text (`<Stack as="p">`). Section labels are the H2s (`<Eyebrow as="h2">`). Stack puts a real space between its lines; never break heading lines with spans or `<br />` without a space.
+- **Structured data:** lib/structuredData.ts, rendered by components/seo/JsonLd.tsx. Organization and WebSite sitewide; EducationEvent on /hackathon (its offer follows lib/hackathon.ts and is removed after the event); Course on /founders; ItemList of Courses on /programs; FAQPage wherever the Faq component renders; BreadcrumbList on every page except Home; Person on /faculty. Nothing in it may state a fact the page does not show. No Review or AggregateRating until real reviews are on the page.
+- **FAQs:** content/faq.ts (hackathonFaqs, foundersFaqs, parentFaqs). Written the way a parent asks ChatGPT, answered only with facts on the site.
+- **Hackathon lifecycle:** lib/hackathon.ts reads the hackathon's `deadline` and `event` in content/programs.ts. Open: form, seat counter, countdown. After the deadline: no form, no counter, "Booking closed". After the event: a recap and a "Join the waitlist for the next edition" form (stored as "Robotics Hackathon waitlist", form_type waitlist, never counted as a seat). The page re renders every hour.
+- **No bracketed placeholders, ever.** `npm run build` runs scripts/placeholder-check.mjs and fails if any page shows text like [REFUND POLICY]. Hide a section until its facts exist.
+- **Checks:** `npm run validate:seo` against a running build (titles, descriptions, canonicals, one H1, alt text, JSON-LD). After each production deploy, `npm run indexnow` tells Bing (which ChatGPT search uses) what changed.
+- **llms.txt and llms-full.txt** are generated from the content files (lib/llms.ts). Never edit them by hand.
+- **robots.txt** allows every search and AI crawler by name (Googlebot, Bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended, Applebot-Extended).
+- **Legal entity:** NT Educare LLP, 27, 1st Floor, Patel Shopping Centre, Opposite Malad Subway, Malad West, Mumbai 400064 (content/seo.ts, legalEntity).
+- **Facts from BeOutlier, 17 December 2026:** The Green Acres Academy is at Sindhi Society, Chembur, Mumbai 400071 (content/programs.ts, venueAddress). No refunds once a seat is confirmed. Students' activity and what they build are recorded and posted on BeOutlier's social media and website; never used for commercial purposes without the parent's consent. The Green Acres campus meets child care requirements, and medical help is on the ground during the hackathon. These appear in Terms, the hackathon "For parents" table and the FAQs. The conduct rules in Terms were drafted by the build at BeOutlier's request.
+- **More facts from BeOutlier, 17 December 2026:** disputes go to the courts in Mumbai, including the Bombay High Court. Application and booking data is kept for 3 months after the program ends. Data requests and grievances are answered within 5 working days; grievances go to the Grievance team at team@beoutlier.in. Founders Day 1: orientation and ice breakers, every student gets the BO kit, a journal and a goodie bag, then unconventional problem solving through activities. The liability terms and the cookies section of Privacy were drafted by the build at BeOutlier's request. LinkedIn, Facebook and YouTube links will come later: add them to sameAs in lib/structuredData.ts and to the footer when they do.
+
+## 17. Landing page: Founders Workshop (/founders-workshop, 23 December 2026)
+
+One morning, the prequel to the Founders Fellowship. Meta ads land here, learn about the workshop and the fellowship, and register for ₹99. Same structure as /hackathon (video hero, numbered sections, form with a pop up after 5 seconds, UPI payment as step 3, completion page), with the media of /founders. Concise.
+
+**Facts from BeOutlier:** Saturday 9 January 2027, 10:30 am to 12 pm. Chatrabhuj Narsee School, Kandivali, Mumbai. Grades 6 to 10. ₹99 per student. Parents can come along. Students solve real business scenarios and case studies as founders. Mentors: startup founders and IIM alumni (Roshan Vadassery, Anam Fatima, Sumit Jethwa, Simran Shah, Smeet Boricha).
+
+**Order:** hero ("Be the founder. For one morning."), key facts, 01 The workshop (three steps, four founder questions), 02 Mentors, 03 The prequel (what the fellowship is, market reel, link to /founders), 04 For parents (school photo, map, details), 05 FAQs, close, form.
+
+The four founder questions (price, customer, vendor, falling sales) are examples written by the build, for BeOutlier to confirm. No seat count, certificate, food or closing date is stated, because none was given: add them only when BeOutlier supplies them. Registration closes by itself when the workshop starts (lib/workshop.ts).
+
+**Payment:** public/media/workshop/upi-qr-99.png and workshopUpi in content/site.ts, the same UPI ID as the hackathon with ₹99 filled in. No referral reward. The emails come from EVENTS in google-apps-script/Code.gs, which must be pasted and redeployed in Apps Script before the page goes live, or parents get the hackathon's dates and venue.

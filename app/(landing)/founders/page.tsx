@@ -1,4 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pages } from "@/content/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs, courseDescriptions, courseNode, webPage } from "@/lib/structuredData";
+import { AtAGlance } from "@/components/sections/AtAGlance";
+import { Faq } from "@/components/sections/Faq";
+import { foundersFaqs } from "@/content/faq";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CloseBlock, FormSection, VideoHero } from "@/components/sections/Landing";
@@ -8,24 +14,19 @@ import { Certificate } from "@/components/sections/Certificate";
 import { CampusGrid } from "@/components/sections/Campuses";
 import { DayRhythm, GetsGrid, JourneyMap, KeyFacts, SectionHead } from "@/components/sections/FoundersJourney";
 import { InfoTable } from "@/components/ui/Lists";
-import { Section } from "@/components/ui/bits";
+import { Eyebrow, Section, Stack } from "@/components/ui/bits";
 import { Reveal } from "@/components/ui/Reveal";
 import { Marquee } from "@/components/media/Marquee";
 import { StickyApplyBar } from "@/components/layout/StickyApplyBar";
 import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { ctaLabel, eligibilityText, feeText, getProgram } from "@/content/programs";
 import { peopleFor } from "@/content/people";
-import { foundersHero, foundersMedia as m, storyVideo } from "@/content/media";
+import { foundersHero, foundersHeroAlt, foundersMedia as m, storyVideo } from "@/content/media";
 import { numbers } from "@/content/about";
 
 const program = getProgram("founders");
 
-export const metadata: Metadata = {
-  title: "Founders Fellowship. A startup fellowship for teenagers.",
-  description:
-    "A 10 day startup fellowship for teenagers in grades 6 to 12, in Mumbai and Pune. Eight masterclasses, a wholesale market visit, Demo Day before investors and a citywide flea market scouted by incubators and micro VCs. Only 15 of every 100 get in.",
-  alternates: { canonical: "/founders" },
-};
+export const metadata = pageMetadata("founders");
 
 /** What every fellow gets (BeOutlier, 27 November 2026). */
 const gets = [
@@ -55,9 +56,12 @@ export default function FoundersPage() {
   return (
     <>
       <TrackViewContent programId={p.id} title={p.title} />
+      <JsonLd data={[courseNode(p, courseDescriptions.founders), breadcrumbs("founders"), webPage("founders")]} />
 
       <VideoHero
         program={p}
+        heading="Founders Fellowship, an entrepreneurship program for teenagers"
+        posterAlt={foundersHeroAlt}
         lines={["Your first startup.", "Before 18."]}
         mobile={foundersHero.mobile}
         desktop={foundersHero.desktop}
@@ -80,6 +84,21 @@ export default function FoundersPage() {
               { label: "Selection", value: "15 of 100", note: "Test and a call" },
             ]}
           />
+          <div className="mt-10 sm:mt-14">
+            <AtAGlance
+              updated={pages.founders.updated}
+              rows={[
+                { label: "What", value: "A startup and entrepreneurship fellowship. Teams build a brand, pitch investors at Demo Day and sell at a live flea market." },
+                { label: "Who", value: `Teenagers in ${grades.toLowerCase()}. Only 15 out of 100 applicants get in.` },
+                { label: "When", value: "Summer 2027. Exact dates per campus announced soon." },
+                { label: "Where", value: `${mumbai} campuses in Mumbai and ${pune} in Pune. Day scholar.` },
+                { label: "Duration", value: "10 days, 11 am to 4 pm." },
+                { label: "Fee", value: `${fee} at every campus.` },
+                { label: "Included", value: "Seed capital for every team, a dedicated mentor, 8 masterclasses, a journal, an evaluation report and a numbered certificate." },
+                { label: "How to apply", value: "Fill the application form on this page. Then an aptitude test, a screening call and a letter." },
+              ]}
+            />
+          </div>
         </div>
       </section>
 
@@ -90,7 +109,7 @@ export default function FoundersPage() {
           label="The fellowship"
           title={
             <>
-              A startup fellowship
+              A startup fellowship{" "}
               <br />
               for teenagers.
             </>
@@ -128,7 +147,7 @@ export default function FoundersPage() {
             label="The 10 days"
             title={
               <>
-                From a blank page
+                From a blank page{" "}
                 <br />
                 to a brand people buy.
               </>
@@ -190,7 +209,7 @@ export default function FoundersPage() {
           tone="dark"
           title={
             <>
-              One city. Every cohort.
+              One city. Every cohort.{" "}
               <br />
               One market.
             </>
@@ -232,7 +251,7 @@ export default function FoundersPage() {
           label="Who you learn from"
           title={
             <>
-              People who have
+              People who have{" "}
               <br />
               built things.
             </>
@@ -273,7 +292,7 @@ export default function FoundersPage() {
           label="Campuses for Summer 2027"
           title={
             <>
-              {campuses.length} campuses.
+              {campuses.length} campuses.{" "}
               <br />
               Pick the one near you.
             </>
@@ -325,6 +344,16 @@ export default function FoundersPage() {
             { label: "Fee", value: `${fee}.` },
           ]}
         />
+      </Section>
+
+      <Section tone="linen" id="faq">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <Eyebrow as="h2" label="Founders Fellowship FAQs" index="11" />
+            <Stack as="p" lines={["What parents", "ask us."]} className="mt-6 text-5xl sm:text-7xl" />
+          </div>
+          <Faq items={foundersFaqs} />
+        </div>
       </Section>
 
       <CloseBlock program={p} lines={["Average is", "crowded."]} />

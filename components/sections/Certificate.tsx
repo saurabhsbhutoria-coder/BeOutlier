@@ -27,7 +27,7 @@ export function Certificate({
           {/* Header band: the logo on its native mint */}
           <div className="flex items-center justify-between gap-4 bg-mint px-[5%] py-[3.2%]">
             <Logo className="h-[clamp(16px,3.4vw,34px)]" />
-            <p className="label !text-[clamp(6px,0.9vw,10px)] text-ink/75">Certificate no. [{number}]</p>
+            <p className="label !text-[clamp(6px,0.9vw,10px)] text-ink/75">Certificate no. {number}</p>
           </div>
 
           {/* Body */}

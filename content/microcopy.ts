@@ -88,11 +88,12 @@ export const microcopy = {
     parent: "Parent",
   },
   placeholders: {
-    faces: "[FACES WITH ONE LINE EACH: TO BE ADDED]",
-    video: "[VIDEO TO BE ADDED]",
-    dates: "[DATES]",
-    fee: "[FEE]",
-    moreCampuses: "[3 MORE]",
-    testimonials: "[PARENT TESTIMONIALS: TO BE ADDED]",
+    // Plain words, never bracketed: the build fails on bracketed placeholders (17 December 2026).
+  faces: "Faces added soon",
+    video: "Video added soon",
+    dates: "Dates announced soon",
+    fee: "Fee announced soon",
+    moreCampuses: "More campuses soon",
+    testimonials: "Testimonials added soon",
   },
 } as const;

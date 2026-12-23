@@ -25,7 +25,22 @@ var STATUSES = ['New', 'Test sent', 'Test done', 'Call done', 'Selected', 'Rejec
 
 var SUMMER_PROGRAMS = ['Founders Fellowship', 'Robotics Fellowship', 'Design and Architecture Fellowship'];
 var HACKATHON = 'Robotics Hackathon';
-var HACKATHON_SEATS = 51;
+var HACKATHON_SEATS = 30;
+
+// What the booking emails say about each paid event (Founders Workshop added 23 December 2026).
+// The key is the program name exactly as the website sends it.
+var EVENTS = {
+  'Robotics Hackathon': {
+    details: '26 and 27 December, The Green Acres Academy, Chembur. 10 am to 7 pm, both days.',
+    community: 'We will add your WhatsApp number to the BeOutlier Robotics Hackathon community. Every update reaches you there from now on: the schedule, what to bring, and reminders before 26 December.',
+    referral: true
+  },
+  'Founders Workshop': {
+    details: 'Saturday 9 January 2027, 10:30 am to 12 pm, Chatrabhuj Narsee School, Kandivali. Parents can come along.',
+    community: 'We will add your WhatsApp number to the BeOutlier Founders Workshop community. Every update reaches you there from now on, with reminders before 9 January.',
+    referral: false
+  }
+};
 
 var WHATSAPP_DISPLAY = '+91 88286 90027';
 var WHATSAPP_LINK = 'https://wa.me/918828690027';
@@ -256,12 +271,22 @@ function sendParentEmail_(lead, props) {
   var isBooking = lead.form_type === 'booking';
   var subject, lines;
 
-  if (isBooking) {
+  if (lead.form_type === 'waitlist') {
+    // Waitlist for the next hackathon edition (17 December 2026). No payment, no test.
+    subject = first + ' is on the waitlist for the next BeOutlier Robotics Hackathon';
+    lines = [
+      'Hello ' + lead.parent_name + ',',
+      first + ' is on the waitlist for the next edition of the BeOutlier Robotics Hackathon.',
+      'We will message you on WhatsApp the day bookings open. Nothing to pay now.',
+      'Reference: ' + lead.lead_id,
+      'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
+    ];
+  } else if (isBooking) {
     subject = first + "'s seat at the " + lead.program;
     lines = [
       'Hello ' + lead.parent_name + ',',
-      first + "'s details for the " + lead.program + ' are in. 26 and 27 December, The Green Acres Academy, Chembur. 10 am to 7 pm, both days.',
-      'The booking is complete once the payment of ' + (lead._fee || 'the fee') + ' is made by UPI on the booking page. If you did not finish paying there, pay to the UPI ID ' + UPI_ID + ' and WhatsApp us the 12 digit UPI reference number with your booking reference.',
+      first + "'s details for the " + lead.program + ' are in. ' + (EVENTS[lead.program] ? EVENTS[lead.program].details : ''),
+      'The booking is complete once the payment of ' + (lead._fee || 'the fee') + ' is made by UPI on the booking page. If you did not finish paying there, pay to the UPI ID ' + UPI_ID + ' and WhatsApp us the payment screenshot with your booking reference.',
       'Booking reference: ' + lead.lead_id,
       'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
     ];
@@ -329,14 +354,17 @@ function sendPaymentParentEmail_(row, props) {
   if (!row.parent_email) return;
   var team = props.getProperty('TEAM_EMAIL') || 'teambeoutlier@gmail.com';
   var first = String(row.student_name || '').split(' ')[0] || 'your child';
+  var ev = EVENTS[row.program] || { community: 'We will message you on WhatsApp with every update.', referral: false };
   var lines = [
     'Hello ' + row.parent_name + ',',
     first + "'s application for the " + row.program + ' is submitted. The seat is confirmed once we see the payment.',
-    'We will add your WhatsApp number to the BeOutlier Robotics Hackathon community. Every update reaches you there from now on: the schedule, what to bring, and reminders before 26 December.',
+    ev.community,
     'Bring a friend: ₹500 when 1 friend books and pays, ₹1,100 for 2 friends, ₹1,800 for 3. Your friend just adds ' + first + "'s name in the booking form.",
     'Booking reference: ' + row.lead_id,
     'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
   ];
+  // The referral reward is for the Hackathon only.
+  if (!ev.referral) lines = lines.filter(function (l) { return l.indexOf('Bring a friend:') !== 0; });
   var html =
     '<div style="font-family:Arial,sans-serif;color:#25282A;max-width:560px">' +
     '<p style="font:bold 22px Impact,Arial Narrow,sans-serif;letter-spacing:0.5px;margin:0 0 20px">BE OUTLIER</p>' +

@@ -59,10 +59,167 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is the Robotics Hackathon?",
-    a: `Two days, ${h.datesLine}, at ${h.venue}. ${eligibilityText(h.eligibility)}. Every student builds their own robot and keeps the full kit. No experience needed. ${feeText(h.fee)}, paid online at booking. Open to all, no test.`,
+    a: `Two days, ${h.datesLine}, at ${h.venue}. ${eligibilityText(h.eligibility)}. Every student builds their own robot and keeps the full kit. No experience needed. ${feeText(h.fee)}, paid by UPI at booking. Open to all, no test.`,
   },
   {
     q: "How do I talk to someone?",
     a: `WhatsApp us on ${site.whatsapp.display} or write to ${site.email.display}.`,
+  },
+];
+
+/**
+ * Hackathon, Founders and For Parents FAQs (17 December 2026), written the way a parent
+ * would ask ChatGPT or Google, answered only with facts already on those pages.
+ * Each list renders as a visible FAQ section and as FAQPage structured data on the same page.
+ * Refunds, safety and photos answered from BeOutlier's own words (17 December 2026).
+ */
+const kitCount = 16;
+
+export const hackathonFaqs: Faq[] = [
+  {
+    q: "Is the hackathon suitable if my child has never coded?",
+    a: "Yes. No coding or electronics experience is needed. Day 1 opens with training in ESP32 circuits and AI, and every student gets their own kit before the build begins.",
+  },
+  {
+    q: "What age or class is it for?",
+    a: `Students in ${eligibilityText(h.eligibility).toLowerCase()} (Class 6 to 10). Every student builds their own robot. It is not a team event.`,
+  },
+  {
+    q: "When and where is it?",
+    a: `${h.datesLine} 2026, 10 am to 7 pm on both days, at The Green Acres Academy, ${h.venueAddress?.line ?? "Chembur, Mumbai"}. It runs during the Christmas holidays.`,
+  },
+  {
+    q: "What does my child take home?",
+    a: `The robot they build and the full kit of ${kitCount} components, including two ESP32 boards. Every student also gets a numbered BeOutlier certificate, signed and stamped, that names the robot they built.`,
+  },
+  {
+    q: "Who are the mentors?",
+    a: "Five mentors from the IIT Bombay MTech program: Anish Mayanache, Gagan G, Giridhara Datta, Prabhakar J and Woodrow Gonsalves. There is 1 mentor for every 9 students.",
+  },
+  {
+    q: "Is food included?",
+    a: "Yes. Lunch and evening snacks on both days are included in the fee.",
+  },
+  {
+    q: "Is it safe, and is medical help available?",
+    a: "The Green Acres Academy campus meets child care requirements, and medical help is on the ground on both days. There is 1 mentor for every 9 students.",
+  },
+  {
+    q: "How much does it cost and how do I pay?",
+    a: `${feeText(h.fee)} per student. You pay by UPI as the last step of the booking form, by scanning the QR code or using the UPI ID. The seat is confirmed once the payment reaches us.`,
+  },
+  {
+    q: "What if we need to cancel?",
+    a: "There are no refunds once a seat is confirmed.",
+  },
+  {
+    q: "Will my child be photographed?",
+    a: "Yes. We record the build and what students make, and post it on our social media and website. We never use a student's photos or videos for commercial purposes without your consent.",
+  },
+];
+
+export const foundersFaqs: Faq[] = [
+  {
+    q: "Who is the Founders Fellowship for?",
+    a: `Teenagers in ${eligibilityText(f.eligibility).toLowerCase()}. It is a 10 day entrepreneurship program held at campuses in Mumbai and Pune.`,
+  },
+  {
+    q: "What does my child actually do?",
+    a: "Their team builds a brand from a blank page. Mornings are masterclasses, afternoons are workshops on their own brand. They visit a wholesale market, pitch to investors at Demo Day and sell to the public at a live flea market.",
+  },
+  {
+    q: "What are the timings?",
+    a: "11 am to 4 pm, for 10 days. It is a day scholar program, so students go home every evening.",
+  },
+  {
+    q: "What happens on Day 1?",
+    a: "Orientation and ice breaking activities. Every student gets the BO kit, a journal and a goodie bag, then the fellowship starts with unconventional problem solving, taught through activities.",
+  },
+  {
+    q: "Which campuses can my child choose?",
+    a: "Mumbai: DSB International School, Lower Parel. The Green Acres Academy, Chembur. Chatrabhuj Narsee School, Kandivali. JBCN International School, Mulund. Goldcrest International, Vashi, Navi Mumbai. Pune: Chatrabhuj Narsee School, Amanora.",
+  },
+  {
+    q: "How much does it cost?",
+    a: `${feeText(f.fee)} at every campus. Every team is given seed capital, and what the team earns at the flea market is theirs.`,
+  },
+  {
+    q: "When are the dates?",
+    a: "Summer 2027. Exact dates for each campus will be announced soon.",
+  },
+  {
+    q: "How does selection work?",
+    a: "Four steps: the application, an aptitude test, a screening call, then a letter, selected or not. Only 15 out of 100 will make it to the fellowship. Every campus has the same bar.",
+  },
+  {
+    q: "Is lunch included?",
+    a: "Students bring a tiffin, or opt into our meal plan.",
+  },
+  {
+    q: "What does my child take home?",
+    a: "The brand they built and what it earned, a documentation journal, a detailed evaluation report, a numbered BeOutlier certificate and access to Level 2, the 9 month accelerator.",
+  },
+];
+
+export const parentFaqs: Faq[] = [
+  {
+    q: "What is BeOutlier?",
+    a: "An experiential school for teenagers in India, based in Mumbai. Students learn by building real things in front of real people. It does not replace school. It adds what school leaves out.",
+  },
+  {
+    q: "How much do the programs cost?",
+    a: `Each Summer 2027 fellowship costs ${feeText(f.fee)}. For the two residential fellowships, stay and meals are included. The Robotics Hackathon in December 2026 costs ${feeText(h.fee)}.`,
+  },
+  {
+    q: "How are students supervised?",
+    a: "There is 1 mentor for every 9 students on every program. On the residential fellowships, wardens are on duty, with a doctor and medical team, a security team and CCTV surveillance.",
+  },
+  {
+    q: "Does my child travel or stay away from home?",
+    a: "The Founders Fellowship is a day scholar program in Mumbai and Pune, so students go home every evening. The Robotics and the Design and Architecture fellowships are residential: you drop your child at the campus and stay for the Day 1 orientation.",
+  },
+  {
+    q: "What does my child bring home?",
+    a: "The project they built, a documentation journal, a detailed evaluation report, a BeOutlier certificate and access to the Level 2 Accelerator program.",
+  },
+  {
+    q: "How does admission work?",
+    a: "Apply, take an aptitude test, have a screening call, then receive a letter, selected or not. Only 15 out of 100 will make it to the fellowship. The Robotics Hackathon is open to all, with no test.",
+  },
+  {
+    q: "Are fees refundable?",
+    a: "No. Fees are not refundable once a seat is confirmed.",
+  },
+  {
+    q: "How do I reach the team?",
+    a: `WhatsApp ${site.whatsapp.display} or email ${site.email.display}.`,
+  },
+];
+
+/** /founders-workshop (23 December 2026). Only facts from BeOutlier. */
+export const workshopFaqs: Faq[] = [
+  {
+    q: "What happens at the Founders Workshop?",
+    a: "Students take on real business scenarios and case studies as the founder and make the decisions. Startup founders and IIM alumni are there as mentors.",
+  },
+  {
+    q: "Who is it for?",
+    a: "Students in grades 6 to 10.",
+  },
+  {
+    q: "Can parents come too?",
+    a: "Yes. Parents can come along with their child.",
+  },
+  {
+    q: "When and where is it?",
+    a: "Saturday 9 January 2027, 10:30 am to 12 pm, at Chatrabhuj Narsee School, Kandivali, Mumbai.",
+  },
+  {
+    q: "What does it cost, and how do I pay?",
+    a: "₹99 per student, paid by UPI as the last step of the registration form. There are no refunds once a seat is confirmed.",
+  },
+  {
+    q: "How is it linked to the Founders Fellowship?",
+    a: `The workshop is the prequel. The Founders Fellowship is the full program in Summer 2027: ${f.duration}, ${eligibilityText(f.eligibility).toLowerCase()}, ${feeText(f.fee)}. Admission to the fellowship is separate, with its own application, test and call.`,
   },
 ];

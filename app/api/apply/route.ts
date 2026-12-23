@@ -3,6 +3,7 @@ import { getProgram, formatINR } from "@/content/programs";
 import { buildSchemas, errorMap } from "@/lib/schema";
 import { allow } from "@/lib/rateLimit";
 import { istTimestamp } from "@/lib/format";
+import { workshopOpen } from "@/lib/workshop";
 import { toE164 } from "@/lib/phone";
 import { sendCapiLead } from "@/lib/capi";
 import { microcopy } from "@/content/microcopy";
@@ -65,7 +66,7 @@ export async function POST(req: NextRequest) {
 
   // The client only names the program. Everything else about it comes from programs.ts.
   const program = getProgram(String(body.program_id ?? ""));
-  if (!program || program.status === "sold_out") {
+  if (!program || program.status === "sold_out" || (program.id === "workshop" && !workshopOpen())) {
     return json(400, { ok: false, error: "unknown_program" });
   }
 
@@ -75,15 +76,18 @@ export async function POST(req: NextRequest) {
   }
   const d = parsed.data;
 
-  const paymentUrl = program.formType === "booking" ? process.env.NEXT_PUBLIC_HACKATHON_PAYMENT_URL || "" : "";
+  // Waitlist for the next hackathon edition (17 December 2026): stored under its own program name,
+  // so the seat counter never counts it, and no payment is asked for.
+  const waitlist = body.waitlist === true && program.id === "hackathon";
+  const paymentUrl = !waitlist && program.id === "hackathon" ? process.env.NEXT_PUBLIC_HACKATHON_PAYMENT_URL || "" : "";
 
   // Column order matches the Leads tab (see google-apps-script/Code.gs).
   const lead: SheetLead = {
     lead_id: d.lead_id,
     submitted_at_ist: istTimestamp(),
-    program: program.title,
+    program: waitlist ? `${program.title} waitlist` : program.title,
     house: program.houseName ?? "",
-    form_type: program.formType,
+    form_type: waitlist ? "waitlist" : program.formType,
     student_name: d.student_name,
     grade: d.grade,
     age: d.age,

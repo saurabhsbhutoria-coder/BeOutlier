@@ -1,4 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pages } from "@/content/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs, hackathonEventNode, webPage } from "@/lib/structuredData";
+import { hackathonPhase } from "@/lib/hackathon";
+import { AtAGlance } from "@/components/sections/AtAGlance";
+import { Faq } from "@/components/sections/Faq";
+import { ApplicationForm } from "@/components/form/ApplicationForm";
+import { hackathonFaqs } from "@/content/faq";
 import { notFound } from "next/navigation";
 import { CloseBlock, FormSection, Heading, VideoHero } from "@/components/sections/Landing";
 import { IitBombayTag } from "@/components/sections/Cards";
@@ -9,24 +17,22 @@ import { SeatTracker } from "@/components/sections/SeatTracker";
 import { TrackArt, type TrackArtName } from "@/components/sections/TrackArt";
 import { ParentQuotes } from "@/components/sections/ParentQuotes";
 import { DayPlan, InfoTable, NumberedList } from "@/components/ui/Lists";
-import { Section, Stack } from "@/components/ui/bits";
+import { Eyebrow, Section, Stack } from "@/components/ui/bits";
 import { Reveal } from "@/components/ui/Reveal";
 import { StickyApplyBar } from "@/components/layout/StickyApplyBar";
 import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { ctaLabel, eligibilityText, feeText, getProgram, seatsText } from "@/content/programs";
 import { peopleFor } from "@/content/people";
-import { hackathonHero } from "@/content/media";
+import { hackathonHero, hackathonHeroAlt } from "@/content/media";
 import { kitComponentCount } from "@/content/hackathonKit";
 import { hackathonTestimonials } from "@/content/testimonials";
 
 const program = getProgram("hackathon");
 
-export const metadata: Metadata = {
-  title: "Robotics and AI Hackathon, Mumbai. 26 and 27 December.",
-  description:
-    "A two day robotics and AI hackathon for students in grades 6 to 10 at The Green Acres Academy, Chembur. Every student builds their own robot and keeps the full kit. ₹20,000 in scholarships for the top 3 projects. Mentored by folks from IIT Bombay. No experience needed.",
-  alternates: { canonical: "/hackathon" },
-};
+export const metadata = pageMetadata("hackathon");
+
+/** Re render every hour so the page moves from open to closed to past on its own (lib/hackathon.ts). */
+export const revalidate = 3600;
 
 /**
  * Prize pool, ₹20,000 across the top 3 projects. Since 15 December 2026 it is scholarship value, not cash:
@@ -110,13 +116,36 @@ export default function HackathonPage() {
   const total = p.seats.total ?? 30;
   const hasQuotes = hackathonTestimonials.length > 0;
   const n = (i: number) => String(i).padStart(2, "0");
+  const phase = hackathonPhase();
+  const open = phase === "open";
+  const glance = [
+    { label: "What", value: "A two day robotics and AI hackathon. Every student builds their own ESP32 glove controller and robocar." },
+    { label: "Who", value: `${eligibilityText(p.eligibility)} (Class 6 to 10). No coding or electronics experience needed.` },
+    { label: "When", value: `${p.datesLine} 2026, 10 am to 7 pm, both days.` },
+    { label: "Where", value: p.venueAddress ? `The Green Acres Academy, ${p.venueAddress.line}.` : `${p.venue}, Mumbai.` },
+    { label: "Duration", value: "Two days." },
+    { label: "Fee", value: `${fee} per student, paid by UPI.` },
+    { label: "Included", value: `The full kit, ${kitComponentCount} components, to keep. Lunch and evening snacks. A numbered certificate.` },
+    {
+      label: "How to book",
+      value: open
+        ? `Fill the booking form on this page. Booking closes ${deadline.label}, or when all ${total} seats are filled.`
+        : phase === "closed"
+          ? "Booking is closed."
+          : "This edition has run. Join the waitlist for the next one.",
+    },
+  ];
 
   return (
     <>
       <TrackViewContent programId={p.id} title={p.title} />
+      <JsonLd data={[hackathonEventNode(phase), breadcrumbs("hackathon"), webPage("hackathon")].filter((x) => x !== null)} />
 
       <VideoHero
         program={p}
+        heading="Robotics and AI Hackathon for school students in Mumbai"
+        posterAlt={hackathonHeroAlt}
+        cta={open ? undefined : null}
         lines={["Build a robot", "that thinks."]}
         mobile={hackathonHero.mobile}
         desktop={hackathonHero.desktop}
@@ -124,21 +153,32 @@ export default function HackathonPage() {
         facts={[
           `Robotics and AI Hackathon. ${p.datesLine}. ${p.venue}.`,
           `${eligibilityText(p.eligibility)}. Every student builds their own robot. No experience needed.`,
-          `${fee} per student. ${seatsText(p)} Booking closes ${deadline.label}.`,
+          open
+            ? `${fee} per student. ${seatsText(p)} Booking closes ${deadline.label}.`
+            : phase === "closed"
+              ? `${fee} per student. Booking closed.`
+              : "This edition has run. The next one opens soon.",
         ]}
       />
 
-      {/* Seats and deadline, straight under the hero */}
+      {/* Seats and deadline straight under the hero (only while booking is open), then the facts at a glance */}
       <section className="on-dark bg-ink text-white">
-        <div className="shell pt-6 pb-10 sm:pt-8 sm:pb-14">
-          <SeatTracker total={total} deadline={deadline} />
+        <div className="shell pt-6 pb-12 sm:pt-8 sm:pb-16">
+          {open ? (
+            <SeatTracker total={total} deadline={deadline} />
+          ) : (
+            <p className="display text-4xl sm:text-5xl">{phase === "closed" ? "Booking closed." : "This edition has run."}</p>
+          )}
+          <div className="mt-10 sm:mt-14">
+            <AtAGlance rows={glance} updated={pages.hackathon.updated} />
+          </div>
         </div>
       </section>
 
       {/* 01. The prize pool, first: parents look for this before anything else */}
       <section id="prizes" className="bg-mint text-ink">
         <div className="shell py-20 sm:py-28">
-          <Heading label="What is at stake" index="01" lines={[]} className="!mb-6" />
+          <Heading label="Prizes: what is at stake" index="01" lines={[]} className="!mb-6" />
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
             <div>
               <Stack
@@ -202,7 +242,7 @@ export default function HackathonPage() {
       </section>
 
       <Section tone="white">
-        <Heading label="The challenge" index="02" lines={["Four problem statements.", "You take one."]} />
+        <Heading label="The challenge: four tracks" index="02" lines={["Four problem statements.", "You take one."]} />
         <p className="-mt-6 mb-12 max-w-2xl text-xl leading-snug text-ink-muted">
           Every student builds the same glove and robocar on ESP32 boards, then makes it solve one problem. Each track is
           a problem engineers are solving right now.
@@ -255,7 +295,7 @@ export default function HackathonPage() {
       </Section>
 
       <Section tone="linen">
-        <Heading label="The format" index="05" lines={["Two days.", "10 am to 7 pm."]} />
+        <Heading label="Hackathon schedule" index="05" lines={["Two days.", "10 am to 7 pm."]} />
         <DayPlan
           days={[
             {
@@ -333,26 +373,61 @@ export default function HackathonPage() {
         <InfoTable
           caption="Hackathon details for parents"
           rows={[
-            { label: "Venue", value: `${p.venue}.` },
+            { label: "Venue", value: p.venueAddress ? `The Green Acres Academy, ${p.venueAddress.line}.` : `${p.venue}.` },
             { label: "Timings", value: "10 am to 7 pm, both days." },
             { label: "Format", value: "Every student builds their own robot." },
             { label: "Included", value: `The full kit, ${kitComponentCount} components. Your child keeps it.` },
             { label: "Certificate", value: "A numbered BeOutlier certificate, signed and stamped, for every student." },
             { label: "Meals", value: "Lunch and evening snacks, both days. Included in the fee." },
             { label: "Supervision", value: "1 mentor for every 9 students." },
+            { label: "Safety", value: "The Green Acres Academy campus meets child care requirements. Medical help is on the ground on both days." },
             { label: "Fee", value: `${fee} per student. Paid by UPI as the last step of the booking form.` },
+            { label: "Refunds", value: "No refunds once a seat is confirmed." },
+            { label: "Photos and videos", value: "We record the build for our social media and website. Never used commercially without your consent." },
             { label: "Booking closes", value: `${deadline.label}, or when all ${total} seats are filled.` },
           ]}
         />
       </Section>
 
-      <CloseBlock program={p} lines={[`${seatsText(p)}`, "Booking closes", `${deadline.label}.`]}>
-        <SeatTracker total={total} deadline={deadline} tone="light" />
-      </CloseBlock>
+      <Section tone="linen" id="faq">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <Eyebrow as="h2" label="Hackathon FAQs" index={hasQuotes ? "11" : "10"} />
+            <Stack as="p" lines={["What parents", "ask us."]} className="mt-6 text-5xl sm:text-7xl" />
+          </div>
+          <Faq items={hackathonFaqs} />
+        </div>
+      </Section>
 
-      <FormSection program={p} />
-
-      <StickyApplyBar label={ctaLabel(p)} />
+      {open ? (
+        <>
+          <CloseBlock program={p} lines={[`${seatsText(p)}`, "Booking closes", `${deadline.label}.`]}>
+            <SeatTracker total={total} deadline={deadline} tone="light" />
+          </CloseBlock>
+          <FormSection program={p} />
+          <StickyApplyBar label={ctaLabel(p)} />
+        </>
+      ) : phase === "closed" ? (
+        <section className="bg-mint text-ink">
+          <div className="shell py-28 sm:py-40">
+            <Stack as="p" lines={["Booking", "closed."]} className="max-w-6xl text-[3.4rem] sm:text-8xl lg:text-[9rem]" />
+            <p className="mt-8 max-w-xl text-xl leading-snug">
+              All bookings for {p.datesLine} are in. Questions about your booking? WhatsApp us.
+            </p>
+          </div>
+        </section>
+      ) : (
+        <section id="apply" className="scroll-mt-4 bg-sand text-ink">
+          <div className="shell grid gap-10 py-20 sm:py-32 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+            <div>
+              <Eyebrow as="h2" label="Next edition" />
+              <Stack as="p" lines={["Join the waitlist", "for the next edition."]} className="mt-6 text-5xl sm:text-7xl" />
+              <p className="mt-6 text-lg leading-snug sm:text-xl">We will message you the day bookings open. Nothing to pay now.</p>
+            </div>
+            <ApplicationForm mode="waitlist" programId={p.id} />
+          </div>
+        </section>
+      )}
     </>
   );
 }

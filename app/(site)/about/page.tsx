@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs, webPage } from "@/lib/structuredData";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow, Section, Stack } from "@/components/ui/bits";
 import { MentorRail } from "@/components/sections/MentorRail";
@@ -6,12 +8,7 @@ import { foundingTeam, hostSchools, levels, numbers, vision, type TeamMember } f
 import { peopleFor } from "@/content/people";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "BeOutlier is an experiential school for teenagers in India. Our vision, how it started, the founding team and the mentors.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata("about");
 
 function initials(name: string) {
   return name
@@ -52,10 +49,11 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
+      <JsonLd data={[breadcrumbs("about"), webPage("about")]} />
       <Section tone="white">
-        <Eyebrow label="About us" />
+        <Eyebrow as="h1" label="About BeOutlier, an experiential school for teenagers in India" />
         <Stack
-          as="h1"
+          as="p"
           lines={["A school", "beyond classrooms."]}
           className="mt-8 text-[3.4rem] sm:text-8xl lg:text-[clamp(110px,10vw,170px)]"
         />
@@ -67,18 +65,18 @@ export default function AboutPage() {
 
       {/* Vision */}
       <Section tone="mint">
-        <Eyebrow label="Our vision" index="01" />
-        <h2 className="display mt-8 max-w-5xl text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[clamp(56px,5.2vw,88px)]">
+        <Eyebrow as="h2" label="Our vision" index="01" />
+        <p className="display mt-8 max-w-5xl text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[clamp(56px,5.2vw,88px)]">
           {vision}
-        </h2>
+        </p>
       </Section>
 
       {/* Story */}
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <Eyebrow label="How it started" index="02" />
-            <Stack lines={["Last Summer,", "in Mumbai."]} className="mt-8 text-5xl sm:text-7xl" />
+            <Eyebrow as="h2" label="How it started" index="02" />
+            <Stack as="p" lines={["Last Summer,", "in Mumbai."]} className="mt-8 text-5xl sm:text-7xl" />
           </div>
           <div className="grid gap-6 text-xl leading-snug sm:text-2xl">
             <p>We expected 25 students at our first orientation. 70 came.</p>
@@ -102,8 +100,8 @@ export default function AboutPage() {
 
       {/* The pathway */}
       <Section tone="sand">
-        <Eyebrow label="Where it leads" index="03" />
-        <Stack lines={["Summer 2027 is", "only Level 1."]} className="mt-8 mb-12 text-5xl sm:text-7xl" />
+        <Eyebrow as="h2" label="Where it leads" index="03" />
+        <Stack as="p" lines={["Summer 2027 is", "only Level 1."]} className="mt-8 mb-12 text-5xl sm:text-7xl" />
         <ol className="grid gap-3 sm:grid-cols-3">
           {levels.map((l, i) => (
             <li
@@ -122,8 +120,8 @@ export default function AboutPage() {
 
       {/* Founding team */}
       <Section tone="white">
-        <Eyebrow label="The founding team" index="04" />
-        <Stack lines={["The people", "who run it."]} className="mt-8 mb-12 text-5xl sm:text-7xl" />
+        <Eyebrow as="h2" label="The founding team" index="04" />
+        <Stack as="p" lines={["The people", "who run it."]} className="mt-8 mb-12 text-5xl sm:text-7xl" />
         <ul className="grid max-w-xl grid-cols-2 gap-4 sm:gap-5">
           {foundingTeam.map((p) => (
             <li key={p.name}>
@@ -136,8 +134,8 @@ export default function AboutPage() {
       {/* Mentors */}
       {mentors.length ? (
         <Section tone="linen">
-          <Eyebrow label="The mentors" index="05" />
-          <Stack lines={["Not teachers.", "People who have done it."]} className="mt-8 mb-12 text-5xl sm:text-7xl" />
+          <Eyebrow as="h2" label="The mentors" index="05" />
+          <Stack as="p" lines={["Not teachers.", "People who have done it."]} className="mt-8 mb-12 text-5xl sm:text-7xl" />
           <MentorRail people={mentors} />
         </Section>
       ) : null}
@@ -146,7 +144,7 @@ export default function AboutPage() {
       <section className="bg-mint text-ink">
         <div className="shell py-28 sm:py-40">
           <h2 className="display max-w-5xl text-[3.4rem] leading-[0.9] sm:text-8xl lg:text-[clamp(100px,10vw,170px)]">
-            <span className="block">Average is crowded.</span>
+            <span className="block">Average is crowded.</span>{" "}
             <span className="block">Be an Outlier.</span>
           </h2>
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">

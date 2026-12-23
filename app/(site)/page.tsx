@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { homeHeroAlt } from "@/content/media";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow, Section, Stack } from "@/components/ui/bits";
@@ -29,11 +30,7 @@ import { site } from "@/content/site";
 import { levels } from "@/content/about";
 import { faqs } from "@/content/faq";
 
-export const metadata: Metadata = {
-  title: { absolute: "BeOutlier. A school beyond classrooms." },
-  description: "Experiential learning for India's curious teenagers. Summer 2027. Three houses. Pick one.",
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata("home");
 
 /** The full stop as the outlier: a mint dot. */
 function OutlierStop({ onMint = false }: { onMint?: boolean }) {
@@ -92,7 +89,7 @@ export default function HomePage() {
       >
         {homeHero.mobile || homeHero.desktop ? (
           <div className={fullBleedDesktop ? "" : "lg:hidden"}>
-            <HeroVideo mobile={homeHero.mobile} desktop={homeHero.desktop} />
+            <HeroVideo mobile={homeHero.mobile} desktop={homeHero.desktop} alt={homeHeroAlt} />
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/30 to-ink/90 lg:bg-gradient-to-r lg:from-ink/85 lg:via-ink/50 lg:to-ink/15"
@@ -111,18 +108,19 @@ export default function HomePage() {
               <span className="dot" aria-hidden="true" />
               Summer 2027 <span className="opacity-60">· Mumbai · Pune · Goa</span>
             </p>
-            <h1 className="display mt-5 text-[4rem] leading-[0.98] sm:mt-0 sm:text-9xl lg:text-[clamp(120px,11.5vw,200px)] parent:text-6xl parent:sm:text-8xl">
-              <span className="block">A school</span>
-              <span className="block">beyond</span>
+            {/* The display line is styled text; the plain sentence under it is the page H1 (17 December 2026). */}
+            <p className="display mt-5 text-[4rem] leading-[0.98] sm:mt-0 sm:text-9xl lg:text-[clamp(120px,11.5vw,200px)] parent:text-6xl parent:sm:text-8xl">
+              <span className="block">A school</span>{" "}
+              <span className="block">beyond</span>{" "}
               <span className="block whitespace-nowrap">
                 classrooms<span className="sr-only">.</span>
                 <OutlierStop />
               </span>
-            </h1>
+            </p>
             <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[1fr_auto] lg:items-end">
-              <p className="max-w-md text-xl font-medium leading-snug sm:text-2xl lg:text-3xl">
-                Experiential learning for India&apos;s curious teenagers.
-              </p>
+              <h1 className="max-w-md text-xl font-medium leading-snug sm:text-2xl lg:text-3xl">
+                Experiential learning for curious teenagers in India.
+              </h1>
               <div>
                 <span className={fullBleedDesktop ? "" : "lg:hidden"}>
                   <ButtonLink href="/apply" variant="mint" size="lg">
@@ -175,11 +173,11 @@ export default function HomePage() {
         {/* 02. Where it started: the vision, the story, and the video in its own frame */}
         <Section tone="mint" className="parent:order-6">
           {/* One big line only: the vision. The story below is set in text, beside its video. */}
-          <Eyebrow label="Where it started" index="02" />
+          <Eyebrow as="h2" label="Where it started" index="02" />
           <p className="label mt-10 text-ink/70">Our vision</p>
-          <h2 className="display mt-4 max-w-5xl text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[clamp(56px,5.2vw,88px)]">
+          <p className="display mt-4 max-w-5xl text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[clamp(56px,5.2vw,88px)]">
             A generation of problem solvers and change makers who dare to question, and create.
-          </h2>
+          </p>
 
           <div className="mt-16 grid items-center gap-10 border-t border-ink/25 pt-12 sm:mt-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <div className="order-2 max-w-xl lg:order-2">
@@ -246,8 +244,9 @@ export default function HomePage() {
         ) : null}
 
         <Section tone="white" className="parent:order-2" id="houses">
-          <Eyebrow label="The houses" index="03" />
+          <Eyebrow as="h2" label="The houses: summer programs for teenagers" index="03" />
           <Stack
+            as="p"
             lines={["Summer 2027.", "Three houses.", "Pick one."]}
             className="mt-8 mb-14 text-[3.2rem] sm:text-8xl lg:text-[clamp(96px,9vw,150px)]"
           />
@@ -255,8 +254,8 @@ export default function HomePage() {
         </Section>
 
         <Section tone="linen" id="mentors" className="parent:order-10">
-          <Eyebrow label="Who you build with" index="04" />
-          <Stack lines={["Not teachers.", "People who have done it."]} className="mt-8 mb-14 text-5xl sm:text-8xl" />
+          <Eyebrow as="h2" label="Who you build with" index="04" />
+          <Stack as="p" lines={["Not teachers.", "People who have done it."]} className="mt-8 mb-14 text-5xl sm:text-8xl" />
           {peopleFor("home", "mentor").length ? (
             <MentorRail people={peopleFor("home", "mentor")} />
           ) : (
@@ -267,8 +266,8 @@ export default function HomePage() {
         <Section tone="ink" id="stories" className="parent:order-11">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <Eyebrow label="In their words" index="05" tone="mint" />
-              <Stack lines={["Hear it from", "the Outliers."]} className="mt-8 text-5xl sm:text-8xl" />
+              <Eyebrow as="h2" label="Student interviews" index="05" tone="mint" />
+              <Stack as="p" lines={["Hear it from", "the Outliers."]} className="mt-8 text-5xl sm:text-8xl" />
             </div>
             <p className="max-w-xs text-lg text-white/70">
               Straight from{" "}
@@ -285,8 +284,8 @@ export default function HomePage() {
         <Section tone="white" id="testimonials" className="parent:order-3">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <Eyebrow label="Parent testimonials" index="06" />
-              <Stack lines={["Parents, in their", "own words."]} className="mt-8 text-5xl sm:text-8xl" />
+              <Eyebrow as="h2" label="Parent testimonials" index="06" />
+              <Stack as="p" lines={["Parents, in their", "own words."]} className="mt-8 text-5xl sm:text-8xl" />
             </div>
             <p className="max-w-xs text-lg text-ink-muted">Seven families. Unscripted.</p>
           </div>
@@ -298,8 +297,8 @@ export default function HomePage() {
         <Section tone="linen" id="take-home" className="parent:order-4">
           <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
             <div>
-              <Eyebrow label="What you take home" index="07" />
-              <Stack lines={["Proof of work.", "Not proof of", "attendance."]} className="mt-8 text-5xl sm:text-7xl" />
+              <Eyebrow as="h2" label="What you take home" index="07" />
+              <Stack as="p" lines={["Proof of work.", "Not proof of", "attendance."]} className="mt-8 text-5xl sm:text-7xl" />
               <p className="mt-6 max-w-md text-xl leading-snug">
                 A certificate backed by what you built and how it was evaluated. The kind of proof that makes a profile
                 stand out.
@@ -318,7 +317,7 @@ export default function HomePage() {
         </Section>
 
         <Section tone="white" id="admissions" className="parent:order-5">
-          <Eyebrow label="How you get in" index="08" />
+          <Eyebrow as="h2" label="How you get in" index="08" />
           <div className="mt-10">
             <AdmissionSteps variant="full" />
           </div>
@@ -327,8 +326,8 @@ export default function HomePage() {
         <Section tone="sand" id="parents" className="parent:order-1">
           <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
             <div>
-              <Eyebrow label="For parents" index="09" />
-              <Stack lines={["Summer 2027", "is Level 1."]} className="mt-8 text-5xl sm:text-7xl" />
+              <Eyebrow as="h2" label="For parents" index="09" />
+              <Stack as="p" lines={["Summer 2027", "is Level 1."]} className="mt-8 text-5xl sm:text-7xl" />
               <p className="mt-6 max-w-xl text-xl leading-snug sm:text-2xl">
                 Your child spends the summer building something real, and leaves with proof of it. A project, a
                 journal, an evaluation report and a certificate: the kind of work that builds a strong profile.
@@ -380,8 +379,8 @@ export default function HomePage() {
         <Section tone="white" id="faq" className="parent:order-12">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <Eyebrow label="FAQs" index="10" />
-              <Stack lines={["Questions,", "answered."]} className="mt-8 text-5xl sm:text-7xl" />
+              <Eyebrow as="h2" label="FAQs" index="10" />
+              <Stack as="p" lines={["Questions,", "answered."]} className="mt-8 text-5xl sm:text-7xl" />
               <p className="mt-6 max-w-sm text-lg leading-snug text-ink-muted">
                 Anything else, ask us on{" "}
                 <a href={site.whatsapp.href} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
@@ -398,7 +397,7 @@ export default function HomePage() {
           <div className="shell py-28 sm:py-44">
             <Eyebrow label="11" />
             <h2 className="display mt-8 max-w-6xl text-[3.6rem] leading-[0.9] sm:text-8xl lg:text-[clamp(110px,11vw,190px)]">
-              <span className="block">Average is crowded.</span>
+              <span className="block">Average is crowded.</span>{" "}
               <span className="block">
                 Be an Outlier<span className="sr-only">.</span>
                 <OutlierStop onMint />

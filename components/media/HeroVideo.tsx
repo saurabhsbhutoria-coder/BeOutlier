@@ -17,7 +17,7 @@ const DESKTOP = "(min-width: 1024px)";
  * first paint: the poster shows first, then the video fades in once playing.
  * Muted, looping, inline. Stays on the poster for reduced motion.
  */
-export function HeroVideo({ mobile, desktop }: { mobile?: VideoSrc; desktop?: VideoSrc }) {
+export function HeroVideo({ mobile, desktop, alt = "" }: { mobile?: VideoSrc; desktop?: VideoSrc; alt?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -66,10 +66,10 @@ export function HeroVideo({ mobile, desktop }: { mobile?: VideoSrc; desktop?: Vi
   return (
     <div className="absolute inset-0" aria-hidden="true">
       {mobile ? (
-        <Image src={mobile.poster} alt="" fill priority sizes="100vw" className="object-cover lg:hidden" />
+        <Image src={mobile.poster} alt={alt} fill priority sizes="100vw" className="object-cover lg:hidden" />
       ) : null}
       {desktop ? (
-        <Image src={desktop.poster} alt="" fill priority sizes="100vw" className="hidden object-cover lg:block" />
+        <Image src={desktop.poster} alt={alt} fill priority sizes="100vw" className="hidden object-cover lg:block" />
       ) : null}
       <video
         ref={ref}
