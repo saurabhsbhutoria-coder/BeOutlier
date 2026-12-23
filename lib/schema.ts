@@ -107,20 +107,13 @@ export function buildSchemas(p: Program) {
 }
 
 /**
- * Founders Workshop registration (23 December 2026): three fields only. The rest of the lead's
+ * Founders Workshop registration (23 December 2026): no board, city or friends. Those
  * columns stay empty, so the Sheet and the API keep one shape.
  */
 export function quickSchema(p: Program) {
   const { full } = buildSchemas(p);
   const blank = z.string().trim().max(120).optional().default("");
-  return full.extend({
-    age: blank,
-    school: blank,
-    board: blank,
-    city: blank,
-    parent_name: blank,
-    parent_email: blank,
-  });
+  return full.extend({ board: blank, city: blank });
 }
 
 export type LeadInput = z.infer<ReturnType<typeof buildSchemas>["full"]>;

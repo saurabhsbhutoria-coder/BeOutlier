@@ -97,8 +97,7 @@ export async function POST(req: NextRequest) {
     preferred_campus: d.preferred_campus ?? "",
     friends: d.friends ?? "",
     referred_by: d.referred_by ?? "",
-    // The workshop form does not ask for it; the team emails still need someone to name
-    parent_name: d.parent_name || `Parent of ${d.student_name}`,
+    parent_name: d.parent_name,
     parent_whatsapp: toE164(d.parent_whatsapp),
     parent_email: d.parent_email,
     consent: "Yes",

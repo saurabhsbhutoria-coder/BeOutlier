@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <p>
           Our applicants are under 18. We only accept an application or booking when a parent or guardian fills in
           their own details and ticks the consent box. The Founders Workshop form has no box: it says what a parent or
-          guardian agrees to when they copy the UPI ID, pay or reserve there. That consent covers us contacting the parent about that
+          guardian agrees to when they continue to payment. That consent covers us contacting the parent about that
           application, booking or registration. A parent can withdraw it at any time by writing to {site.email.display}.
         </p>
         <p>
@@ -46,8 +46,8 @@ export default function PrivacyPage() {
       <section>
         <h2>What we collect</h2>
         <ul>
-          <li>About the student: name, age, grade, school, board, city, preferred campus, and the names of friends they are coming with (Hackathon, optional). For the Founders Workshop, only the name and grade.</li>
-          <li>About the parent: name, phone number and email. For the Founders Workshop, only the WhatsApp number.</li>
+          <li>About the student: name, age, grade, school, board, city, preferred campus, and the names of friends they are coming with (Hackathon, optional). For the Founders Workshop, only the name, age, grade and school.</li>
+          <li>About the parent: name, phone number and email.</li>
           <li>About the visit: the page the form was sent from, the referring website, and campaign tags in the link (UTM tags and Meta click ID).</li>
           <li>
             Payment for the Hackathon and the Founders Workshop: the fee is paid by UPI, straight to our UPI ID. We do not see or store card or

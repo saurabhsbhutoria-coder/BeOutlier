@@ -17,19 +17,19 @@ import { SelectField, TextField } from "./fields";
 /** What this browser has typed and saved so far, so a trip to the UPI app never loses it. */
 export const QUICK_DRAFT_KEY = "bo_quick_workshop";
 
-type Values = { student_name: string; grade: string; parent_whatsapp: string };
-const EMPTY: Values = { student_name: "", grade: "", parent_whatsapp: "" };
+const FIELDS = ["student_name", "age", "grade", "school", "parent_name", "parent_whatsapp", "parent_email"] as const;
+type Field = (typeof FIELDS)[number];
+type Values = Record<Field, string>;
+const EMPTY: Values = { student_name: "", age: "", grade: "", school: "", parent_name: "", parent_whatsapp: "", parent_email: "" };
 const f = microcopy.form;
 
-const same = (a: Values, b: Values) =>
-  a.student_name === b.student_name && a.grade === b.grade && a.parent_whatsapp === b.parent_whatsapp;
+const same = (a: Values, b: Values) => FIELDS.every((k) => a[k] === b[k]);
 
 /**
- * Founders Workshop registration (23 December 2026): one screen, three fields, the ₹99 QR, one button.
+ * Founders Workshop registration (23 December 2026): seven details, then the ₹99 payment, in one window.
  *
- * The details reach the Sheet as soon as the parent taps the UPI app button (or copies the UPI ID with
- * the fields filled), so a family that pays and never comes back is not lost. The last button saves them
- * if that has not happened yet, then marks the row as paid, to verify.
+ * "Continue to payment" saves the details to the Sheet, so a family that pays and never comes back is not
+ * lost. "I have paid" marks that row as paid, to verify. The payment confirms the registration.
  */
 export function QuickRegister() {
   const router = useRouter();
@@ -39,6 +39,7 @@ export function QuickRegister() {
   const fee = feeText(program.fee) ?? "";
   const schema = useMemo(() => quickSchema(program), [program]);
 
+  const [step, setStep] = useState<"details" | "payment">("details");
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [honeypot, setHoneypot] = useState("");
@@ -62,6 +63,7 @@ export function QuickRegister() {
           if (d.saved) {
             sent.current = { values: { ...EMPTY, ...d.values }, done: Promise.resolve(true) };
             tracked.current = true;
+            setStep("payment");
           }
         }
       }
@@ -79,24 +81,27 @@ export function QuickRegister() {
     }
   };
 
-  const set = (k: keyof Values) => (v: string) => {
+  const set = (k: Field) => (v: string) => {
     const next = { ...values, [k]: v };
     setValues(next);
     if (errors[k]) setErrors((e) => ({ ...e, [k]: "" }));
     if (restored.current) remember(next, Boolean(sent.current && same(sent.current.values, next)));
   };
 
-  const check = (show: boolean): boolean => {
-    const r = schema.pick({ student_name: true, grade: true, parent_whatsapp: true }).safeParse(values);
+  const focusFirst = (errs: Record<string, string>) =>
+    requestAnimationFrame(() => {
+      const first = FIELDS.find((k) => errs[k]);
+      if (first) formRef.current?.querySelector<HTMLElement>(`#reg-${first}`)?.focus();
+    });
+
+  const check = (): boolean => {
+    const r = schema
+      .pick({ student_name: true, age: true, grade: true, school: true, parent_name: true, parent_whatsapp: true, parent_email: true })
+      .safeParse(values);
     if (r.success) return true;
-    if (show) {
-      const errs = errorMap(r.error);
-      setErrors(errs);
-      requestAnimationFrame(() => {
-        const first = (["student_name", "grade", "parent_whatsapp"] as const).find((k) => errs[k]);
-        if (first) formRef.current?.querySelector<HTMLElement>(`#reg-${first}`)?.focus();
-      });
-    }
+    const errs = errorMap(r.error);
+    setErrors(errs);
+    focusFirst(errs);
     return false;
   };
 
@@ -114,7 +119,7 @@ export function QuickRegister() {
       try {
         const res = await fetch("/api/apply", {
           method: "POST",
-          keepalive: true, // finishes even when the phone switches to the UPI app
+          keepalive: true, // finishes even if the phone switches away
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ...v,
@@ -143,7 +148,10 @@ export function QuickRegister() {
           if (leadId.current === id) remember(v, true);
           return true;
         }
-        if (res.status === 422 && data.fields) setErrors(data.fields);
+        if (res.status === 422 && data.fields) {
+          setErrors(data.fields);
+          focusFirst(data.fields);
+        }
         setMessage(res.status === 429 ? f.rateLimited : "");
       } catch {
         setMessage("");
@@ -157,14 +165,11 @@ export function QuickRegister() {
   };
 
   const openUpi = () => {
-    if (!check(true)) return;
-    void save();
     // The reference travels as the payment note, so the team can match the payment
     window.location.href = upi.link.replace(/tn=[^&]*/, `tn=${encodeURIComponent(`Workshop ${leadId.current}`)}`);
   };
 
   const copy = async () => {
-    if (check(false)) void save();
     try {
       await navigator.clipboard.writeText(upi.id);
     } catch {
@@ -178,7 +183,19 @@ export function QuickRegister() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (status === "sending" || !check(true)) return;
+    if (status === "sending") return;
+    if (step === "details") {
+      if (!check()) return;
+      setStatus("sending");
+      setMessage("");
+      const ok = await save();
+      setStatus(ok ? "idle" : "error");
+      if (ok) {
+        setStep("payment");
+        formRef.current?.closest("dialog")?.scrollTo({ top: 0 });
+      }
+      return;
+    }
     setStatus("sending");
     setMessage("");
     if (await save()) {
@@ -218,13 +235,39 @@ export function QuickRegister() {
         <input id="reg-company" name="company" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-[1fr_150px]">
-        <TextField id="reg-student_name" label="Student name" value={values.student_name} onChange={set("student_name")} error={errors.student_name} autoComplete="off" maxLength={80} />
+      <p className="label mb-4 !text-[11px] text-ink-muted" aria-live="polite">
+        {step === "details" ? "1 of 2 · Your details" : "2 of 2 · Payment"}
+      </p>
+
+      {step === "details" ? (
+      <div className="grid grid-cols-2 gap-x-3 gap-y-3.5 sm:gap-x-4">
+        <div className="col-span-2">
+          <TextField id="reg-student_name" label="Student's full name" value={values.student_name} onChange={set("student_name")} error={errors.student_name} autoComplete="off" maxLength={80} />
+        </div>
         <SelectField id="reg-grade" label="Grade" value={values.grade} onChange={set("grade")} options={gradeOptions(program)} placeholder={f.placeholders.select} error={errors.grade} />
-        <div className="sm:col-span-2">
-          <TextField id="reg-parent_whatsapp" label="Parent's WhatsApp number" value={values.parent_whatsapp} onChange={set("parent_whatsapp")} error={errors.parent_whatsapp} type="tel" inputMode="tel" autoComplete="tel-national" prefix="+91" maxLength={14} />
+        <TextField id="reg-age" label="Age" value={values.age} onChange={(v) => set("age")(v.replace(/\D/g, "").slice(0, 2))} error={errors.age} inputMode="numeric" autoComplete="off" />
+        <div className="col-span-2">
+          <TextField id="reg-school" label="School" value={values.school} onChange={set("school")} error={errors.school} autoComplete="off" maxLength={120} />
+        </div>
+        <div className="col-span-2">
+          <TextField id="reg-parent_name" label="Parent's full name" value={values.parent_name} onChange={set("parent_name")} error={errors.parent_name} autoComplete="name" maxLength={80} />
+        </div>
+        <div className="col-span-2 sm:col-span-1">
+          <TextField id="reg-parent_whatsapp" label="Phone number (WhatsApp)" value={values.parent_whatsapp} onChange={set("parent_whatsapp")} error={errors.parent_whatsapp} type="tel" inputMode="tel" autoComplete="tel-national" prefix="+91" maxLength={14} />
+        </div>
+        <div className="col-span-2 sm:col-span-1">
+          <TextField id="reg-parent_email" label="Email" value={values.parent_email} onChange={set("parent_email")} error={errors.parent_email} type="email" inputMode="email" autoComplete="email" maxLength={120} />
         </div>
       </div>
+      ) : (
+        <>
+          <p className="text-lg leading-snug font-semibold">Pay {fee} to confirm the registration.</p>
+          <p className="mt-1 text-sm text-ink-muted">
+            {values.student_name.trim()}, {values.grade}.{" "}
+            <button type="button" onClick={() => { setStep("details"); setStatus("idle"); }} className="underline underline-offset-2">
+              Edit details
+            </button>
+          </p>
 
       <div className="mt-4 grid grid-cols-[112px_1fr] items-center gap-4 rounded-xl bg-linen p-3 sm:grid-cols-[148px_1fr] sm:gap-5 sm:p-4">
         <Image src={upi.qr} alt={`UPI QR code to pay ${fee} to ${upi.id}`} width={752} height={752} sizes="148px" loading="eager" className="h-auto w-full rounded-lg bg-white p-1.5" />
@@ -248,9 +291,11 @@ export function QuickRegister() {
           Pay {fee} in a UPI app
         </Button>
       </div>
+        </>
+      )}
 
       <Button type="submit" variant="ink" size="lg" className="mt-4 w-full" disabled={sending} aria-busy={sending}>
-        {sending ? "Reserving your spot" : `I have paid ${fee}. Reserve my spot`}
+        {step === "details" ? (sending ? "Saving" : "Continue to payment") : sending ? "Reserving your spot" : `I have paid ${fee}. Reserve my spot`}
       </Button>
 
       {status === "error" ? (
@@ -269,12 +314,17 @@ export function QuickRegister() {
       ) : null}
 
       <p className="mt-3 text-xs leading-snug text-ink-muted">
-        For parents and guardians. When you copy the UPI ID, pay or reserve here, you agree to us saving these details and contacting you about the
-        workshop.{" "}
-        <Link href="/privacy" target="_blank" className="underline underline-offset-2">
-          {f.privacyLink}
-        </Link>
-        . No refunds once a seat is confirmed.
+        {step === "details" ? (
+          <>
+            For parents and guardians. By continuing, you agree to us saving these details and contacting you about the workshop.{" "}
+            <Link href="/privacy" target="_blank" className="underline underline-offset-2">
+              {f.privacyLink}
+            </Link>
+            .
+          </>
+        ) : (
+          "The registration is confirmed once the payment reaches us. No refunds once a seat is confirmed."
+        )}
       </p>
     </form>
   );

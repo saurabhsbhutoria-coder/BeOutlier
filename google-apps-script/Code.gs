@@ -33,11 +33,13 @@ var EVENTS = {
   'Robotics Hackathon': {
     details: '26 and 27 December, The Green Acres Academy, Chembur. 10 am to 7 pm, both days.',
     community: 'We will add your WhatsApp number to the BeOutlier Robotics Hackathon community. Every update reaches you there from now on: the schedule, what to bring, and reminders before 26 December.',
+    noun: 'booking', submitted: 'application',
     referral: true
   },
   'Founders Workshop': {
     details: 'Saturday 9 January 2027, 10:30 am to 12 pm, Chatrabhuj Narsee School, Kandivali. Parents can come along.',
     community: 'We will add your WhatsApp number to the BeOutlier Founders Workshop community. Every update reaches you there from now on, with reminders before 9 January.',
+    noun: 'registration', submitted: 'registration',
     referral: false
   }
 };
@@ -269,6 +271,7 @@ function sendParentEmail_(lead, props) {
   var team = props.getProperty('TEAM_EMAIL') || 'teambeoutlier@gmail.com';
   var first = String(lead.student_name || '').split(' ')[0] || 'your child';
   var isBooking = lead.form_type === 'booking';
+  var noun = (EVENTS[lead.program] && EVENTS[lead.program].noun) || 'booking';
   var subject, lines;
 
   if (lead.form_type === 'waitlist') {
@@ -286,8 +289,8 @@ function sendParentEmail_(lead, props) {
     lines = [
       'Hello ' + lead.parent_name + ',',
       first + "'s details for the " + lead.program + ' are in. ' + (EVENTS[lead.program] ? EVENTS[lead.program].details : ''),
-      'The booking is complete once the payment of ' + (lead._fee || 'the fee') + ' is made by UPI on the booking page. If you did not finish paying there, pay to the UPI ID ' + UPI_ID + ' and WhatsApp us the payment screenshot with your booking reference.',
-      'Booking reference: ' + lead.lead_id,
+      'The ' + noun + ' is complete once the payment of ' + (lead._fee || 'the fee') + ' is made by UPI on the ' + noun + ' page. If you did not finish paying there, pay to the UPI ID ' + UPI_ID + ' and WhatsApp us the payment screenshot with your ' + noun + ' reference.',
+      cap_(noun) + ' reference: ' + lead.lead_id,
       'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
     ];
   } else {
@@ -354,13 +357,13 @@ function sendPaymentParentEmail_(row, props) {
   if (!row.parent_email) return;
   var team = props.getProperty('TEAM_EMAIL') || 'teambeoutlier@gmail.com';
   var first = String(row.student_name || '').split(' ')[0] || 'your child';
-  var ev = EVENTS[row.program] || { community: 'We will message you on WhatsApp with every update.', referral: false };
+  var ev = EVENTS[row.program] || { community: 'We will message you on WhatsApp with every update.', noun: 'booking', submitted: 'booking', referral: false };
   var lines = [
     'Hello ' + row.parent_name + ',',
-    first + "'s application for the " + row.program + ' is submitted. The seat is confirmed once we see the payment.',
+    first + "'s " + ev.submitted + ' for the ' + row.program + ' is submitted. The seat is confirmed once we see the payment.',
     ev.community,
     'Bring a friend: ₹500 when 1 friend books and pays, ₹1,100 for 2 friends, ₹1,800 for 3. Your friend just adds ' + first + "'s name in the booking form.",
-    'Booking reference: ' + row.lead_id,
+    cap_(ev.noun) + ' reference: ' + row.lead_id,
     'Questions? Reply to this email or WhatsApp us on ' + WHATSAPP_DISPLAY + '.'
   ];
   // The referral reward is for the Hackathon only.
@@ -373,7 +376,7 @@ function sendPaymentParentEmail_(row, props) {
     '</div>';
   MailApp.sendEmail({
     to: row.parent_email,
-    subject: first + "'s application is submitted",
+    subject: first + "'s " + ev.submitted + ' is submitted',
     htmlBody: html,
     body: lines.join('\n\n') + '\n\nBeOutlier',
     name: 'BeOutlier',
@@ -395,6 +398,11 @@ function leadsSheet_() {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
   return sheet;
+}
+
+/** booking -> Booking */
+function cap_(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /** Text only. Anything that starts like a formula is stored as plain text. */

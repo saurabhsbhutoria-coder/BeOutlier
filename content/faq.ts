@@ -216,7 +216,7 @@ export const workshopFaqs: Faq[] = [
   },
   {
     q: "What does it cost, and how do I pay?",
-    a: "₹99 per student. Tap Reserve my spot, fill in three details and pay by UPI on the same screen. There are no refunds once a seat is confirmed.",
+    a: "₹99 per student. Tap Reserve my spot, fill in the details, then pay by UPI. The payment confirms the registration. There are no refunds once a seat is confirmed.",
   },
   {
     q: "How is it linked to the Founders Fellowship?",
