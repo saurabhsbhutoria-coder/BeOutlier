@@ -3,26 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import { QUICK_DRAFT_KEY, QuickRegister } from "./QuickRegister";
 
-const DELAY_MS = 5000;
-const SEEN_KEY = "bo_popup_seen_workshop";
+/** Opens this long after the visitor lands, counted from the page request, so a slow phone does not add to it. */
+const OPEN_AT_MS = 3000;
 /** Every "Reserve my spot" button links here. An ad can too: /founders-workshop#reserve opens the form at once. */
 const HASH = "#reserve";
 
 /**
  * The Founders Workshop registration window (23 December 2026). It is the only form on the page: every
- * button opens it, and it opens by itself once per visit after 5 seconds.
+ * button opens it, and it opens by itself about 3 seconds after every landing, unless this browser has
+ * already registered.
  */
 export function RegisterPopup({ heading, line }: { heading: string; line: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    let t = 0;
     const open = () => {
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {
-        /* ignore */
-      }
+      window.clearTimeout(t); // opened by hand first: do not open again after it is closed
       setMounted(true);
       const d = ref.current;
       if (d && !d.open) {
@@ -40,22 +38,21 @@ export function RegisterPopup({ heading, line }: { heading: string; line: string
     };
     document.addEventListener("click", onClick);
 
-    let seen = false;
+    let registered = false;
     let paying = false;
     try {
-      seen = Boolean(sessionStorage.getItem(SEEN_KEY) || sessionStorage.getItem("bo_last_lead"));
+      registered = JSON.parse(sessionStorage.getItem("bo_last_lead") ?? "null")?.programId === "workshop";
       // Back from the UPI app and the phone reloaded the page: straight to the last button
       paying = JSON.parse(sessionStorage.getItem(QUICK_DRAFT_KEY) ?? "null")?.saved === true;
     } catch {
-      /* storage blocked: still show it once on this page view */
+      /* storage blocked: still show it */
     }
 
-    let t = 0;
     if (window.location.hash === HASH || paying) {
       if (window.location.hash === HASH) history.replaceState(history.state, "", window.location.pathname + window.location.search);
       t = window.setTimeout(open, 0);
-    } else if (!seen) {
-      t = window.setTimeout(open, DELAY_MS);
+    } else if (!registered) {
+      t = window.setTimeout(open, Math.max(600, OPEN_AT_MS - performance.now()));
     }
     return () => {
       document.removeEventListener("click", onClick);

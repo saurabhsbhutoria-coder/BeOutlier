@@ -5,12 +5,12 @@ import { RegisterPopup } from "@/components/form/RegisterPopup";
 import { StickyApplyBar } from "@/components/layout/StickyApplyBar";
 import { StoryVideo } from "@/components/media/StoryVideo";
 import { Faq } from "@/components/sections/Faq";
-import { KeyFacts, SectionHead } from "@/components/sections/FoundersJourney";
-import { CloseBlock, VideoHero } from "@/components/sections/Landing";
+import { SectionHead } from "@/components/sections/FoundersJourney";
+import { CloseBlock } from "@/components/sections/Landing";
 import { MentorRail } from "@/components/sections/MentorRail";
+import { WorkshopHero } from "@/components/sections/WorkshopHero";
 import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { ButtonLink } from "@/components/ui/Button";
-import { InfoTable } from "@/components/ui/Lists";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/bits";
 import { numbers } from "@/content/about";
@@ -29,12 +29,6 @@ const fellowship = getProgram("founders");
 export const metadata = pageMetadata("workshop");
 /** Re rendered every hour, so registration closes by itself once the workshop starts. */
 export const revalidate = 3600;
-
-const steps = [
-  { t: "Get the case.", d: "A real business scenario, with a decision waiting." },
-  { t: "Be the founder.", d: "Weigh it up. Make the call." },
-  { t: "Work it through.", d: "With startup founders and IIM alumni in the room." },
-];
 
 /** Examples of founder decisions, written by the build for BeOutlier to confirm (CLAUDE.md section 17). */
 const questions = [
@@ -62,44 +56,24 @@ export default function FoundersWorkshopPage() {
       <TrackViewContent programId={p.id} title={p.title} />
       <JsonLd data={[workshopEventNode(), breadcrumbs("workshop"), webPage("workshop")].filter((x) => x !== null)} />
 
-      <VideoHero
-        program={p}
+      <WorkshopHero
         heading="Founders Workshop for students in Mumbai"
         posterAlt={foundersHeroAlt}
         lines={["Be the founder.", "For one morning."]}
+        intro="Solve real business cases with startup founders and IIM alumni."
         mobile={foundersHero.mobile}
         desktop={foundersHero.desktop}
         cta={open ? { label: ctaLabel(p), href: "#reserve" } : { label: "See the Founders Fellowship", href: "/founders" }}
-        tag={
-          <span className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink sm:text-base">
-            <span className="dot" aria-hidden="true" />
-            With startup founders and IIM alumni
-          </span>
-        }
         facts={[
-          "Solve real business cases. You make the decisions.",
-          "Saturday 9 January, 10:30 am to 12 pm. Chatrabhuj Narsee School, Kandivali.",
-          open ? `${grades}. ${fee} per student. Parents can come along.` : "Registration is closed.",
+          { label: "When", value: "Sat 9 January", note: "10:30 am to 12 pm" },
+          { label: "Where", value: "Kandivali", note: "Chatrabhuj Narsee School" },
+          { label: "Who", value: grades, note: "Parents can come along" },
+          { label: "Fee", value: fee, note: open ? "Per student" : "Registration is closed" },
         ]}
       />
 
-      <section className="on-dark bg-ink text-white">
-        <div className="shell pt-6 pb-12 sm:pt-8 sm:pb-16">
-          <KeyFacts
-            items={[
-              { label: "When", value: "9 January", note: "Saturday" },
-              { label: "Time", value: "10:30 to 12", note: "In the morning" },
-              { label: "Where", value: "Kandivali", note: "Chatrabhuj Narsee School" },
-              { label: "Who", value: grades, note: "Parents can come along" },
-              { label: "Mentors", value: "IIM alumni", note: "And startup founders" },
-              { label: "Fee", value: fee, note: "Per student" },
-            ]}
-          />
-        </div>
-      </section>
-
       {/* 01. The workshop */}
-      <Section tone="white" className="!py-20 sm:!py-28">
+      <Section tone="white" className="!py-16 sm:!py-28">
         <SectionHead
           index="01"
           label="The workshop"
@@ -110,22 +84,10 @@ export default function FoundersWorkshopPage() {
               You make the call.
             </>
           }
-          intro="No lecture on what a startup is. Students take on real business scenarios and case studies as the founder."
+          intro="Each case ends in a decision. These are the kind founders face."
         />
-        <ol className="grid gap-x-10 border-t border-ink sm:grid-cols-3">
-          {steps.map((s, i) => (
-            <li key={s.t} className="flex gap-4 border-b border-ink/15 py-5 sm:border-b-0 sm:py-7">
-              <span className="display text-3xl text-mint-deep">{i + 1}</span>
-              <span>
-                <span className="display block text-3xl">{s.t}</span>
-                <span className="mt-1.5 block text-base leading-snug text-ink-muted">{s.d}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        <h3 className="label mt-10 sm:mt-14">The kind of calls founders make</h3>
         <Reveal>
-          <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {questions.map((x) => (
               <li key={x.k} className={`flex min-h-56 flex-col justify-between rounded-[22px] p-5 sm:min-h-72 sm:p-7 ${x.c}`}>
                 <p className="label !text-[10px] opacity-70">{x.k}</p>
@@ -140,7 +102,7 @@ export default function FoundersWorkshopPage() {
       </Section>
 
       {/* 02. Mentors */}
-      <Section tone="linen" className="!py-20 sm:!py-28">
+      <Section tone="linen" className="!py-16 sm:!py-28">
         <SectionHead
           index="02"
           label="Your mentors"
@@ -157,7 +119,7 @@ export default function FoundersWorkshopPage() {
       </Section>
 
       {/* 03. The fellowship this leads into */}
-      <Section tone="ink" className="!py-20 sm:!py-28">
+      <Section tone="ink" className="!py-16 sm:!py-28">
         <SectionHead
           index="03"
           label="The prequel to the Founders Fellowship"
@@ -218,42 +180,29 @@ export default function FoundersWorkshopPage() {
         </div>
       </Section>
 
-      {/* 04. For parents */}
-      <Section tone="white" className="!py-20 sm:!py-28">
-        <SectionHead index="04" label="For parents" title="Come along." intro="Parents can come with their child. Everything else you need is here." />
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      {/* 04. For parents: the school and the answers, in one place */}
+      <Section tone="white" id="faq" className="!py-16 sm:!py-28">
+        <SectionHead index="04" label="For parents" title="Come along." />
+        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
           {campus?.photo ? (
             <a
               href={campus.maps}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative block aspect-[4/3] overflow-hidden rounded-[28px] bg-ink lg:aspect-auto lg:min-h-full"
+              className="group relative block aspect-[4/3] overflow-hidden rounded-[22px] bg-ink lg:sticky lg:top-10"
             >
               <Image
                 src={campus.photo}
                 alt="Chatrabhuj Narsee School, Kandivali, seen from above"
                 fill
-                sizes="(min-width: 1024px) 42vw, 92vw"
+                sizes="(min-width: 1024px) 38vw, 92vw"
                 className="object-cover transition duration-500 group-hover:scale-[1.03]"
               />
               <span className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink">Open in Google Maps</span>
             </a>
           ) : null}
-          <InfoTable
-            caption="Founders Workshop details for parents"
-            rows={[
-              { label: "Venue", value: "Chatrabhuj Narsee School, Kandivali, Mumbai." },
-              { label: "When", value: "Saturday 9 January 2027, 10:30 am to 12 pm." },
-              { label: "Who", value: `Students in ${grades.toLowerCase()}. Open to all, no test.` },
-              { label: "Fee", value: `${fee} per student, paid by UPI when you register. No refunds once a seat is confirmed.` },
-            ]}
-          />
+          <Faq items={workshopFaqs} />
         </div>
-      </Section>
-
-      <Section tone="linen" id="faq" className="!py-20 sm:!py-28">
-        <SectionHead index="05" label="Founders Workshop FAQs" title="What parents ask us." />
-        <Faq items={workshopFaqs} />
       </Section>
 
       {open ? (

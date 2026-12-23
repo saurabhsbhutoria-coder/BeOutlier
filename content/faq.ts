@@ -204,7 +204,7 @@ export const workshopFaqs: Faq[] = [
   },
   {
     q: "Who is it for?",
-    a: "Students in grades 6 to 10.",
+    a: "Students in grades 6 to 10. It is open to all. There is no test.",
   },
   {
     q: "Can parents come too?",
