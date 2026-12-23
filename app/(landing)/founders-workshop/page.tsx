@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { RegisterPopup } from "@/components/form/RegisterPopup";
 import { StickyApplyBar } from "@/components/layout/StickyApplyBar";
 import { StoryVideo } from "@/components/media/StoryVideo";
 import { Faq } from "@/components/sections/Faq";
 import { KeyFacts, SectionHead } from "@/components/sections/FoundersJourney";
-import { CloseBlock, FormSection, VideoHero } from "@/components/sections/Landing";
+import { CloseBlock, VideoHero } from "@/components/sections/Landing";
 import { MentorRail } from "@/components/sections/MentorRail";
 import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { ButtonLink } from "@/components/ui/Button";
@@ -68,7 +69,7 @@ export default function FoundersWorkshopPage() {
         lines={["Be the founder.", "For one morning."]}
         mobile={foundersHero.mobile}
         desktop={foundersHero.desktop}
-        cta={open ? undefined : { label: "See the Founders Fellowship", href: "/founders" }}
+        cta={open ? { label: ctaLabel(p), href: "#reserve" } : { label: "See the Founders Fellowship", href: "/founders" }}
         tag={
           <span className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink sm:text-base">
             <span className="dot" aria-hidden="true" />
@@ -244,7 +245,7 @@ export default function FoundersWorkshopPage() {
               { label: "Venue", value: "Chatrabhuj Narsee School, Kandivali, Mumbai." },
               { label: "When", value: "Saturday 9 January 2027, 10:30 am to 12 pm." },
               { label: "Who", value: `Students in ${grades.toLowerCase()}. Open to all, no test.` },
-              { label: "Fee", value: `${fee} per student, paid by UPI in the form. No refunds once a seat is confirmed.` },
+              { label: "Fee", value: `${fee} per student, paid by UPI when you register. No refunds once a seat is confirmed.` },
             ]}
           />
         </div>
@@ -257,9 +258,9 @@ export default function FoundersWorkshopPage() {
 
       {open ? (
         <>
-          <CloseBlock program={p} lines={["One morning.", "Your call."]} />
-          <FormSection program={p} popupNote="Saturday 9 January, 10:30 am. Chatrabhuj Narsee School, Kandivali." />
-          <StickyApplyBar label={ctaLabel(p)} />
+          <CloseBlock program={p} href="#reserve" lines={["One morning.", "Your call."]} />
+          <RegisterPopup heading="Reserve your spot." line="Saturday 9 January, 10:30 am. Chatrabhuj Narsee School, Kandivali." />
+          <StickyApplyBar label={ctaLabel(p)} target="reserve" />
         </>
       ) : null}
     </>

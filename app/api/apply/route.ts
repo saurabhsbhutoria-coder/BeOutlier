@@ -1,6 +1,6 @@
 import { NextResponse, after, type NextRequest } from "next/server";
 import { getProgram, formatINR } from "@/content/programs";
-import { buildSchemas, errorMap } from "@/lib/schema";
+import { buildSchemas, errorMap, quickSchema } from "@/lib/schema";
 import { allow } from "@/lib/rateLimit";
 import { istTimestamp } from "@/lib/format";
 import { workshopOpen } from "@/lib/workshop";
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
     return json(400, { ok: false, error: "unknown_program" });
   }
 
-  const parsed = buildSchemas(program).full.safeParse(body);
+  const parsed = (program.id === "workshop" ? quickSchema(program) : buildSchemas(program).full).safeParse(body);
   if (!parsed.success) {
     return json(422, { ok: false, error: "invalid", fields: errorMap(parsed.error) });
   }
@@ -97,7 +97,8 @@ export async function POST(req: NextRequest) {
     preferred_campus: d.preferred_campus ?? "",
     friends: d.friends ?? "",
     referred_by: d.referred_by ?? "",
-    parent_name: d.parent_name,
+    // The workshop form does not ask for it; the team emails still need someone to name
+    parent_name: d.parent_name || `Parent of ${d.student_name}`,
     parent_whatsapp: toE164(d.parent_whatsapp),
     parent_email: d.parent_email,
     consent: "Yes",

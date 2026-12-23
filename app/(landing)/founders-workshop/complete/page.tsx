@@ -9,18 +9,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** After step 3 of the workshop registration (the parent ticked "I have paid"). */
+/** After the workshop registration (the parent tapped "I have paid ₹99. Reserve my spot"). */
 export default function WorkshopCompletePage() {
   return (
     <>
       <section className="bg-mint text-ink">
         <div className="shell py-16 sm:py-24">
           <Eyebrow label="Founders Workshop" index="Registration submitted" />
-          <Stack as="h1" lines={["Thank you.", "See you Saturday."]} className="mt-5 text-6xl sm:text-8xl lg:text-[9rem]" />
+          <Stack as="h1" lines={["Thank you.", "See you on 9 January."]} className="mt-5 text-6xl sm:text-8xl lg:text-[9rem]" />
           <p className="mt-6 max-w-2xl text-xl leading-snug sm:text-2xl">
-            Your registration is in. The seat is confirmed as soon as we see the payment.
+            Your registration is in. Your spot is confirmed as soon as we see the payment.
           </p>
-          <PaymentReference />
+          <PaymentReference label="Registration reference" />
         </div>
       </section>
 
@@ -34,7 +34,7 @@ export default function WorkshopCompletePage() {
           </p>
           <ol className="mt-10 grid gap-3 sm:grid-cols-3">
             {[
-              { t: "Payment checked.", d: "We match your payment and confirm the seat." },
+              { t: "Payment checked.", d: "We match your payment and confirm the spot." },
               { t: "Added to the community.", d: "On the WhatsApp number you gave in the form." },
               { t: "9 January, 10:30 am.", d: "Chatrabhuj Narsee School, Kandivali. Parents can come along." },
             ].map((s, i) => (
@@ -50,12 +50,12 @@ export default function WorkshopCompletePage() {
               See the Founders Fellowship
             </ButtonLink>
             <ButtonLink
-              href={whatsappLink("Hi BeOutlier. I just registered for the Founders Workshop.")}
+              href={whatsappLink("Hi BeOutlier. I just registered for the Founders Workshop. Here is my payment screenshot.")}
               variant="ghost"
               target="_blank"
               rel="noopener"
             >
-              Questions? WhatsApp us
+              Send your payment screenshot (optional)
             </ButtonLink>
           </div>
         </div>

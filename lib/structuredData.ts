@@ -205,7 +205,7 @@ export function workshopEventNode(): JsonLdNode | null {
     isAccessibleForFree: false,
     performer: peopleFor("workshop", "mentor").map((m) => personNode(m, false)),
     ...(workshopOpen()
-      ? { offers: offer(p.fee.amount, `${pageUrl}#apply`, { availability: "https://schema.org/InStock", validThrough: p.event.start }) }
+      ? { offers: offer(p.fee.amount, `${pageUrl}#reserve`, { availability: "https://schema.org/InStock", validThrough: p.event.start }) }
       : {}),
   };
 }

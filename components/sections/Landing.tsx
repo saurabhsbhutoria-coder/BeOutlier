@@ -230,10 +230,13 @@ export function FormSection({
 export function CloseBlock({
   lines,
   program,
+  href = "#apply",
   children,
 }: {
   lines: string[];
   program: Program;
+  /** Where the button goes; "#reserve" opens the workshop registration window */
+  href?: string;
   /** Shown under the button, e.g. the seat counter */
   children?: ReactNode;
 }) {
@@ -245,7 +248,7 @@ export function CloseBlock({
           className="max-w-6xl text-[3.4rem] sm:text-8xl lg:text-[9rem]"
         />
         <div className="mt-12">
-          <ButtonLink href="#apply" variant="ink" size="lg">
+          <ButtonLink href={href} variant="ink" size="lg">
             {ctaLabel(program)}
           </ButtonLink>
         </div>

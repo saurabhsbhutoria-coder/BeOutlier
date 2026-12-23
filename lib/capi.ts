@@ -29,9 +29,9 @@ export async function sendCapiLead(l: CapiLead): Promise<void> {
   const version = process.env.META_GRAPH_VERSION || "v23.0";
 
   const user_data: Record<string, unknown> = {
-    em: [sha(l.email)],
+    em: l.email ? [sha(l.email)] : undefined,
     ph: [sha("91" + l.phoneDigits)],
-    ct: [sha(l.city.replace(/\s+/g, ""))],
+    ct: l.city ? [sha(l.city.replace(/\s+/g, ""))] : undefined,
     country: [sha("in")],
     external_id: [sha(l.leadId)],
     client_ip_address: l.ip || undefined,

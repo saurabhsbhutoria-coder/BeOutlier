@@ -291,7 +291,7 @@ export function seatsText(p: Program): string | null {
 export function ctaLabel(p: Program): string {
   if (p.status === "sold_out") return "Sold out";
   if (p.status === "waitlist") return "Join the waitlist";
-  if (p.id === "workshop") return `Register for ${feeText(p.fee)}`;
+  if (p.id === "workshop") return "Reserve my spot";
   return p.formType === "booking" ? "Book a seat" : "Apply for Summer 2027";
 }
 

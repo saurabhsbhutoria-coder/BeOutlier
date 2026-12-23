@@ -20,12 +20,12 @@ function useLastBooking() {
 }
 
 /** The booking reference just submitted, if this browser has it. */
-export function PaymentReference() {
+export function PaymentReference({ label = "Booking reference" }: { label?: string }) {
   const b = useLastBooking();
   if (!b) return null;
   return (
     <div className="mt-10 inline-flex flex-col rounded-2xl bg-white/60 px-5 py-4">
-      <span className="label text-ink/60">Booking reference</span>
+      <span className="label text-ink/60">{label}</span>
       <span className="mt-1 font-mono text-lg font-semibold">{b.leadId}</span>
     </div>
   );

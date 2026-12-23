@@ -31,7 +31,7 @@ export default function TermsPage() {
       <section>
         <h2>Fees and payment</h2>
         <ul>
-          <li>Hackathon and Founders Workshop seats are paid by UPI as the last step of the booking form. A seat is confirmed once the payment reaches us.</li>
+          <li>Hackathon seats are paid by UPI as the last step of the booking form. Founders Workshop seats are paid by UPI when you register. A seat is confirmed once the payment reaches us.</li>
           <li>Summer 2027 fees are paid after a selection letter, as set out in that letter.</li>
         </ul>
       </section>
