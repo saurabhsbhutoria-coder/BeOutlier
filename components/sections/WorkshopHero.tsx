@@ -9,6 +9,7 @@ import { Stack } from "@/components/ui/bits";
 export function WorkshopHero({
   heading,
   lines,
+  lead,
   intro,
   facts,
   cta,
@@ -19,6 +20,8 @@ export function WorkshopHero({
   /** The page's H1, in plain words, set small above the display line */
   heading: string;
   lines: string[];
+  /** Optional first line under the headline, in bold: what this is and who it is for */
+  lead?: string;
   intro: string;
   facts: { label: string; value: string; note: string }[];
   cta: { label: string; href: string };
@@ -41,14 +44,15 @@ export function WorkshopHero({
             lines={lines}
             className="mt-4 text-[clamp(3.1rem,16.5vw,4.4rem)] leading-[0.96] sm:mt-5 sm:text-8xl lg:text-[clamp(88px,8vw,132px)]"
           />
-          <p className="mt-5 max-w-md text-lg leading-snug text-white/90 sm:mt-6 sm:max-w-xl sm:text-2xl">{intro}</p>
+          {lead ? <p className="mt-5 max-w-3xl text-xl leading-snug font-semibold sm:mt-6 sm:text-3xl">{lead}</p> : null}
+          <p className={`max-w-md leading-snug text-white/90 ${lead ? "mt-2 text-base sm:mt-3 sm:max-w-3xl sm:text-xl" : "mt-5 text-lg sm:mt-6 sm:max-w-xl sm:text-2xl"}`}>{intro}</p>
           <ButtonLink href={cta.href} variant="mint" size="lg" className="mt-7 w-full sm:mt-8 sm:w-auto">
             {cta.label}
           </ButtonLink>
         </div>
-        <dl className="mt-9 grid grid-cols-2 gap-x-5 gap-y-5 border-t border-white/25 pt-5 sm:mt-14 sm:pt-7 lg:grid-cols-4 lg:gap-x-10">
-          {facts.map((f) => (
-            <div key={f.label}>
+        <dl className={`mt-9 grid grid-cols-2 gap-x-5 gap-y-5 border-t border-white/25 pt-5 sm:mt-14 sm:pt-7 lg:gap-x-10 ${facts.length === 3 ? "sm:grid-cols-3" : "lg:grid-cols-4"}`}>
+          {facts.map((f, i) => (
+            <div key={f.label} className={facts.length === 3 && i === 2 ? "col-span-2 sm:col-span-1" : undefined}>
               <dt className="sr-only">{f.label}</dt>
               <dd>
                 <span className="display block text-[1.6rem] leading-none sm:text-4xl">{f.value}</span>

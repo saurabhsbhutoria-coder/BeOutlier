@@ -56,20 +56,20 @@ export default function FoundersPage() {
       <TrackViewContent programId={p.id} title={p.title} />
       <JsonLd data={[courseNode(p, courseDescriptions.founders), breadcrumbs("founders"), webPage("founders")]} />
 
-      {/* One hero, four facts, each said once (28 December 2026). The fee appears here and nowhere else on the page. */}
+      {/* One hero: what it is and who it is for, then three facts, each said once (28 December 2026). The fee appears here and nowhere else on the page. */}
       <WorkshopHero
         heading="Founders Fellowship, an entrepreneurship program for teenagers"
         lines={["Your first startup.", "Before 18."]}
-        intro="Build a brand. Pitch it to investors. Sell it at a live flea market."
+        lead={`A summer startup program for students in ${grades.toLowerCase()}.`}
+        intro="They build their own brand, pitch it to investors and sell it at a live flea market."
         cta={{ label: ctaLabel(p), href: "#apply" }}
         mobile={foundersHero.mobile}
         desktop={foundersHero.desktop}
         posterAlt={foundersHeroAlt}
         facts={[
           { label: "When", value: p.duration, note: "Summer 2027" },
-          { label: "Who", value: grades, note: "In teams" },
-          { label: "Where", value: p.placeLine, note: "Day scholar in Mumbai, residential in Pune" },
           { label: "Fee", value: fee, note: "In Mumbai. Pune fee announced soon" },
+          { label: "Where", value: p.placeLine, note: "Day scholar in Mumbai, residential in Pune" },
         ]}
       />
 
