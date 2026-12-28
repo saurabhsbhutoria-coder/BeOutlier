@@ -35,8 +35,6 @@ export interface Campus {
   photo?: string;
   /** null renders a visible placeholder until announced */
   dates: string | null;
-  /** null renders a visible placeholder until announced */
-  fee: number | null;
 }
 
 /** A Google Maps search link; a place id pins it when the name alone finds more than one place. */
@@ -51,6 +49,8 @@ export interface Program {
   id: ProgramId;
   /** Day scholar or residential. A type, never part of the name. */
   format: Format;
+  /** Written instead of format and placeLine in the details line, when the format differs by city */
+  formatText?: string;
   house: House | null;
   houseName: string | null;
   /** Short name used on House cards ("Founders") */
@@ -157,6 +157,7 @@ export const programs: Program[] = [
   {
     id: "founders",
     format: "Day scholar",
+    formatText: "Day scholar in Mumbai, residential in Pune",
     house: "founders",
     houseName: "House of Founders",
     houseShort: "Founders",
@@ -169,7 +170,8 @@ export const programs: Program[] = [
     cities: ["Mumbai", "Pune"],
     venue: null,
     eligibility: { kind: "grade", min: 6, max: 12 },
-    fee: { kind: "fixed", amount: 40000 },
+    // ₹30,000 since 28 December 2026 (was ₹40,000)
+    fee: { kind: "fixed", amount: 30000 },
     seats: { total: null, left: null },
     selective: true,
     status: "open",
@@ -177,15 +179,15 @@ export const programs: Program[] = [
     formType: "apply",
     route: "/founders",
     season: "summer-2027",
-    // Summer 2027 campuses (27 November 2026). Students pick any one. Dates to be announced.
-    // Photos from each school's official website (27 November 2026). Green Acres photo sent by BeOutlier (replaced 7 December 2026).
+    // Summer 2027 campuses (BeOutlier, 28 December 2026: 4 in Mumbai, day scholar; Pune is residential). Students pick any one.
+    // Dates to be announced. The fee is the same everywhere and never shown per campus.
+    // No photo yet for Nahar and the Museum of Solutions: the card shows a drawn map until one is added.
     campuses: [
-      { id: "mumbai-lower-parel", city: "Mumbai", name: "DSB International School", area: "Lower Parel", maps: maps("DSB International School Lower Parel Mumbai"), photo: "/media/campuses/dsb-lower-parel.jpg", dates: null, fee: 40000 },
-      { id: "mumbai-chembur", city: "Mumbai", name: "The Green Acres Academy", area: "Chembur", maps: maps("The Green Acres Academy, Chembur", "ChIJqykV-6XI5zsRkRHImal9IDQ"), photo: "/media/campuses/green-acres-chembur-2.jpg", dates: null, fee: 40000 },
-      { id: "mumbai-kandivali", city: "Mumbai", name: "Chatrabhuj Narsee School", area: "Kandivali", maps: maps("Chatrabhuj Narsee School Kandivali Mumbai"), photo: "/media/campuses/cns-kandivali.jpg", dates: null, fee: 40000 },
-      { id: "mumbai-mulund", city: "Mumbai", name: "JBCN International School", area: "Mulund", maps: maps("JBCN International School Mulund Mumbai"), photo: "/media/campuses/jbcn-mulund.jpg", dates: null, fee: 40000 },
-      { id: "mumbai-navi-mumbai", city: "Mumbai", name: "Goldcrest International", area: "Vashi, Navi Mumbai", maps: maps("Goldcrest International, Navi Mumbai"), photo: "/media/campuses/goldcrest-vashi.jpg", dates: null, fee: 40000 },
-      { id: "pune-amanora", city: "Pune", name: "Chatrabhuj Narsee School", area: "Amanora", maps: maps("Chatrabhuj Narsee School Pune"), photo: "/media/campuses/cns-amanora.jpg", dates: null, fee: 40000 },
+      { id: "mumbai-chembur", city: "Mumbai", name: "The Green Acres Academy", area: "Chembur", maps: maps("The Green Acres Academy, Chembur", "ChIJqykV-6XI5zsRkRHImal9IDQ"), photo: "/media/campuses/green-acres-chembur-2.jpg", dates: null },
+      { id: "mumbai-kandivali", city: "Mumbai", name: "Chatrabhuj Narsee School", area: "Kandivali", maps: maps("Chatrabhuj Narsee School Kandivali Mumbai"), photo: "/media/campuses/cns-kandivali.jpg", dates: null },
+      { id: "mumbai-chandivali", city: "Mumbai", name: "Nahar International School", area: "Chandivali", maps: maps("Nahar International School Chandivali Mumbai"), dates: null },
+      { id: "mumbai-muso", city: "Mumbai", name: "Museum of Solutions", area: "Lower Parel", maps: maps("Museum of Solutions MuSo Lower Parel Mumbai"), dates: null },
+      { id: "pune-amanora", city: "Pune", name: "Chatrabhuj Narsee School", area: "Amanora", maps: maps("Chatrabhuj Narsee School Pune"), photo: "/media/campuses/cns-amanora.jpg", dates: null },
     ],
     image: {
       src: "/media/founders/flea-market-jars.jpg",
@@ -275,7 +277,8 @@ export function eligibilityText(e: Eligibility): string {
 /** The card details line, matching CLAUDE.md: "4 days. FLAME University, Pune. Last week of May. Ages 14 to 19. ₹40,000" */
 export function detailsLine(p: Program): string {
   const format = p.format === "Day event" ? null : p.format;
-  const parts = [p.duration, format, p.placeLine, p.datesLine, eligibilityText(p.eligibility), feeText(p.fee)];
+  const place = p.formatText ? [p.formatText] : [format, p.placeLine];
+  const parts = [p.duration, ...place, p.datesLine, eligibilityText(p.eligibility), feeText(p.fee)];
   return parts.filter(Boolean).join(". ");
 }
 

@@ -121,6 +121,6 @@ export const journey: JourneyPhase[] = [
 /** The daily rhythm (CLAUDE.md section 9, "Every day"). */
 export const dailyRhythm = [
   { time: "11 am to 1 pm", block: "Masterclass", text: "One idea, taught through real cases.", hours: 2 },
-  { time: "1 pm to 2 pm", block: "Lunch", text: "Bring your tiffin, or opt into our meal plan.", hours: 1 },
+  { time: "1 pm to 2 pm", block: "Lunch", text: "In Mumbai, bring your tiffin or opt into our meal plan.", hours: 1 },
   { time: "2 pm to 4 pm", block: "Workshop", text: "Apply it to your own brand, that same day.", hours: 2 },
 ];

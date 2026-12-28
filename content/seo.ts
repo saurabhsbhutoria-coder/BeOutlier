@@ -62,7 +62,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "An experiential school for teenagers in India. Summer 2027 fellowships in entrepreneurship, robotics and design. Not a summer camp. Students build real things.",
     crumb: "Home",
-    updated: "2026-12-17",
+    updated: "2026-12-28",
     priority: 1,
     inSitemap: true,
   },
@@ -84,7 +84,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "A ₹99 founders workshop for Class 6 to 10 at Chatrabhuj Narsee School, Kandivali, on 9 January. Solve real business cases with startup founders and IIM alumni.",
     crumb: "Founders Workshop",
-    updated: "2026-12-23",
+    updated: "2026-12-28",
     priority: 0.9,
     inSitemap: true,
   },
@@ -95,7 +95,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "A 10 day startup fellowship for Class 6 to 12 in Mumbai and Pune. Masterclasses, a wholesale market visit, Demo Day before investors and a live flea market.",
     crumb: "Founders Fellowship",
-    updated: "2026-12-17",
+    updated: "2026-12-28",
     priority: 0.9,
     inSitemap: true,
   },
@@ -104,9 +104,9 @@ export const pages: Record<PageKey, PageSeo> = {
     title: "Summer 2027 Programs for Teens: Startup, Robotics, Design",
     absolute: true,
     description:
-      "Three Summer 2027 fellowships for teenagers in India: entrepreneurship, robotics, and design and architecture. ₹40,000 each. Plus a robotics hackathon, Mumbai.",
+      "Three Summer 2027 fellowships for teenagers in India: entrepreneurship, robotics, and design and architecture. From ₹30,000. Plus a robotics hackathon, Mumbai.",
     crumb: "Programs",
-    updated: "2026-12-17",
+    updated: "2026-12-28",
     priority: 0.9,
     inSitemap: true,
   },
@@ -148,7 +148,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "Everything parents ask before enrolling: fees, safety, supervision, travel, what students build and take home, and how to reach the BeOutlier team in Mumbai.",
     crumb: "For parents",
-    updated: "2026-12-17",
+    updated: "2026-12-28",
     priority: 0.7,
     inSitemap: true,
   },

@@ -336,8 +336,8 @@ export default function HomePage() {
             <dl className="self-end border-t border-ink">
               {[
                 ["Three houses", "Founders, Robotics, Design and Architecture"],
-                ["Fee", houseFee ? `${houseFee} per house` : "Set per house"],
-                ["Format", "Day scholar in Mumbai and Pune. Residential in Pune and Goa."],
+                ["Fee", houseFee ? `${houseFee} per house` : summer.map((p) => `${p.houseShort} ${feeText(p.fee)}`).join(". ")],
+                ["Format", "Day scholar in Mumbai. Residential in Pune and Goa."],
                 ["Supervision", "1 mentor for every 9 students"],
               ].map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ink/25 py-4 sm:grid-cols-[10rem_1fr]">

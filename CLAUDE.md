@@ -91,7 +91,7 @@ Summer 2027. Three houses. Pick one.
 
 | House | Program | What you do | Details | Link |
 |---|---|---|---|---|
-| Founders | Founders Fellowship | Build a brand. Pitch investors. Sell it at a live flea market. | 10 days. Day scholar. Mumbai and Pune. Grades 6 to 12. ₹40,000 | /founders |
+| Founders | Founders Fellowship | Build a brand. Pitch investors. Sell it at a live flea market. | 10 days. Day scholar in Mumbai, residential in Pune. Grades 6 to 12. ₹30,000 | /founders |
 | Engineers | Robotics Fellowship | Build a working robot with IIT Bombay alumni. Take it home. | 4 days. FLAME University, Pune. Last week of May. Ages 14 to 19. ₹40,000 | /engineers |
 | Designers | Design and Architecture Fellowship | Learn architecture by building it, with the Houses of Goa. | 4 days. Goa. First week of June. Ages 14 to 19. ₹40,000 | /designers |
 
@@ -211,6 +211,8 @@ Cash to the student whose friends book and pay: 1 friend ₹500, 2 friends ₹1,
 ## 9. Landing page: Founders Fellowship (/founders)
 
 Rebuilt 27 November 2026 to match the hackathon page (full bleed video hero, numbered sections). Tone: a serious fellowship for teenagers, plain and factual, never salesy. Media: hero from Desktop\Videos\Flea 2025.mp4 (desktop) and the Home flea market loop (phone); the market reel (students bargaining with vendors) and the "13 yr old entrepreneurs" reel play in framed players with a sound button; stills from Flea 2025 and Summer 2025. All in content/media.ts (foundersHero, foundersMedia).
+
+**Changes of 28 December 2026 (from BeOutlier; these win over anything older in this section).** Fee ₹30,000 (was ₹40,000), shown once on the page, in the hero facts, never per campus. Campuses: Mumbai, day scholar: The Green Acres Academy, Chembur; Chatrabhuj Narsee School, Kandivali; Nahar International School, Chandivali; Museum of Solutions, Lower Parel. Pune: Chatrabhuj Narsee School, Amanora, residential, with sports and activities. DSB, JBCN Mulund and Goldcrest are no longer campuses. The hero carries one line and four facts (10 days, grades 6 to 12, Mumbai and Pune, ₹30,000); the key facts band and the At a glance table are gone from this page, and the 15 of 100 line stays out of the hero (it is told once in How you get in, and in the FAQ). Pune stay, meals and supervision at night: not given yet, so the page says announced soon.
 
 **Redesign of 5 December 2026 (this order is now the page; it supersedes the section list below where they differ).** Built for hierarchy and flow, in the order a parent asks: what is it, does it work, what happens each day, what does my child get, who teaches, where, how to get in, the details, apply. One section head pattern throughout (eyebrow, headline, intro beside it; components/sections/FoundersJourney.tsx).
 Hero. Key facts band (10 days; grades 6 to 12; 6 campuses, 5 Mumbai 1 Pune; 11 am to 4 pm, day scholar; ₹40,000, seed capital for every team; 15 of 100). 01 The fellowship, with last summer's numbers (18 brands, ₹5L+ earned, 45 Outliers) and a flea market photo. 02 The 10 days: the journey map, content/foundersJourney.ts. A rail of all the days, then four phase cards, each with its days (masterclass plus what the team does with it that afternoon), "By the end" output, and a photo or reel: Phase 1 Find the problem (Days 1 to 3), Phase 2 Make the numbers work (Days 4 to 6, market reel), Phase 3 Build the brand (Days 7 and 8, the "13 yr old entrepreneurs" pitch reel), Phase 4 Go live (Day 9 Demo Day and the finale, the HD flea market video from Home). The masterclass order is the 10 day list below, unchanged. 03 A day at the fellowship ("Every day, 11 am to 4 pm.", the 11 to 1, 1 to 2, 2 to 4 bar; changed 5 December 2026 because "Learn it at 11" read like an age). 04 What every fellow gets (six icon cards). 05 The finale (flea market, incubators and micro VCs). 06 Mentors. 07 What you take home (certificate). 08 Campuses. 09 How you get in. 10 For parents. Close and form.
@@ -460,7 +462,7 @@ Student name, age, grade, school, board, city, parent name, phone number, email.
 - 10. FAQs on Home (content/faq.ts), built only from facts in this file and content/programs.ts.
 - About Us (/about): what BeOutlier is, the vision, how it started (Last Summer, the orientation where 70 came against 25 expected, 45 teenagers, the flea market), the numbers, the three levels, the founding team (Saurabh Bhutoria: product, student experience and brand; Ishan Dubey: sales and partnerships) and the mentors (advisors removed 27 November 2026). Team, the orientation and host schools come from BeOutlier's One Pager (content/about.ts). Founder photos: initials until real photos are added.
 
-**Programs:** all three houses are ₹40,000. Founders Fellowship is a day scholar program; Robotics Fellowship and Design and Architecture Fellowship are residential. "Residential" is the format, never part of the name.
+**Programs:** Founders Fellowship is ₹30,000 (28 December 2026); the other two houses are ₹40,000. Founders Fellowship is day scholar in Mumbai and residential in Pune; Robotics Fellowship and Design and Architecture Fellowship are residential. "Residential" is the format, never part of the name.
 
 ## 15. Unpublished landing pages (26 November 2026)
 

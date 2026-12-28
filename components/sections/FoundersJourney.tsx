@@ -4,25 +4,6 @@ import { StoryVideo } from "@/components/media/StoryVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import { dailyRhythm, journey, type JourneyPhase } from "@/content/foundersJourney";
 
-/* ------------------------------------------------------------------ key facts */
-
-/** The six facts a parent looks for first, in one scannable band. */
-export function KeyFacts({ items }: { items: { label: string; value: string; note?: string }[] }) {
-  return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-white/15 bg-white/15 sm:grid-cols-3 xl:grid-cols-6">
-      {items.map((f) => (
-        <div key={f.label} className="bg-ink px-5 py-5 sm:px-6">
-          <dt className="label !text-[10px] text-mint">{f.label}</dt>
-          <dd className="mt-2">
-            <span className="display block text-[20px] leading-none whitespace-nowrap text-white sm:text-[24px] lg:text-[28px] xl:text-[24px] 2xl:text-[26px]">{f.value}</span>
-            {f.note ? <span className="mt-1.5 block text-xs leading-snug text-white/60">{f.note}</span> : null}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 /* ------------------------------------------------------------------ section head */
 
 /** Eyebrow, headline and an optional intro beside it: one consistent head for every section. */

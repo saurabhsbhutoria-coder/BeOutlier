@@ -14,7 +14,7 @@ const e = getProgram("engineers") as Program;
 const d = getProgram("designers") as Program;
 
 export const parentRows: ParentRow[] = [
-  { label: "Format", values: { founders: `${f.format}. ${f.duration}.`, engineers: `${e.format}. ${e.duration}.`, designers: `${d.format}. ${d.duration}.` } },
+  { label: "Format", values: { founders: `${f.formatText ?? f.format}. ${f.duration}.`, engineers: `${e.format}. ${e.duration}.`, designers: `${d.format}. ${d.duration}.` } },
   {
     label: "Where",
     values: {
@@ -39,7 +39,7 @@ export const parentRows: ParentRow[] = [
   {
     label: "Daily hours",
     values: {
-      founders: "11 am to 4 pm. Masterclass, lunch, workshop.",
+      founders: "11 am to 4 pm. Masterclass, lunch, workshop. In Pune, sports and activities too.",
       engineers: "Lives on campus for four days.",
       designers: "Lives on site for four days.",
     },
@@ -47,7 +47,7 @@ export const parentRows: ParentRow[] = [
   {
     label: "Stay",
     values: {
-      founders: "Goes home every evening.",
+      founders: "Mumbai: goes home every evening. Pune: residential, details announced soon.",
       engineers: "On the FLAME campus. 3 students per room.",
       designers: "International Centre Goa. 3 students per room.",
     },
@@ -55,7 +55,7 @@ export const parentRows: ParentRow[] = [
   {
     label: "Meals",
     values: {
-      founders: "Bring your tiffin, or opt into our meal plan.",
+      founders: "Mumbai: bring your tiffin, or opt into our meal plan. Pune: details announced soon.",
       engineers: "All included.",
       designers: "All included.",
     },

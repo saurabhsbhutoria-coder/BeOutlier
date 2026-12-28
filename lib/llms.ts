@@ -88,7 +88,7 @@ const faqBlock = (title: string, items: Faq[]) => [`### ${title}`, "", ...items.
 export function llmsFullTxt(): string {
   const mentors = peopleFor("hackathon", "mentor").map((m) => `- ${m.name}: ${m.line}`);
   const founders = peopleFor("founders", "mentor").map((m) => `- ${m.name}: ${m.line}`);
-  const campuses = (getProgram("founders")?.campuses ?? []).map((c) => `- ${c.name}, ${c.area}, ${c.city}`);
+  const campuses = (getProgram("founders")?.campuses ?? []).map((c) => `- ${c.name}, ${c.area}, ${c.city} (${c.city === "Pune" ? "residential" : "day scholar"})`);
   return [
     llmsTxt().trimEnd(),
     "",

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { formatINR, type Campus } from "@/content/programs";
+import type { Campus } from "@/content/programs";
 
 /** Drawn stand in until a school photo is added: a quiet map with a pin and the neighbourhood. */
 function CampusArt({ area }: { area: string }) {
@@ -24,7 +24,7 @@ function CampusArt({ area }: { area: string }) {
   );
 }
 
-/** One campus: photo, school, area, dates and fee. The whole card opens the school in Google Maps. */
+/** One campus: photo, school and area (dates once announced). The whole card opens the school in Google Maps. */
 export function CampusCard({ campus }: { campus: Campus }) {
   return (
     <a
@@ -40,22 +40,18 @@ export function CampusCard({ campus }: { campus: Campus }) {
             src={campus.photo}
             alt={`${campus.name}, ${campus.area}`}
             fill
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+            sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 90vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         ) : (
           <CampusArt area={campus.area} />
         )}
-        <span className="label absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 !text-[10px] text-ink">{campus.city}</span>
       </div>
       <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
         <p className="text-lg font-semibold leading-tight sm:text-xl">{campus.name}</p>
         <p className="mt-1 text-base text-ink-muted group-hover:text-ink">{campus.area}</p>
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-ink/15 pt-3 text-sm">
-          <span>{campus.dates ?? "Dates announced soon"}</span>
-          {campus.fee ? <span className="font-semibold">{formatINR(campus.fee)}</span> : null}
-        </div>
-        <span className="label mt-3 inline-flex items-center gap-1.5 !text-[11px] text-mint-deep group-hover:text-ink">
+        {campus.dates ? <p className="mt-2 text-sm">{campus.dates}</p> : null}
+        <span className="label mt-auto inline-flex pt-4 items-center gap-1.5 !text-[11px] text-mint-deep group-hover:text-ink">
           Open in Google Maps <span aria-hidden="true">↗</span>
         </span>
       </div>
@@ -63,7 +59,10 @@ export function CampusCard({ campus }: { campus: Campus }) {
   );
 }
 
-/** Campuses grouped by city. */
+/** How each city runs (BeOutlier, 28 December 2026). */
+const cityFormat = { Mumbai: "Day scholar", Pune: "Residential" } as const;
+
+/** Campuses grouped by city. Pune is residential, so it gets a panel saying so beside its one campus. */
 export function CampusGrid({ campuses }: { campuses: Campus[] }) {
   return (
     <div className="space-y-12">
@@ -74,16 +73,22 @@ export function CampusGrid({ campuses }: { campuses: Campus[] }) {
           <div key={city}>
             <div className="flex items-baseline justify-between gap-4 border-t border-ink pt-5">
               <p className="display text-3xl sm:text-4xl">{city}</p>
-              <p className="label text-ink/60">
-                {list.length} {list.length === 1 ? "campus" : "campuses"}
-              </p>
+              <p className="label text-ink/60">{cityFormat[city]}</p>
             </div>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
               {list.map((c) => (
                 <li key={c.id}>
                   <CampusCard campus={c} />
                 </li>
               ))}
+              {city === "Pune" ? (
+                <li className="flex flex-col justify-end rounded-[22px] bg-mint p-7 sm:p-8 lg:col-span-3">
+                  <p className="display text-4xl leading-[0.95] sm:text-5xl">Live the fellowship.</p>
+                  <p className="mt-3 max-w-md text-lg leading-snug">
+                    Pune is residential. The same ten days, with sports and activities.
+                  </p>
+                </li>
+              ) : null}
             </ul>
           </div>
         );

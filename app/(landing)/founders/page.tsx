@@ -1,18 +1,18 @@
 import { pageMetadata } from "@/lib/seo";
-import { pages } from "@/content/seo";
+import { longDate, pages } from "@/content/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs, courseDescriptions, courseNode, webPage } from "@/lib/structuredData";
-import { AtAGlance } from "@/components/sections/AtAGlance";
 import { Faq } from "@/components/sections/Faq";
 import { foundersFaqs } from "@/content/faq";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { CloseBlock, FormSection, VideoHero } from "@/components/sections/Landing";
+import { CloseBlock, FormSection } from "@/components/sections/Landing";
+import { WorkshopHero } from "@/components/sections/WorkshopHero";
 import { MentorRail } from "@/components/sections/MentorRail";
 import { AdmissionSteps } from "@/components/sections/AdmissionSteps";
 import { Certificate } from "@/components/sections/Certificate";
 import { CampusGrid } from "@/components/sections/Campuses";
-import { DayRhythm, GetsGrid, JourneyMap, KeyFacts, SectionHead } from "@/components/sections/FoundersJourney";
+import { DayRhythm, GetsGrid, JourneyMap, SectionHead } from "@/components/sections/FoundersJourney";
 import { InfoTable } from "@/components/ui/Lists";
 import { Eyebrow, Section, Stack } from "@/components/ui/bits";
 import { Reveal } from "@/components/ui/Reveal";
@@ -50,57 +50,28 @@ export default function FoundersPage() {
   const fee = feeText(p.fee) ?? "";
   const grades = eligibilityText(p.eligibility);
   const campuses = p.campuses ?? [];
-  const mumbai = campuses.filter((c) => c.city === "Mumbai").length;
-  const pune = campuses.filter((c) => c.city === "Pune").length;
 
   return (
     <>
       <TrackViewContent programId={p.id} title={p.title} />
       <JsonLd data={[courseNode(p, courseDescriptions.founders), breadcrumbs("founders"), webPage("founders")]} />
 
-      <VideoHero
-        program={p}
+      {/* One hero, four facts, each said once (28 December 2026). The fee appears here and nowhere else on the page. */}
+      <WorkshopHero
         heading="Founders Fellowship, an entrepreneurship program for teenagers"
-        posterAlt={foundersHeroAlt}
         lines={["Your first startup.", "Before 18."]}
+        intro="Build a brand. Pitch it to investors. Sell it at a live flea market."
+        cta={{ label: ctaLabel(p), href: "#apply" }}
         mobile={foundersHero.mobile}
         desktop={foundersHero.desktop}
+        posterAlt={foundersHeroAlt}
         facts={[
-          `Founders Fellowship. 10 days for teenagers in ${grades.toLowerCase()}.`,
-          `Mumbai and Pune. Summer 2027. Only 15 of every 100 get in.`,
+          { label: "When", value: p.duration, note: "Summer 2027" },
+          { label: "Who", value: grades, note: "In teams" },
+          { label: "Where", value: p.placeLine, note: "Day scholar in Mumbai, residential in Pune" },
+          { label: "Fee", value: fee, note: "Seed capital for every team" },
         ]}
       />
-
-      {/* Key facts: everything a parent scans for, before scrolling further */}
-      <section className="on-dark bg-ink text-white">
-        <div className="shell pt-6 pb-12 sm:pt-8 sm:pb-16">
-          <KeyFacts
-            items={[
-              { label: "Duration", value: "10 days", note: "Summer 2027" },
-              { label: "Who", value: grades, note: "Teams of students" },
-              { label: "Where", value: `${campuses.length} campuses`, note: `${mumbai} in Mumbai, ${pune} in Pune` },
-              { label: "Daily", value: "11 am to 4 pm", note: "Day scholar, home every evening" },
-              { label: "Fee", value: fee, note: "Seed capital for every team" },
-              { label: "Selection", value: "15 of 100", note: "Test and a call" },
-            ]}
-          />
-          <div className="mt-10 sm:mt-14">
-            <AtAGlance
-              updated={pages.founders.updated}
-              rows={[
-                { label: "What", value: "A startup and entrepreneurship fellowship. Teams build a brand, pitch investors at Demo Day and sell at a live flea market." },
-                { label: "Who", value: `Teenagers in ${grades.toLowerCase()}. Only 15 out of 100 applicants get in.` },
-                { label: "When", value: "Summer 2027. Exact dates per campus announced soon." },
-                { label: "Where", value: `${mumbai} campuses in Mumbai and ${pune} in Pune. Day scholar.` },
-                { label: "Duration", value: "10 days, 11 am to 4 pm." },
-                { label: "Fee", value: `${fee} at every campus.` },
-                { label: "Included", value: "Seed capital for every team, a dedicated mentor, 8 masterclasses, a journal, an evaluation report and a numbered certificate." },
-                { label: "How to apply", value: "Fill the application form on this page. Then an aptitude test, a screening call and a letter." },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
 
       {/* 01. Overview with proof */}
       <Section tone="white">
@@ -190,7 +161,7 @@ export default function FoundersPage() {
           index="03"
           label="A day at the fellowship"
           title="Every day, 11 am to 4 pm."
-          intro="A masterclass in the morning, lunch, then a workshop where students use what they just learned on their own brand. The same rhythm for all ten days."
+          intro="A masterclass in the morning, lunch, then a workshop where students use what they just learned on their own brand. In Pune, sports and activities too."
         />
         <DayRhythm />
       </Section>
@@ -214,7 +185,7 @@ export default function FoundersPage() {
               One market.
             </>
           }
-          intro="Every Mumbai campus sells at one grand flea market, and every Pune campus at another. Open to the public."
+          intro="All Mumbai campuses sell together at one grand flea market. Pune has its own. Open to the public."
         />
         <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
           <Reveal>
@@ -294,10 +265,10 @@ export default function FoundersPage() {
             <>
               {campuses.length} campuses.{" "}
               <br />
-              Pick the one near you.
+              Pick any one.
             </>
           }
-          intro="The same fellowship and the same bar at every campus. Exact dates will be announced. Tap a campus to open it in Google Maps."
+          intro="The same fellowship and the same bar everywhere. Dates announced soon. Tap a campus to open it in Google Maps."
         />
         <CampusGrid campuses={campuses} />
       </Section>
@@ -333,17 +304,16 @@ export default function FoundersPage() {
         <InfoTable
           caption="Founders Fellowship details for parents"
           rows={[
-            { label: "Who", value: `Teenagers in ${grades.toLowerCase()}.` },
-            { label: "Format", value: "Day scholar. Your child goes home every evening." },
-            { label: "Timings", value: "11 am to 4 pm, for 10 days." },
-            { label: "Campuses", value: `${mumbai} in Mumbai, ${pune} in Pune. Pick the one closest to you.` },
+            { label: "Mumbai", value: "Day scholar. 11 am to 4 pm, home every evening. Bring a tiffin, or opt into our meal plan." },
+            { label: "Pune", value: "Residential, with sports and activities. Stay and meal details announced soon." },
             { label: "Dates", value: "Announced soon." },
-            { label: "Lunch", value: "Bring a tiffin, or opt into our meal plan." },
             { label: "Supervision", value: "1 mentor for every 9 students." },
             { label: "Seed capital", value: "Given to every team. What the team earns is theirs." },
-            { label: "Fee", value: `${fee}.` },
           ]}
         />
+        <p className="mt-5 text-sm text-ink-muted">
+          Last updated <time dateTime={pages.founders.updated}>{longDate(pages.founders.updated)}</time>
+        </p>
       </Section>
 
       <Section tone="linen" id="faq">

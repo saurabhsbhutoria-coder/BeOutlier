@@ -27,7 +27,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How much does it cost?",
-    a: `${feeText(f.fee)} for any of the three houses. For the two residential programs, stay and meals are included.`,
+    a: `The ${f.title} is ${feeText(f.fee)}. The ${e.title} and the ${d.title} are ${feeText(e.fee)} each, stay and meals included.`,
   },
   {
     q: "Is this a summer camp?",
@@ -43,11 +43,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "Where and when?",
-    a: `${f.houseName}: five campuses in Mumbai and one in Pune, going home every evening, dates announced soon. ${e.houseName}: ${e.venue}, ${lowerFirst(e.datesLine)}, residential. ${d.houseName}: ${d.venue}, ${lowerFirst(d.datesLine)}, residential.`,
+    a: `${f.houseName}: four campuses in Mumbai, going home every evening, and one in Pune, residential. Dates announced soon. ${e.houseName}: ${e.venue}, ${lowerFirst(e.datesLine)}, residential. ${d.houseName}: ${d.venue}, ${lowerFirst(d.datesLine)}, residential.`,
   },
   {
     q: "Is it safe for my child to stay away from home?",
-    a: "Residential students stay 3 to a room, with wardens on duty, a doctor and medical team, a security team and CCTV. Every house has 1 mentor for every 9 students. On day 1 you drop your child off and stay for the orientation.",
+    a: "Robotics and Design students stay 3 to a room, with wardens on duty, a doctor and medical team, a security team and CCTV. Every house has 1 mentor for every 9 students. On day 1 you drop your child off and stay for the orientation.",
   },
   {
     q: "What does my child take home?",
@@ -129,7 +129,7 @@ export const foundersFaqs: Faq[] = [
   },
   {
     q: "What are the timings?",
-    a: "11 am to 4 pm, for 10 days. It is a day scholar program, so students go home every evening.",
+    a: "In Mumbai, 11 am to 4 pm for 10 days, and students go home every evening. Pune is residential, with sports and activities.",
   },
   {
     q: "What happens on Day 1?",
@@ -137,11 +137,7 @@ export const foundersFaqs: Faq[] = [
   },
   {
     q: "Which campuses can my child choose?",
-    a: "Mumbai: DSB International School, Lower Parel. The Green Acres Academy, Chembur. Chatrabhuj Narsee School, Kandivali. JBCN International School, Mulund. Goldcrest International, Vashi, Navi Mumbai. Pune: Chatrabhuj Narsee School, Amanora.",
-  },
-  {
-    q: "How much does it cost?",
-    a: `${feeText(f.fee)} at every campus. Every team is given seed capital, and what the team earns at the flea market is theirs.`,
+    a: "Mumbai: The Green Acres Academy, Chembur. Chatrabhuj Narsee School, Kandivali. Nahar International School, Chandivali. Museum of Solutions, Lower Parel. Pune: Chatrabhuj Narsee School, Amanora, which is residential.",
   },
   {
     q: "When are the dates?",
@@ -153,7 +149,7 @@ export const foundersFaqs: Faq[] = [
   },
   {
     q: "Is lunch included?",
-    a: "Students bring a tiffin, or opt into our meal plan.",
+    a: "In Mumbai, students bring a tiffin or opt into our meal plan. Meal details for Pune will be announced soon.",
   },
   {
     q: "What does my child take home?",
@@ -168,15 +164,15 @@ export const parentFaqs: Faq[] = [
   },
   {
     q: "How much do the programs cost?",
-    a: `Each Summer 2027 fellowship costs ${feeText(f.fee)}. For the two residential fellowships, stay and meals are included. The Robotics Hackathon in December 2026 costs ${feeText(h.fee)}.`,
+    a: `The ${f.title} costs ${feeText(f.fee)}. The ${e.title} and the ${d.title} cost ${feeText(e.fee)} each, stay and meals included. The Robotics Hackathon in December 2026 costs ${feeText(h.fee)}.`,
   },
   {
     q: "How are students supervised?",
-    a: "There is 1 mentor for every 9 students on every program. On the residential fellowships, wardens are on duty, with a doctor and medical team, a security team and CCTV surveillance.",
+    a: "There is 1 mentor for every 9 students on every program. On the Robotics and the Design and Architecture fellowships, wardens are on duty, with a doctor and medical team, a security team and CCTV surveillance.",
   },
   {
     q: "Does my child travel or stay away from home?",
-    a: "The Founders Fellowship is a day scholar program in Mumbai and Pune, so students go home every evening. The Robotics and the Design and Architecture fellowships are residential: you drop your child at the campus and stay for the Day 1 orientation.",
+    a: "The Founders Fellowship is day scholar in Mumbai, so students go home every evening, and residential in Pune. The Robotics and the Design and Architecture fellowships are residential: you drop your child at the campus and stay for the Day 1 orientation.",
   },
   {
     q: "What does my child bring home?",
