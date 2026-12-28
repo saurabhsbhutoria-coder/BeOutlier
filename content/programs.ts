@@ -181,12 +181,12 @@ export const programs: Program[] = [
     season: "summer-2027",
     // Summer 2027 campuses (BeOutlier, 28 December 2026: 4 in Mumbai, day scholar; Pune is residential). Students pick any one.
     // Dates to be announced. The fee is the same everywhere and never shown per campus.
-    // No photo yet for Nahar and the Museum of Solutions: the card shows a drawn map until one is added.
+    // Nahar and Museum of Solutions photos: from their official websites, at BeOutlier's request (28 December 2026).
     campuses: [
       { id: "mumbai-chembur", city: "Mumbai", name: "The Green Acres Academy", area: "Chembur", maps: maps("The Green Acres Academy, Chembur", "ChIJqykV-6XI5zsRkRHImal9IDQ"), photo: "/media/campuses/green-acres-chembur-2.jpg", dates: null },
       { id: "mumbai-kandivali", city: "Mumbai", name: "Chatrabhuj Narsee School", area: "Kandivali", maps: maps("Chatrabhuj Narsee School Kandivali Mumbai"), photo: "/media/campuses/cns-kandivali.jpg", dates: null },
-      { id: "mumbai-chandivali", city: "Mumbai", name: "Nahar International School", area: "Chandivali", maps: maps("Nahar International School Chandivali Mumbai"), dates: null },
-      { id: "mumbai-muso", city: "Mumbai", name: "Museum of Solutions", area: "Lower Parel", maps: maps("Museum of Solutions MuSo Lower Parel Mumbai"), dates: null },
+      { id: "mumbai-chandivali", city: "Mumbai", name: "Nahar International School", area: "Chandivali", maps: maps("Nahar International School Chandivali Mumbai"), photo: "/media/campuses/nahar-chandivali.jpg", dates: null },
+      { id: "mumbai-muso", city: "Mumbai", name: "Museum of Solutions", area: "Lower Parel", maps: maps("Museum of Solutions MuSo Lower Parel Mumbai"), photo: "/media/campuses/muso-lower-parel.jpg", dates: null },
       { id: "pune-amanora", city: "Pune", name: "Chatrabhuj Narsee School", area: "Amanora", maps: maps("Chatrabhuj Narsee School Pune"), photo: "/media/campuses/cns-amanora.jpg", dates: null },
     ],
     image: {
