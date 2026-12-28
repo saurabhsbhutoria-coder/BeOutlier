@@ -69,7 +69,7 @@ export default function FoundersPage() {
           { label: "When", value: p.duration, note: "Summer 2027" },
           { label: "Who", value: grades, note: "In teams" },
           { label: "Where", value: p.placeLine, note: "Day scholar in Mumbai, residential in Pune" },
-          { label: "Fee", value: fee, note: "Seed capital for every team" },
+          { label: "Fee", value: fee, note: "In Mumbai. Pune fee announced soon" },
         ]}
       />
 
@@ -305,7 +305,7 @@ export default function FoundersPage() {
           caption="Founders Fellowship details for parents"
           rows={[
             { label: "Mumbai", value: "Day scholar. 11 am to 4 pm, home every evening. Bring a tiffin, or opt into our meal plan." },
-            { label: "Pune", value: "Residential, with sports and activities. Stay and meal details announced soon." },
+            { label: "Pune", value: "Residential, with sports and activities. Stay and meals included. Fee announced soon." },
             { label: "Dates", value: "Announced soon." },
             { label: "Supervision", value: "1 mentor for every 9 students." },
             { label: "Seed capital", value: "Given to every team. What the team earns is theirs." },

@@ -71,6 +71,8 @@ export interface Program {
   venueAddress?: { street: string; locality: string; city: string; postalCode: string; line: string };
   eligibility: Eligibility;
   fee: Fee;
+  /** Set when the fee is for one city only; every mention then says so */
+  feeCity?: string;
   seats: { total: number | null; left: number | null; offline?: number };
   /** Last day to apply or book, shown with a countdown. iso is the closing moment in IST. */
   deadline?: { iso: string; label: string };
@@ -170,8 +172,9 @@ export const programs: Program[] = [
     cities: ["Mumbai", "Pune"],
     venue: null,
     eligibility: { kind: "grade", min: 6, max: 12 },
-    // ₹30,000 since 28 December 2026 (was ₹40,000)
+    // ₹30,000 since 28 December 2026 (was ₹40,000), Mumbai only. Pune costs more (stay and meals included); amount not decided yet.
     fee: { kind: "fixed", amount: 30000 },
+    feeCity: "Mumbai",
     seats: { total: null, left: null },
     selective: true,
     status: "open",
@@ -180,7 +183,7 @@ export const programs: Program[] = [
     route: "/founders",
     season: "summer-2027",
     // Summer 2027 campuses (BeOutlier, 28 December 2026: 4 in Mumbai, day scholar; Pune is residential). Students pick any one.
-    // Dates to be announced. The fee is the same everywhere and never shown per campus.
+    // Dates to be announced. The fee is never shown per campus.
     // Nahar and Museum of Solutions photos: from their official websites, at BeOutlier's request (28 December 2026).
     campuses: [
       { id: "mumbai-chembur", city: "Mumbai", name: "The Green Acres Academy", area: "Chembur", maps: maps("The Green Acres Academy, Chembur", "ChIJqykV-6XI5zsRkRHImal9IDQ"), photo: "/media/campuses/green-acres-chembur-2.jpg", dates: null },
@@ -269,6 +272,12 @@ export function feeText(fee: Fee): string | null {
   return null;
 }
 
+/** The fee with its city when it only covers one: "₹30,000 in Mumbai". Use this in running text. */
+export function feeLine(p: Program): string {
+  const fee = feeText(p.fee) ?? "";
+  return p.feeCity ? `${fee} in ${p.feeCity}` : fee;
+}
+
 /** "Ages 14 to 19" or "Grades 6 to 12" */
 export function eligibilityText(e: Eligibility): string {
   return e.kind === "age" ? `Ages ${e.min} to ${e.max}` : `Grades ${e.min} to ${e.max}`;
@@ -278,7 +287,7 @@ export function eligibilityText(e: Eligibility): string {
 export function detailsLine(p: Program): string {
   const format = p.format === "Day event" ? null : p.format;
   const place = p.formatText ? [p.formatText] : [format, p.placeLine];
-  const parts = [p.duration, ...place, p.datesLine, eligibilityText(p.eligibility), feeText(p.fee)];
+  const parts = [p.duration, ...place, p.datesLine, eligibilityText(p.eligibility), feeLine(p)];
   return parts.filter(Boolean).join(". ");
 }
 

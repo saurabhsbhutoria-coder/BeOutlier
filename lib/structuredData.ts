@@ -10,7 +10,7 @@
 import { site } from "@/content/site";
 import { legalEntity, pages, SITE_ORIGIN, type PageKey } from "@/content/seo";
 import { foundingTeam } from "@/content/about";
-import { feeText, getProgram, houses, type Program } from "@/content/programs";
+import { feeLine, getProgram, houses, type Program } from "@/content/programs";
 import { peopleFor, type Person } from "@/content/people";
 import type { Faq } from "@/content/faq";
 import { hackathonEvent, hackathonPhase, type HackathonPhase } from "@/lib/hackathon";
@@ -227,7 +227,7 @@ export function courseNode(p: Program, description: string): JsonLdNode {
     educationalLevel: p.eligibility.kind === "grade" ? `Grades ${p.eligibility.min} to ${p.eligibility.max}` : `Ages ${p.eligibility.min} to ${p.eligibility.max}`,
     timeRequired: `P${parseInt(p.duration, 10)}D`,
     ...(p.fee.kind === "fixed"
-      ? { offers: offer(p.fee.amount, pageUrl, { category: "Fees", description: `${feeText(p.fee)} per student` }) }
+      ? { offers: offer(p.fee.amount, pageUrl, { category: "Fees", description: `${feeLine(p)}, per student` }) }
       : {}),
   };
 }

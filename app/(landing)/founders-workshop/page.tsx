@@ -18,7 +18,7 @@ import { workshopFaqs } from "@/content/faq";
 import { journey } from "@/content/foundersJourney";
 import { foundersHero, foundersHeroAlt, foundersMedia as m } from "@/content/media";
 import { peopleFor } from "@/content/people";
-import { ctaLabel, eligibilityText, feeText, getProgram } from "@/content/programs";
+import { ctaLabel, eligibilityText, feeLine, feeText, getProgram } from "@/content/programs";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbs, webPage, workshopEventNode } from "@/lib/structuredData";
 import { workshopOpen } from "@/lib/workshop";
@@ -168,7 +168,7 @@ export default function FoundersWorkshopPage() {
               ))}
             </dl>
             <p className="mt-8 text-base leading-snug text-white/75">
-              Summer 2027. {f.duration}. {eligibilityText(f.eligibility)}. {feeText(f.fee)}. Kandivali is one of {f.campuses?.length} campuses.
+              Summer 2027. {f.duration}. {eligibilityText(f.eligibility)}. {feeLine(f)}. Kandivali is one of {f.campuses?.length} campuses.
               Admission is separate.
             </p>
             <div className="mt-6">

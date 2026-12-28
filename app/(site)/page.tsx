@@ -16,7 +16,7 @@ import { AdmissionSteps } from "@/components/sections/AdmissionSteps";
 import { Certificate } from "@/components/sections/Certificate";
 import { Faq } from "@/components/sections/Faq";
 import { ParentStudentToggle } from "@/components/mode/ParentStudentToggle";
-import { feeText, getProgram, houses } from "@/content/programs";
+import { feeLine, feeText, getProgram, houses } from "@/content/programs";
 import { peopleFor } from "@/content/people";
 import {
   fleaMarketPhotos,
@@ -336,7 +336,7 @@ export default function HomePage() {
             <dl className="self-end border-t border-ink">
               {[
                 ["Three houses", "Founders, Robotics, Design and Architecture"],
-                ["Fee", houseFee ? `${houseFee} per house` : summer.map((p) => `${p.houseShort} ${feeText(p.fee)}`).join(". ")],
+                ["Fee", houseFee ? `${houseFee} per house` : summer.map((p) => `${p.houseShort} ${feeLine(p)}`).join(". ")],
                 ["Format", "Day scholar in Mumbai. Residential in Pune and Goa."],
                 ["Supervision", "1 mentor for every 9 students"],
               ].map(([k, v]) => (

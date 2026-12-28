@@ -31,7 +31,7 @@ export const parentRows: ParentRow[] = [
   {
     label: "Fee",
     values: {
-      founders: feeText(f.fee),
+      founders: `Mumbai: ${feeText(f.fee)}. Pune: announced soon, stay and meals included.`,
       engineers: `${feeText(e.fee)}. Stay and meals included.`,
       designers: `${feeText(d.fee)}. Stay and meals included.`,
     },
@@ -47,7 +47,7 @@ export const parentRows: ParentRow[] = [
   {
     label: "Stay",
     values: {
-      founders: "Mumbai: goes home every evening. Pune: residential, details announced soon.",
+      founders: "Mumbai: goes home every evening. Pune: residential, stay included.",
       engineers: "On the FLAME campus. 3 students per room.",
       designers: "International Centre Goa. 3 students per room.",
     },
@@ -55,7 +55,7 @@ export const parentRows: ParentRow[] = [
   {
     label: "Meals",
     values: {
-      founders: "Mumbai: bring your tiffin, or opt into our meal plan. Pune: details announced soon.",
+      founders: "Mumbai: bring your tiffin, or opt into our meal plan. Pune: all included.",
       engineers: "All included.",
       designers: "All included.",
     },

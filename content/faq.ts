@@ -4,7 +4,7 @@
  * program changes. Keep answers short: the fact, then stop.
  */
 import { site } from "./site";
-import { eligibilityText, feeText, getProgram, type Program } from "./programs";
+import { eligibilityText, feeLine, feeText, getProgram, type Program } from "./programs";
 import { levels } from "./about";
 
 const f = getProgram("founders") as Program;
@@ -27,7 +27,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How much does it cost?",
-    a: `The ${f.title} is ${feeText(f.fee)}. The ${e.title} and the ${d.title} are ${feeText(e.fee)} each, stay and meals included.`,
+    a: `The ${f.title} is ${feeLine(f)}. In Pune it is residential, with stay and meals included, and that fee will be announced soon. The ${e.title} and the ${d.title} are ${feeText(e.fee)} each, stay and meals included.`,
   },
   {
     q: "Is this a summer camp?",
@@ -149,7 +149,7 @@ export const foundersFaqs: Faq[] = [
   },
   {
     q: "Is lunch included?",
-    a: "In Mumbai, students bring a tiffin or opt into our meal plan. Meal details for Pune will be announced soon.",
+    a: "In Mumbai, students bring a tiffin or opt into our meal plan. In Pune, stay and meals are included.",
   },
   {
     q: "What does my child take home?",
@@ -164,7 +164,7 @@ export const parentFaqs: Faq[] = [
   },
   {
     q: "How much do the programs cost?",
-    a: `The ${f.title} costs ${feeText(f.fee)}. The ${e.title} and the ${d.title} cost ${feeText(e.fee)} each, stay and meals included. The Robotics Hackathon in December 2026 costs ${feeText(h.fee)}.`,
+    a: `The ${f.title} costs ${feeLine(f)}. In Pune it is residential, with stay and meals included, and that fee will be announced soon. The ${e.title} and the ${d.title} cost ${feeText(e.fee)} each, stay and meals included. The Robotics Hackathon in December 2026 costs ${feeText(h.fee)}.`,
   },
   {
     q: "How are students supervised?",
@@ -216,6 +216,6 @@ export const workshopFaqs: Faq[] = [
   },
   {
     q: "How is it linked to the Founders Fellowship?",
-    a: `The workshop is the prequel. The Founders Fellowship is the full program in Summer 2027: ${f.duration}, ${eligibilityText(f.eligibility).toLowerCase()}, ${feeText(f.fee)}. Admission to the fellowship is separate, with its own application, test and call.`,
+    a: `The workshop is the prequel. The Founders Fellowship is the full program in Summer 2027: ${f.duration}, ${eligibilityText(f.eligibility).toLowerCase()}, ${feeLine(f)}. Admission to the fellowship is separate, with its own application, test and call.`,
   },
 ];
