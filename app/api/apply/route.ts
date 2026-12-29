@@ -6,6 +6,7 @@ import { istTimestamp } from "@/lib/format";
 import { workshopOpen } from "@/lib/workshop";
 import { toE164 } from "@/lib/phone";
 import { sendCapiLead } from "@/lib/capi";
+import { sendToCrm } from "@/lib/crm";
 import { microcopy } from "@/content/microcopy";
 
 export const runtime = "nodejs";
@@ -114,6 +115,9 @@ export async function POST(req: NextRequest) {
     _fee: program.fee.kind === "fixed" ? formatINR(program.fee.amount) : "",
     _payment_url: paymentUrl,
   };
+
+  // Copy to the sales CRM after the response is sent. Runs even if the Sheet fails.
+  after(() => sendToCrm({ lead }));
 
   // Trimmed: a value pasted into Vercel with a stray space or line break must still work.
   const url = process.env.APPS_SCRIPT_URL?.trim();
