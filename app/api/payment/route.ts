@@ -1,6 +1,7 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, after, type NextRequest } from "next/server";
 import { allow } from "@/lib/rateLimit";
 import { istTimestamp } from "@/lib/format";
+import { sendToCrm } from "@/lib/crm";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,6 +47,8 @@ export async function POST(req: NextRequest) {
     }
     screenshot = { type, data, name: `payment-${leadId}.jpg` };
   }
+
+  after(() => sendToCrm({ action: "payment", lead: { lead_id: leadId } }));
 
   const url = process.env.APPS_SCRIPT_URL?.trim();
   const secret = process.env.APPS_SCRIPT_SECRET?.trim();
