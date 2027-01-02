@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -13,6 +12,7 @@ import { generateLeadId } from "@/lib/leadId";
 import { errorMap, gradeOptions, quickSchema } from "@/lib/schema";
 import { trackLead, trackPurchase } from "@/lib/track";
 import { SelectField, TextField } from "./fields";
+import { UpiPay } from "./UpiPay";
 
 /** What this browser has typed and saved so far, so a trip to the UPI app never loses it. */
 export const QUICK_DRAFT_KEY = "bo_quick_workshop";
@@ -34,7 +34,7 @@ const same = (a: Values, b: Values) => FIELDS.every((k) => a[k] === b[k]);
 export function QuickRegister() {
   const router = useRouter();
   const program = getProgram("workshop")!;
-  const { upi, completePath } = paymentFor("workshop");
+  const { completePath } = paymentFor("workshop");
   const amount = program.fee.kind === "fixed" ? program.fee.amount : 0;
   const fee = feeText(program.fee) ?? "";
   const schema = useMemo(() => quickSchema(program), [program]);
@@ -43,7 +43,6 @@ export function QuickRegister() {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [honeypot, setHoneypot] = useState("");
-  const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [message, setMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
@@ -164,23 +163,6 @@ export function QuickRegister() {
     return done;
   };
 
-  const openUpi = () => {
-    // The reference travels as the payment note, so the team can match the payment
-    window.location.href = upi.link.replace(/tn=[^&]*/, `tn=${encodeURIComponent(`Workshop ${leadId.current}`)}`);
-  };
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(upi.id);
-    } catch {
-      const el = document.getElementById("reg-upi-id");
-      if (el) window.getSelection()?.selectAllChildren(el);
-      return; // selected for a long press; do not claim it was copied
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2500);
-  };
-
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
@@ -269,28 +251,7 @@ export function QuickRegister() {
             </button>
           </p>
 
-      <div className="mt-4 grid grid-cols-[112px_1fr] items-center gap-4 rounded-xl bg-linen p-3 sm:grid-cols-[148px_1fr] sm:gap-5 sm:p-4">
-        <Image src={upi.qr} alt={`UPI QR code to pay ${fee} to ${upi.id}`} width={752} height={752} sizes="148px" loading="eager" className="h-auto w-full rounded-lg bg-white p-1.5" />
-        <div className="min-w-0">
-          <p className="display text-3xl leading-none sm:text-4xl">Pay {fee}</p>
-          <p className="mt-1.5 text-sm leading-snug text-ink-muted">Scan with any UPI app, or copy the UPI ID.</p>
-          <button
-            type="button"
-            onClick={copy}
-            aria-label={`Copy the UPI ID ${upi.id}`}
-            className={`mt-2.5 flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors ${
-              copied ? "border-mint-deep bg-mint" : "border-ink/30 bg-white hover:border-ink"
-            }`}
-          >
-            <span id="reg-upi-id" className="min-w-0 font-mono text-xs font-semibold break-all sm:text-sm">{upi.id}</span>
-            <span className="shrink-0 text-sm font-semibold underline underline-offset-2">{copied ? "Copied" : "Copy"}</span>
-          </button>
-          <p className="sr-only" aria-live="polite">{copied ? "UPI ID copied" : ""}</p>
-        </div>
-        <Button type="button" variant="ghost" onClick={openUpi} className="col-span-2 w-full sm:hidden">
-          Pay {fee} in a UPI app
-        </Button>
-      </div>
+          <UpiPay fee={fee} reference={leadId.current} />
         </>
       )}
 

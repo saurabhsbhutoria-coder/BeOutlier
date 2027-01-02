@@ -93,6 +93,8 @@ export const workshopUpi = {
   id: "dubeyishan402-1@okicici",
   qr: "/media/workshop/upi-qr-99.png",
   link: "upi://pay?pa=dubeyishan402-1@okicici&pn=Ishan&am=99.00&cu=INR&tn=Founders%20Workshop",
+  /** Shown under the UPI ID: parents can also pay to this number in any UPI app (BeOutlier, 2 January 2027) */
+  phone: { display: "91675 77547", digits: "9167577547" },
 } as const;
 
 /** Step 3 of each paid booking form: what to pay to, and where to go afterwards. */
